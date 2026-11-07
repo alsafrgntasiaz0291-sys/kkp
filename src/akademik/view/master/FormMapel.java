@@ -53,7 +53,7 @@ public class FormMapel extends BasePanel {
 
     private void load() {
         UI.fill(model, DB.rows("SELECT m.kode_mapel, m.nama_mapel, m.kkm, m.no_urut, "
-                + "IFNULL((SELECT GROUP_CONCAT(g.nama SEPARATOR ', ') FROM guru g WHERE g.kode_mapel = m.kode_mapel),'-') "
+                + "IFNULL((SELECT GROUP_CONCAT(g.nama, ', ') FROM guru g WHERE g.kode_mapel = m.kode_mapel),'-') "
                 + "FROM mapel m ORDER BY m.no_urut, m.kode_mapel"));
     }
 

@@ -181,7 +181,7 @@ public class FormAbsensiSiswa extends BasePanel {
         }
         String ket = txtKet.getText().trim();
         DB.exec("INSERT INTO absensi_siswa (nis, tanggal, status, keterangan) VALUES (?,?,?,?) "
-                + "ON DUPLICATE KEY UPDATE status = VALUES(status), keterangan = VALUES(keterangan)",
+                + "ON CONFLICT(nis, tanggal) DO UPDATE SET status = excluded.status, keterangan = excluded.keterangan",
                 nis, UI.getDate(spTanggal), UI.id(cbStatus), ket.isEmpty() ? null : ket);
         txtKet.setText("");
         loadMonitor();

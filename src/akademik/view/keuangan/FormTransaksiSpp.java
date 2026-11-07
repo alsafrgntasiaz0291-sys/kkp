@@ -171,7 +171,7 @@ public class FormTransaksiSpp extends BasePanel {
         String q = "%" + txtCari.getText().trim() + "%";
         List<Object[]> rows = new ArrayList<>();
         for (Object[] r : DB.rows("SELECT p.no_transaksi, DATE_FORMAT(p.tanggal,'%d-%m-%Y %H:%i'), s.nis, s.nama, "
-                + "IFNULL(k.nama_kelas,'-'), (SELECT GROUP_CONCAT(d.bulan ORDER BY d.urutan SEPARATOR ', ') "
+                + "IFNULL(k.nama_kelas,'-'), (SELECT GROUP_CONCAT(d.bulan, ', ') "
                 + "FROM detail_pembayaran_spp d WHERE d.no_transaksi = p.no_transaksi), p.total, p.metode, "
                 + "IFNULL(p.no_referensi,'-'), p.status, IFNULL(u.nama,'-') FROM pembayaran_spp p "
                 + "JOIN siswa s ON s.nis = p.nis LEFT JOIN kelas k ON k.id_kelas = s.id_kelas "

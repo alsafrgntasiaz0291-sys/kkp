@@ -11,6 +11,7 @@ import java.sql.Types;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,6 +20,9 @@ import java.util.List;
  * Semua query memakai PreparedStatement agar aman dari SQL Injection.
  */
 public final class DB {
+
+    private static final DateTimeFormatter FMT_JAM = DateTimeFormatter.ofPattern("HH:mm:ss");
+    private static final DateTimeFormatter FMT_WAKTU = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     private DB() {
     }
@@ -98,12 +102,13 @@ public final class DB {
         PreparedStatement ps = Koneksi.get().prepareStatement(sql);
         for (int i = 0; i < params.length; i++) {
             Object v = params[i];
+            // SQLite tidak punya tipe DATE/TIME: simpan sebagai teks standar agar mudah dibaca & dibandingkan
             if (v instanceof LocalDate) {
-                v = java.sql.Date.valueOf((LocalDate) v);
+                v = v.toString();                                   // yyyy-MM-dd
             } else if (v instanceof LocalTime) {
-                v = Time.valueOf((LocalTime) v);
+                v = ((LocalTime) v).format(FMT_JAM);                // HH:mm:ss
             } else if (v instanceof LocalDateTime) {
-                v = Timestamp.valueOf((LocalDateTime) v);
+                v = ((LocalDateTime) v).format(FMT_WAKTU);          // yyyy-MM-dd HH:mm:ss
             }
             if (v == null) {
                 ps.setNull(i + 1, Types.VARCHAR);

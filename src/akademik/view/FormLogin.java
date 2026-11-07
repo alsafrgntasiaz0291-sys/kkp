@@ -54,7 +54,7 @@ public class FormLogin extends JFrame {
             Session.loadPengaturan();
             periode = Session.periode();
         } catch (Exception ex) {
-            lblInfo.setText("<html>Database belum terhubung. Jalankan MySQL di XAMPP dan import database.</html>");
+            lblInfo.setText("<html>Database belum terhubung: " + String.valueOf(ex.getMessage()).replace("\n", "<br>") + "</html>");
         }
 
         JPanel root = new JPanel(new GridLayout(1, 2));

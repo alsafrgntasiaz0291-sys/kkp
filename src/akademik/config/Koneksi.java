@@ -11,14 +11,12 @@ import java.sql.Statement;
 import java.util.Properties;
 
 /**
- * Mengatur koneksi ke database MySQL/MariaDB.
- * Konfigurasi dibaca dari file db.properties (jika ada) di folder proyek.
+ * Mengatur koneksi ke database SQLite (file .db).
+ * Lokasi file dibaca dari db.properties (kunci db.file), default: database/db_akademik_smp.db
  */
 public final class Koneksi {
 
-    private static final String URL;
-    private static final String USER;
-    private static final String PASS;
+    private static final String FILE;
     private static Connection conn;
 
     static {
@@ -30,40 +28,31 @@ public final class Koneksi {
             } catch (IOException ignored) {
             }
         }
-        String host = p.getProperty("db.host", "localhost");
-        String port = p.getProperty("db.port", "3306");
-        String name = p.getProperty("db.name", "db_akademik_smp");
-        USER = p.getProperty("db.user", "root");
-        PASS = p.getProperty("db.password", "");
-        URL = "jdbc:mysql://" + host + ":" + port + "/" + name
-                + "?useSSL=false&useUnicode=true&characterEncoding=UTF-8";
+        FILE = p.getProperty("db.file", "database/db_akademik_smp.db");
     }
 
     private Koneksi() {
     }
 
     public static synchronized Connection get() throws SQLException {
-        if (conn == null || conn.isClosed() || !conn.isValid(3)) {
-            loadDriver();
-            conn = DriverManager.getConnection(URL, USER, PASS);
-            try (Statement st = conn.createStatement()) {
-                // agar DATE_FORMAT menghasilkan nama hari & bulan berbahasa Indonesia
-                st.execute("SET lc_time_names = 'id_ID'");
-            } catch (SQLException ignored) {
+        if (conn == null || conn.isClosed()) {
+            File db = new File(FILE);
+            if (!db.exists()) {
+                // cegah SQLite membuat file kosong baru secara diam-diam
+                throw new SQLException("File database tidak ditemukan: " + db.getAbsolutePath()
+                        + "\nPastikan file db_akademik_smp.db ada di folder database proyek.", "NOFILE");
             }
+            try {
+                Class.forName("org.sqlite.JDBC");
+            } catch (ClassNotFoundException e) {
+                throw new SQLException("Driver SQLite tidak ditemukan. Tambahkan file sqlite-jdbc (folder lib) ke Libraries proyek.");
+            }
+            conn = DriverManager.getConnection("jdbc:sqlite:" + db.getPath());
+            try (Statement st = conn.createStatement()) {
+                st.execute("PRAGMA foreign_keys = ON"); // aktifkan relasi (ON DELETE CASCADE, dsb.)
+            }
+            SqliteFunctions.register(conn);
         }
         return conn;
-    }
-
-    private static void loadDriver() throws SQLException {
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-        } catch (ClassNotFoundException e) {
-            try {
-                Class.forName("com.mysql.jdbc.Driver");
-            } catch (ClassNotFoundException e2) {
-                throw new SQLException("Driver MySQL tidak ditemukan. Tambahkan file mysql-connector (folder lib) ke Libraries proyek.");
-            }
-        }
     }
 }

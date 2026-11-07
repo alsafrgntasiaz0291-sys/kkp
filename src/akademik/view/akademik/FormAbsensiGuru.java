@@ -198,7 +198,7 @@ public class FormAbsensiGuru extends BasePanel {
         }
         String ket = txtKet.getText().trim();
         DB.exec("INSERT INTO absensi_guru (nip, tanggal, status, keterangan) VALUES (?,?,?,?) "
-                + "ON DUPLICATE KEY UPDATE status = VALUES(status), keterangan = VALUES(keterangan)",
+                + "ON CONFLICT(nip, tanggal) DO UPDATE SET status = excluded.status, keterangan = excluded.keterangan",
                 nip, UI.getDate(spTanggal), UI.id(cbStatus), ket.isEmpty() ? null : ket);
         txtKet.setText("");
         loadAdmin();

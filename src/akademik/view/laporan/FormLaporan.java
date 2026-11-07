@@ -297,7 +297,7 @@ public class FormLaporan extends BasePanel {
         List<Object[]> rows = new ArrayList<>();
         long totalLunas = 0;
         for (Object[] x : DB.rows("SELECT p.no_transaksi, DATE_FORMAT(p.tanggal,'%d-%m-%Y'), s.nis, s.nama, IFNULL(k.nama_kelas,'-'), "
-                + "(SELECT GROUP_CONCAT(d.bulan ORDER BY d.urutan SEPARATOR ', ') FROM detail_pembayaran_spp d "
+                + "(SELECT GROUP_CONCAT(d.bulan, ', ') FROM detail_pembayaran_spp d "
                 + "WHERE d.no_transaksi = p.no_transaksi), p.metode, p.status, p.total FROM pembayaran_spp p "
                 + "JOIN siswa s ON s.nis = p.nis LEFT JOIN kelas k ON k.id_kelas = s.id_kelas "
                 + "WHERE DATE(p.tanggal) BETWEEN ? AND ? AND (? IS NULL OR p.status = ?) ORDER BY p.tanggal",

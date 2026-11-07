@@ -10,24 +10,23 @@ public class DBException extends RuntimeException {
     }
 
     private static String pesan(SQLException e) {
-        switch (e.getErrorCode()) {
-            case 1062:
-                return "Data sudah ada (kode/ID tidak boleh sama).";
-            case 1451:
-                return "Data tidak dapat dihapus/diubah karena masih digunakan oleh data lain.";
-            case 1452:
-                return "Data referensi tidak ditemukan.";
-            case 1049:
-                return "Database 'db_akademik_smp' belum ada.\nImport file database/db_akademik_smp.sql melalui phpMyAdmin terlebih dahulu.";
-            case 1045:
-                return "Akses ke MySQL ditolak. Periksa user/password di file db.properties.";
-            default:
-                break;
+        String m = e.getMessage() == null ? "" : e.getMessage();
+        if ("NOFILE".equals(e.getSQLState()) || m.startsWith("Driver SQLite")) {
+            return m;
         }
-        String state = e.getSQLState();
-        if (state != null && state.startsWith("08")) {
-            return "Tidak dapat terhubung ke server MySQL.\nPastikan MySQL di XAMPP Control Panel sudah di-Start.";
+        if (m.contains("UNIQUE constraint failed") || m.contains("PRIMARY KEY")) {
+            return "Data sudah ada (kode/ID tidak boleh sama).";
         }
-        return "Kesalahan database: " + e.getMessage();
+        if (m.contains("FOREIGN KEY constraint failed")) {
+            return "Data tidak dapat dihapus/diubah karena masih digunakan oleh data lain.";
+        }
+        if (m.contains("no such table")) {
+            return "Tabel database tidak ditemukan. Pastikan file database/db_akademik_smp.db adalah database aplikasi ini.";
+        }
+        if (m.contains("database is locked")) {
+            return "Database sedang dipakai program lain (misalnya DB Browser for SQLite).\n"
+                    + "Tutup program tersebut atau klik \"Write Changes\" lalu coba lagi.";
+        }
+        return "Kesalahan database: " + m;
     }
 }

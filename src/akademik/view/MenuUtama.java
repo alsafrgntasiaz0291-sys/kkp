@@ -54,6 +54,7 @@ public class MenuUtama extends javax.swing.JFrame {
 
     private void setup() {
         setTitle("Sistem Informasi Akademik - " + Session.namaSekolah);
+        setIconImage(akademik.util.Logo.gambar());
         setSize(1280, 760);
         setMinimumSize(new Dimension(1100, 650));
         setLocationRelativeTo(null);

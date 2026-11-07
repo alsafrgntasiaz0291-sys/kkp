@@ -56,6 +56,7 @@ public class FormLogin extends javax.swing.JFrame {
 
     private void setup() {
         setTitle("Login - Sistem Informasi Akademik");
+        setIconImage(akademik.util.Logo.gambar());
         setSize(860, 500);
         setResizable(false);
         setLocationRelativeTo(null);

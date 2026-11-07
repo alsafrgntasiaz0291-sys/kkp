@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- File nbproject/build-impl.xml dibuat otomatis oleh NetBeans saat proyek dibuka. -->
+<project name="SistemAkademikSMP" default="default" basedir=".">
+    <description>Builds, tests, and runs the project SistemAkademikSMP.</description>
+    <import file="nbproject/build-impl.xml"/>
+</project>

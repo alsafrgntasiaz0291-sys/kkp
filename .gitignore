@@ -1,0 +1,11 @@
+# hasil build NetBeans
+build/
+dist/
+nbproject/private/
+nbproject/build-impl.xml
+nbproject/genfiles.properties
+
+# file sistem
+*.class
+Thumbs.db
+.DS_Store

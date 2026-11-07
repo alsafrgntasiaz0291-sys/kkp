@@ -1,37 +1,28 @@
 package akademik.config;
 
+import akademik.Main;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.Properties;
 
 /**
- * Mengatur koneksi database. Jenis database dipilih di db.properties:
- *   db.type=mysql   -> MySQL/MariaDB (XAMPP), database db_akademik_smp
- *   db.type=sqlite  -> file SQLite (db.file)
+ * Mengatur koneksi ke database MySQL (XAMPP).
+ * Nama database, host, user, dan password diatur di kelas akademik.Main (DB_NAME, DB_HOST, ...).
+ *
+ * Alternatif tanpa XAMPP: ubah PAKAI_SQLITE menjadi true agar memakai file database/db_akademik_smp.db.
  */
 public final class Koneksi {
 
-    /** true bila memakai MySQL/MariaDB, false bila SQLite. */
-    public static final boolean MYSQL;
-    private static final Properties P = new Properties();
-    private static Connection conn;
+    /** false = MySQL XAMPP (default), true = file SQLite. */
+    public static final boolean PAKAI_SQLITE = false;
+    /** Lokasi file SQLite (hanya dipakai bila PAKAI_SQLITE = true). */
+    public static final String FILE_SQLITE = "database/db_akademik_smp.db";
+    /** true bila memakai MySQL. */
+    public static final boolean MYSQL = !PAKAI_SQLITE;
 
-    static {
-        File f = new File("db.properties");
-        if (f.exists()) {
-            try (InputStream in = new FileInputStream(f)) {
-                P.load(in);
-            } catch (IOException ignored) {
-            }
-        }
-        MYSQL = !"sqlite".equalsIgnoreCase(P.getProperty("db.type", "mysql").trim());
-    }
+    private static Connection conn;
 
     private Koneksi() {
     }
@@ -45,9 +36,9 @@ public final class Koneksi {
 
     private static Connection mysql() throws SQLException {
         load("com.mysql.cj.jdbc.Driver", "com.mysql.jdbc.Driver", "mysql-connector");
-        String url = "jdbc:mysql://" + P.getProperty("db.host", "localhost") + ":" + P.getProperty("db.port", "3306") + "/"
-                + P.getProperty("db.name", "db_akademik_smp") + "?useSSL=false&useUnicode=true&characterEncoding=UTF-8";
-        Connection c = DriverManager.getConnection(url, P.getProperty("db.user", "root"), P.getProperty("db.password", ""));
+        String url = "jdbc:mysql://" + Main.DB_HOST + ":" + Main.DB_PORT + "/" + Main.DB_NAME
+                + "?useSSL=false&useUnicode=true&characterEncoding=UTF-8";
+        Connection c = DriverManager.getConnection(url, Main.DB_USER, Main.DB_PASSWORD);
         try (Statement st = c.createStatement()) {
             st.execute("SET lc_time_names = 'id_ID'"); // nama hari & bulan berbahasa Indonesia
         } catch (SQLException ignored) {
@@ -56,7 +47,7 @@ public final class Koneksi {
     }
 
     private static Connection sqlite() throws SQLException {
-        File db = new File(P.getProperty("db.file", "database/db_akademik_smp.db"));
+        File db = new File(FILE_SQLITE);
         if (!db.exists()) {
             // cegah SQLite membuat file kosong baru secara diam-diam
             throw new SQLException("File database tidak ditemukan: " + db.getAbsolutePath()

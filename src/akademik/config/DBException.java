@@ -24,16 +24,18 @@ public class DBException extends RuntimeException {
             case 1452:
                 return "Data referensi tidak ditemukan.";
             case 1049:
-                return "Database 'db_akademik_smp' belum ada.\nImport file database/db_akademik_smp_mysql.sql lewat phpMyAdmin terlebih dahulu.";
+                return "Database '" + akademik.Main.DB_NAME + "' belum ada di MySQL.\n"
+                        + "Buka phpMyAdmin > Import > pilih file database/db_akademik_smp.sql > Go.";
             case 1146:
-                return "Tabel database tidak ditemukan.\nImport ulang file database/db_akademik_smp_mysql.sql lewat phpMyAdmin.";
+                return "Tabel database tidak ditemukan.\nImport ulang file database/db_akademik_smp.sql lewat phpMyAdmin.";
             case 1045:
-                return "Akses ke MySQL ditolak. Periksa user/password di file db.properties.";
+                return "Akses ke MySQL ditolak.\nPeriksa DB_USER dan DB_PASSWORD di file Main.java.";
             default:
                 break;
         }
         if (state.startsWith("08")) {
-            return "Tidak dapat terhubung ke server MySQL.\nPastikan MySQL di XAMPP Control Panel sudah di-Start.";
+            return "Tidak dapat terhubung ke server MySQL.\n"
+                    + "Buka XAMPP Control Panel lalu klik tombol Start pada baris MySQL.";
         }
         // ---- SQLite
         if (m.contains("UNIQUE constraint failed") || m.contains("PRIMARY KEY")) {

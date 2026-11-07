@@ -1,13 +1,13 @@
 # Sistem Informasi Akademik Berbasis Desktop — SMP Dharma Pertiwi
 
 Aplikasi desktop Java Swing (NetBeans). Database bisa memakai **MySQL (XAMPP)**, yaitu pengaturan default,
-atau **SQLite**. Pilihannya diatur di file `db.properties` (`db.type=mysql` atau `db.type=sqlite`).
+atau **SQLite**. Nama database MySQL adalah **`db_akademik_smp`** dan ditulis langsung di `src/akademik/Main.java` (`DB_NAME`).
 
 ## 1. Cara menjalankan dengan MySQL (XAMPP) — default
 
 1. Jalankan **XAMPP Control Panel**, lalu klik **Start** pada **Apache** dan **MySQL**.
 2. Buka `http://localhost/phpmyadmin`, buka tab **Import**, klik **Choose File**, pilih
-   `database/db_akademik_smp_mysql.sql`, lalu klik **Import/Go** di bagian bawah halaman.
+   `database/db_akademik_smp.sql`, lalu klik **Import/Go** di bagian bawah halaman.
    Database `db_akademik_smp` akan otomatis dibuat (603 siswa + seluruh tabel). Tidak perlu membuat database dulu.
 3. Buka NetBeans, pilih **File > Open Project**, lalu pilih folder proyek ini.
    File `nbproject/build-impl.xml` dibuat otomatis oleh NetBeans saat proyek dibuka.
@@ -32,18 +32,18 @@ Komponen khusus yang dipakai di desain (ada di paket `akademik.util`): `FlatButt
 properti **color**), `StatCard` (kartu dashboard), `GradientPanel` & `Logo` (halaman login), dan `Avatar` (menu).
 Jika tab Design menampilkan pesan kelas tidak ditemukan, lakukan **Clean and Build** terlebih dahulu.
 
-Jika user/password MySQL Anda bukan `root` dengan password kosong, ubah `db.user` dan `db.password` di `db.properties`.
+Jika user/password MySQL Anda bukan `root` dengan password kosong, ubah `DB_USER` dan `DB_PASSWORD` di `src/akademik/Main.java`.
 Import ulang file yang sama kapan saja untuk mengembalikan database ke data awal
 (**perhatian:** database lama `db_akademik_smp` akan dihapus dan diganti).
 
 ## 2. Alternatif: memakai SQLite (tanpa XAMPP)
 
-Ubah `db.properties` menjadi `db.type=sqlite`. Aplikasi akan memakai file `database/db_akademik_smp.db`
+Ubah `PAKAI_SQLITE = true` di `src/akademik/config/Koneksi.java`. Aplikasi akan memakai file `database/db_akademik_smp.db`
 yang sudah siap pakai. Untuk membuat ulang file tersebut, gunakan salah satu cara berikut.
 
 **Cara A — DB Browser for SQLite (disarankan)**
 1. Buka **DB Browser for SQLite**.
-2. Pilih menu **File > Import > Database from SQL file...**, lalu pilih `database/db_akademik_smp.sql`.
+2. Pilih menu **File > Import > Database from SQL file...**, lalu pilih `database/db_akademik_smp_sqlite.sql`.
 3. Saat diminta membuat database baru, simpan dengan nama `db_akademik_smp.db` di folder `database` proyek
    (timpa file lama bila ada).
 4. Tunggu hingga selesai, lalu klik **Write Changes** (Ctrl+S) dan **tutup DB Browser** sebelum menjalankan aplikasi.
@@ -54,7 +54,7 @@ lewat tab **Browse Data**. Setelah mengedit, klik **Write Changes**.
 
 **Cara C — command line** (bila `sqlite3.exe` terpasang)
 ```
-sqlite3 database/db_akademik_smp.db < database/db_akademik_smp.sql
+sqlite3 database/db_akademik_smp.db < database/db_akademik_smp_sqlite.sql
 ```
 
 > Jangan biarkan DB Browser terbuka dengan perubahan yang belum disimpan saat aplikasi berjalan,
@@ -111,11 +111,11 @@ dan `2026007` belum bayar (UTS & UAS diblokir).
 
 ```
 ├── database/
-│   ├── db_akademik_smp_mysql.sql  script MySQL  -> import lewat phpMyAdmin
+│   ├── db_akademik_smp.sql        script MySQL  -> import lewat phpMyAdmin
 │   ├── db_akademik_smp.db         database SQLite siap pakai
-│   └── db_akademik_smp.sql        script SQLite -> import lewat DB Browser for SQLite
+│   └── db_akademik_smp_sqlite.sql script SQLite -> import lewat DB Browser for SQLite
 ├── lib/                           mysql-connector-java-5.1.23-bin.jar, sqlite-jdbc-3.40.0.0.jar
-├── db.properties                  pilihan database (mysql / sqlite) & koneksi
+├── src/akademik/Main.java        nama database & koneksi MySQL (DB_NAME, DB_USER, ...)
 └── src/akademik/
     ├── config/   Koneksi (MySQL & SQLite), SqliteFunctions, DB, Session, DBException
     ├── util/     UI, Report, ReportPanel, SppService, FlatButton, StatCard, GradientPanel, Logo, Avatar

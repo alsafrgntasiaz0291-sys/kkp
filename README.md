@@ -1,23 +1,28 @@
 # Sistem Informasi Akademik Berbasis Desktop — SMP Dharma Pertiwi
 
-Aplikasi desktop Java Swing (NetBeans) dengan database **SQLite**.
-Tidak perlu XAMPP atau MySQL, karena seluruh database tersimpan di satu file: `database/db_akademik_smp.db`.
+Aplikasi desktop Java Swing (NetBeans). Database bisa memakai **MySQL (XAMPP)**, yaitu pengaturan default,
+atau **SQLite**. Pilihannya diatur di file `db.properties` (`db.type=mysql` atau `db.type=sqlite`).
 
-## 1. Cara menjalankan
+## 1. Cara menjalankan dengan MySQL (XAMPP) — default
 
-1. Buka NetBeans, pilih **File > Open Project**, lalu pilih folder proyek ini.
+1. Jalankan **XAMPP Control Panel**, lalu klik **Start** pada **Apache** dan **MySQL**.
+2. Buka `http://localhost/phpmyadmin`, buka tab **Import**, klik **Choose File**, pilih
+   `database/db_akademik_smp_mysql.sql`, lalu klik **Import/Go** di bagian bawah halaman.
+   Database `db_akademik_smp` akan otomatis dibuat (603 siswa + seluruh tabel). Tidak perlu membuat database dulu.
+3. Buka NetBeans, pilih **File > Open Project**, lalu pilih folder proyek ini.
    File `nbproject/build-impl.xml` dibuat otomatis oleh NetBeans saat proyek dibuka.
-2. Pastikan driver SQLite terpasang: di **Projects > Libraries** harus ada `sqlite-jdbc-3.40.0.0.jar`
-   (sudah ada di folder `lib`). Jika belum muncul, klik kanan **Libraries > Add JAR/Folder**, lalu pilih file
-   jar tersebut dari folder `lib`.
-3. Tekan **F6 (Run Project)**. Kelas utamanya adalah `akademik.Main`.
+4. Pastikan di **Projects > Libraries** ada `mysql-connector-java-5.1.23-bin.jar` dan `sqlite-jdbc-3.40.0.0.jar`
+   (keduanya ada di folder `lib`). Jika belum muncul, klik kanan **Libraries > Add JAR/Folder**.
+5. Tekan **F6 (Run Project)**. Kelas utamanya adalah `akademik.Main`.
 
-File database **sudah siap pakai** di `database/db_akademik_smp.db`, jadi tidak perlu import apa pun.
-Lokasi file database diatur di `db.properties` (`db.file=database/db_akademik_smp.db`).
+Jika user/password MySQL Anda bukan `root` dengan password kosong, ubah `db.user` dan `db.password` di `db.properties`.
+Import ulang file yang sama kapan saja untuk mengembalikan database ke data awal
+(**perhatian:** database lama `db_akademik_smp` akan dihapus dan diganti).
 
-## 2. Cara memasukkan / membuat ulang database SQLite
+## 2. Alternatif: memakai SQLite (tanpa XAMPP)
 
-Gunakan cara ini bila file `.db` hilang, rusak, atau ingin dikembalikan ke data awal.
+Ubah `db.properties` menjadi `db.type=sqlite`. Aplikasi akan memakai file `database/db_akademik_smp.db`
+yang sudah siap pakai. Untuk membuat ulang file tersebut, gunakan salah satu cara berikut.
 
 **Cara A — DB Browser for SQLite (disarankan)**
 1. Buka **DB Browser for SQLite**.
@@ -42,13 +47,16 @@ sqlite3 database/db_akademik_smp.db < database/db_akademik_smp.sql
 
 - **603 siswa asli** dari file `DATA SISWA KELAS 7/8/9 UKS 2627.xlsx`, terbagi dalam 18 kelas:
   7A–7F, 8A–8G, dan 9A–9E.
+- Kolom data siswa mengikuti format file Excel sekolah:
+  **Kelas, No Absen, Nama Lengkap, Tanggal Lahir, Jenis Kelamin, BB (kg), TB (cm)**, ditambah **NIS** untuk login.
 - **NIS dibuat sementara** karena tidak ada di file Excel. Formatnya angkatan + nomor urut:
-  kelas 7 = `2026001…`, kelas 8 = `2025001…`, kelas 9 = `2024001…`.
-  NIS asli bisa diganti lewat DB Browser.
-- Tempat lahir terisi bila ditulis di kolom tanggal lahir (contoh "Depok, 13 April 2013").
-- 28 siswa tanggal lahirnya kosong karena di Excel kosong atau tidak lengkap (tanpa tahun).
-  Lengkapi lewat menu **Data Siswa**.
-- Data BB/TB (UKS) **tidak dimasukkan** karena tidak dipakai sistem akademik.
+  kelas 7 = `2026001…`, kelas 8 = `2025001…`, kelas 9 = `2024001…`. Siswa baru yang ditambahkan lewat
+  menu Data Siswa otomatis mendapat NIS berikutnya bila kolom NIS dikosongkan.
+- No Absen kelas 7C, 7D, dan 7E kosong di Excel, sehingga diberi nomor sesuai urutan baris.
+- Tanggal lahir yang ditulis dalam berbagai format (contoh "Depok, 13 April 2013", "25/10/2011") sudah diseragamkan.
+  30 siswa tanggal lahirnya kosong karena di Excel kosong, tidak lengkap, atau salah ketik.
+- BB/TB seperti "48 kg" atau "160cm" disimpan sebagai angka. BB/TB yang tertukar diperbaiki, dan nilai yang tidak wajar
+  dikosongkan. Data yang belum lengkap bisa dilengkapi lewat menu **Data Siswa** (Ubah).
 - Guru, nilai, absensi, jadwal ujian, dan pembayaran SPP adalah **data contoh (dummy)** untuk demonstrasi.
 
 ## 4. Akun login
@@ -86,18 +94,20 @@ dan `2026007` belum bayar (UTS & UAS diblokir).
 
 ```
 ├── database/
-│   ├── db_akademik_smp.db     database SQLite siap pakai
-│   └── db_akademik_smp.sql    script SQL (untuk import / membuat ulang)
-├── lib/sqlite-jdbc-3.40.0.0.jar
-├── db.properties              lokasi file database
+│   ├── db_akademik_smp_mysql.sql  script MySQL  -> import lewat phpMyAdmin
+│   ├── db_akademik_smp.db         database SQLite siap pakai
+│   └── db_akademik_smp.sql        script SQLite -> import lewat DB Browser for SQLite
+├── lib/                           mysql-connector-java-5.1.23-bin.jar, sqlite-jdbc-3.40.0.0.jar
+├── db.properties                  pilihan database (mysql / sqlite) & koneksi
 └── src/akademik/
-    ├── config/   Koneksi (SQLite), SqliteFunctions, DB, Session, DBException
+    ├── config/   Koneksi (MySQL & SQLite), SqliteFunctions, DB, Session, DBException
     ├── util/     UI, Report, ReportPanel, SppService
     └── view/     login, menu utama, dashboard, master, akademik, keuangan, siswa, laporan
 ```
 
-`SqliteFunctions` menambahkan fungsi DATE_FORMAT, TIME_FORMAT, CONCAT, IF, CURDATE, YEAR, dan MONTH ke SQLite,
-lengkap dengan nama hari dan bulan berbahasa Indonesia.
+Query aplikasi ditulis dengan gaya MySQL. Saat memakai SQLite, `SqliteFunctions` menambahkan fungsi DATE_FORMAT,
+TIME_FORMAT, CONCAT, IF, CURDATE, YEAR, dan MONTH (dengan nama hari & bulan berbahasa Indonesia).
+Perbedaan sintaks lainnya ditangani oleh `DB.upsert()` dan `DB.groupConcat()`.
 
 ## 7. Catatan
 

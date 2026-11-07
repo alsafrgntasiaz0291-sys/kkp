@@ -85,7 +85,7 @@ public class FormBayarSpp extends BasePanel {
         }
         List<Object[]> rows = new ArrayList<>();
         for (Object[] r : DB.rows("SELECT p.no_transaksi, DATE_FORMAT(p.tanggal,'%d-%m-%Y %H:%i'), "
-                + "(SELECT GROUP_CONCAT(d.bulan, ', ') FROM detail_pembayaran_spp d "
+                + "(SELECT " + DB.groupConcat("d.bulan", ", ") + " FROM detail_pembayaran_spp d "
                 + "WHERE d.no_transaksi = p.no_transaksi), p.total, p.metode, p.status, p.keterangan "
                 + "FROM pembayaran_spp p WHERE p.nis = ? ORDER BY p.tanggal DESC", Session.refId)) {
             r[3] = UI.rupiah(DB.toLong(r[3]));

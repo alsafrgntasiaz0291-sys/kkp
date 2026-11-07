@@ -95,9 +95,9 @@ public final class Session {
         return new LocalDate[]{LocalDate.of(y1 + 1, 1, 1), LocalDate.of(y1 + 1, 6, 30)};
     }
 
-    /** Info siswa: nis, nama, id_kelas, nama_kelas, nama wali kelas, nama ortu, nip wali. */
+    /** Info siswa: nis, nama, id_kelas, nama_kelas, nama wali kelas, (nama ortu - tidak disimpan), nip wali. */
     public static Object[] infoSiswa(String nis) {
-        return DB.row("SELECT s.nis, s.nama, s.id_kelas, k.nama_kelas, g.nama, s.nama_ortu, g.nip "
+        return DB.row("SELECT s.nis, s.nama, s.id_kelas, k.nama_kelas, g.nama, NULL, g.nip "
                 + "FROM siswa s LEFT JOIN kelas k ON k.id_kelas = s.id_kelas "
                 + "LEFT JOIN guru g ON g.nip = k.nip_wali WHERE s.nis = ?", nis);
     }

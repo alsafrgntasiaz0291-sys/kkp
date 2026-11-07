@@ -168,10 +168,9 @@ public class FormInputNilai extends BasePanel {
             }
             Double akhir = hitungAkhir(tugas, uts, uas);
             DB.exec("INSERT INTO nilai (nis, kode_mapel, tahun_ajaran, semester, nilai_tugas, nilai_uts, nilai_uas, nilai_akhir, "
-                    + "predikat, nip_guru) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(nis, kode_mapel, tahun_ajaran, semester) "
-                    + "DO UPDATE SET nilai_tugas = excluded.nilai_tugas, nilai_uts = excluded.nilai_uts, "
-                    + "nilai_uas = excluded.nilai_uas, nilai_akhir = excluded.nilai_akhir, "
-                    + "predikat = excluded.predikat, nip_guru = excluded.nip_guru",
+                    + "predikat, nip_guru) VALUES (?,?,?,?,?,?,?,?,?,?)"
+                    + DB.upsert("nis, kode_mapel, tahun_ajaran, semester", "nilai_tugas", "nilai_uts", "nilai_uas",
+                            "nilai_akhir", "predikat", "nip_guru"),
                     nis, mapel[0], Session.tahunAjaran, Session.semester, tugas, uts, uas, akhir, predikat(akhir), Session.refId);
             n++;
         }

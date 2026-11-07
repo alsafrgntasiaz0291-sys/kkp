@@ -2,7 +2,7 @@ package akademik.config;
 
 import java.sql.SQLException;
 
-/** Exception database dengan pesan yang mudah dipahami pengguna. */
+/** Exception database (MySQL maupun SQLite) dengan pesan yang mudah dipahami pengguna. */
 public class DBException extends RuntimeException {
 
     public DBException(SQLException e) {
@@ -11,9 +11,31 @@ public class DBException extends RuntimeException {
 
     private static String pesan(SQLException e) {
         String m = e.getMessage() == null ? "" : e.getMessage();
-        if ("NOFILE".equals(e.getSQLState()) || m.startsWith("Driver SQLite")) {
+        String state = e.getSQLState() == null ? "" : e.getSQLState();
+        if ("NOFILE".equals(state) || "NODRIVER".equals(state)) {
             return m;
         }
+        // ---- MySQL / MariaDB
+        switch (e.getErrorCode()) {
+            case 1062:
+                return "Data sudah ada (kode/ID tidak boleh sama).";
+            case 1451:
+                return "Data tidak dapat dihapus/diubah karena masih digunakan oleh data lain.";
+            case 1452:
+                return "Data referensi tidak ditemukan.";
+            case 1049:
+                return "Database 'db_akademik_smp' belum ada.\nImport file database/db_akademik_smp_mysql.sql lewat phpMyAdmin terlebih dahulu.";
+            case 1146:
+                return "Tabel database tidak ditemukan.\nImport ulang file database/db_akademik_smp_mysql.sql lewat phpMyAdmin.";
+            case 1045:
+                return "Akses ke MySQL ditolak. Periksa user/password di file db.properties.";
+            default:
+                break;
+        }
+        if (state.startsWith("08")) {
+            return "Tidak dapat terhubung ke server MySQL.\nPastikan MySQL di XAMPP Control Panel sudah di-Start.";
+        }
+        // ---- SQLite
         if (m.contains("UNIQUE constraint failed") || m.contains("PRIMARY KEY")) {
             return "Data sudah ada (kode/ID tidak boleh sama).";
         }

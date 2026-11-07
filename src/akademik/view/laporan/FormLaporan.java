@@ -234,11 +234,17 @@ public class FormLaporan extends BasePanel {
     // ================================================================ 1. DATA SISWA
     private Report laporanSiswa(String kelas) {
         Report r = new Report(R_SISWA, namaKelas(kelas) + " - " + Session.periode());
-        List<Object[]> rows = DB.rows("SELECT s.nis, s.nama, IF(s.jenis_kelamin='L','Laki-laki','Perempuan'), "
-                + "CONCAT(IFNULL(s.tempat_lahir,'-'), ', ', IFNULL(DATE_FORMAT(s.tanggal_lahir,'%d-%m-%Y'),'-')), "
-                + "k.nama_kelas, s.nama_ortu, s.no_hp FROM siswa s LEFT JOIN kelas k ON k.id_kelas = s.id_kelas "
-                + "WHERE (? IS NULL OR s.id_kelas = ?) ORDER BY k.tingkat, s.id_kelas, s.nama", kelas, kelas);
-        r.table(new String[]{"NIS", "Nama Siswa", "Jenis Kelamin", "Tempat, Tgl Lahir", "Kelas", "Orang Tua/Wali", "No. HP"}, rows);
+        List<Object[]> rows = new ArrayList<>();
+        for (Object[] x : DB.rows("SELECT k.nama_kelas, s.no_absen, s.nis, s.nama, s.tanggal_lahir, s.jenis_kelamin, "
+                + "s.berat_badan, s.tinggi_badan FROM siswa s LEFT JOIN kelas k ON k.id_kelas = s.id_kelas "
+                + "WHERE (? IS NULL OR s.id_kelas = ?) ORDER BY k.tingkat, s.id_kelas, s.no_absen, s.nama", kelas, kelas)) {
+            x[4] = UI.tgl(DB.toDate(x[4]));
+            x[6] = UI.angka(x[6]);
+            x[7] = UI.angka(x[7]);
+            rows.add(x);
+        }
+        r.table(new String[]{"Kelas", "No Absen", "NIS", "Nama Lengkap", "Tanggal Lahir", "Jenis Kelamin", "BB (kg)", "TB (cm)"},
+                rows, null, false);
         r.para("Jumlah siswa: " + rows.size() + " orang.");
         return r.ttd(ttdKepsek());
     }
@@ -297,7 +303,7 @@ public class FormLaporan extends BasePanel {
         List<Object[]> rows = new ArrayList<>();
         long totalLunas = 0;
         for (Object[] x : DB.rows("SELECT p.no_transaksi, DATE_FORMAT(p.tanggal,'%d-%m-%Y'), s.nis, s.nama, IFNULL(k.nama_kelas,'-'), "
-                + "(SELECT GROUP_CONCAT(d.bulan, ', ') FROM detail_pembayaran_spp d "
+                + "(SELECT " + DB.groupConcat("d.bulan", ", ") + " FROM detail_pembayaran_spp d "
                 + "WHERE d.no_transaksi = p.no_transaksi), p.metode, p.status, p.total FROM pembayaran_spp p "
                 + "JOIN siswa s ON s.nis = p.nis LEFT JOIN kelas k ON k.id_kelas = s.id_kelas "
                 + "WHERE DATE(p.tanggal) BETWEEN ? AND ? AND (? IS NULL OR p.status = ?) ORDER BY p.tanggal",

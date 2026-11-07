@@ -1,12 +1,15 @@
 package akademik.view;
 
 import akademik.config.Session;
+import akademik.util.Avatar;
 import akademik.util.UI;
 import akademik.util.UI.SideButton;
 import akademik.view.akademik.FormAbsensiGuru;
 import akademik.view.akademik.FormAbsensiSiswa;
 import akademik.view.akademik.FormInputNilai;
 import akademik.view.akademik.FormJadwalUjian;
+import akademik.view.akademik.FormMonitorAbsensiGuru;
+import akademik.view.akademik.FormMonitorAbsensiSiswa;
 import akademik.view.keuangan.FormBayarSpp;
 import akademik.view.keuangan.FormTransaksiSpp;
 import akademik.view.laporan.FormLaporan;
@@ -24,9 +27,6 @@ import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +35,6 @@ import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JComponent;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -45,87 +44,29 @@ import javax.swing.border.MatteBorder;
 /**
  * MENU UTAMA - berisi sidebar menu sesuai hak akses aktor dan area konten.
  */
-public class MenuUtama extends JFrame {
-
-    private final JPanel content = new JPanel(new BorderLayout());
-    private final JPanel menu = new JPanel();
+public class MenuUtama extends javax.swing.JFrame {
     private final List<SideButton> buttons = new ArrayList<>();
 
     public MenuUtama() {
+        initComponents();
+        setup();
+    }
+
+    private void setup() {
         setTitle("Sistem Informasi Akademik - " + Session.namaSekolah);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(1280, 760);
         setMinimumSize(new Dimension(1100, 650));
         setLocationRelativeTo(null);
         setExtendedState(MAXIMIZED_BOTH);
-
-        JPanel root = new JPanel(new BorderLayout());
-        root.add(topBar(), BorderLayout.NORTH);
-        root.add(sidebar(), BorderLayout.WEST);
-        content.setBackground(UI.BG);
-        root.add(content, BorderLayout.CENTER);
-        setContentPane(root);
-        buildMenu();
-    }
-
-    private JPanel topBar() {
-        JPanel p = new JPanel(new BorderLayout());
-        p.setBackground(Color.WHITE);
-        p.setBorder(new MatteBorder(0, 0, 1, 0, UI.BORDER));
-        JLabel left = new JLabel(Session.namaSekolah + "  |  Sistem Informasi Akademik");
-        left.setFont(UI.BOLD.deriveFont(15f));
-        left.setForeground(UI.PRIMARY_DARK);
-        left.setBorder(new EmptyBorder(12, 20, 12, 20));
-        JLabel right = new JLabel(Session.periode() + "   |   " + UI.hariTgl(LocalDate.now()));
-        right.setForeground(UI.GRAY);
-        right.setBorder(new EmptyBorder(12, 20, 12, 20));
-        p.add(left, BorderLayout.WEST);
-        p.add(right, BorderLayout.EAST);
-        return p;
-    }
-
-    private JComponent sidebar() {
-        JPanel side = new JPanel(new BorderLayout());
-        side.setBackground(UI.SIDEBAR);
-        side.setPreferredSize(new Dimension(240, 10));
-
-        // profil pengguna
-        JPanel prof = new JPanel(new BorderLayout(10, 0));
-        prof.setOpaque(false);
-        prof.setBorder(new EmptyBorder(18, 18, 14, 14));
-        String initial = Session.nama == null || Session.nama.isEmpty() ? "?" : Session.nama.substring(0, 1).toUpperCase();
-        JComponent avatar = new JComponent() {
-            @Override
-            protected void paintComponent(Graphics g) {
-                Graphics2D g2 = (Graphics2D) g.create();
-                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(new Color(0x3B82F6));
-                g2.fillOval(0, 0, 42, 42);
-                g2.setColor(Color.WHITE);
-                g2.setFont(new Font("Segoe UI", Font.BOLD, 18));
-                int w = g2.getFontMetrics().stringWidth(initial);
-                g2.drawString(initial, 21 - w / 2, 28);
-                g2.dispose();
-            }
-        };
-        avatar.setPreferredSize(new Dimension(42, 42));
-        JLabel nm = new JLabel("<html><b>" + Session.nama + "</b><br><font color='#93C5FD'>"
+        lblAplikasi.setText(Session.namaSekolah + "  |  Sistem Informasi Akademik");
+        lblPeriode.setText(Session.periode() + "   |   " + UI.hariTgl(LocalDate.now()));
+        avatar.setInitial(Session.nama);
+        lblPengguna.setText("<html><b>" + Session.nama + "</b><br><font color='#93C5FD'>"
                 + Session.roleLabel() + (Session.refId != null ? " - " + Session.refId : "") + "</font></html>");
-        nm.setForeground(Color.WHITE);
-        prof.add(avatar, BorderLayout.WEST);
-        prof.add(nm, BorderLayout.CENTER);
-        side.add(prof, BorderLayout.NORTH);
-
-        menu.setLayout(new BoxLayout(menu, BoxLayout.Y_AXIS));
-        menu.setOpaque(false);
-        JScrollPane sp = new JScrollPane(menu);
-        sp.setBorder(BorderFactory.createEmptyBorder());
-        sp.setOpaque(false);
-        sp.getViewport().setOpaque(false);
-        sp.getVerticalScrollBar().setUnitIncrement(16);
-        UI.darkScrollBar(sp.getVerticalScrollBar());
-        side.add(sp, BorderLayout.CENTER);
-        return side;
+        scrollMenu.getViewport().setOpaque(false);
+        scrollMenu.getVerticalScrollBar().setUnitIncrement(16);
+        UI.darkScrollBar(scrollMenu.getVerticalScrollBar());
+        buildMenu();
     }
 
     /** Menu disusun berdasarkan hak akses masing-masing aktor. */
@@ -140,8 +81,8 @@ public class MenuUtama extends JFrame {
             item("Data Mata Pelajaran", FormMapel::new);
             section("AKADEMIK");
             item("Jadwal Ujian", () -> new FormJadwalUjian(true));
-            item("Absensi Guru", FormAbsensiGuru::new);
-            item("Absensi Siswa", FormAbsensiSiswa::new);
+            item("Absensi Guru", FormMonitorAbsensiGuru::new);
+            item("Absensi Siswa", FormMonitorAbsensiSiswa::new);
             section("KEUANGAN");
             item("Transaksi SPP", FormTransaksiSpp::new);
             section("LAPORAN");
@@ -153,7 +94,7 @@ public class MenuUtama extends JFrame {
             item("Dashboard", PanelDashboard::new);
             section("AKADEMIK");
             item("Absensi Guru (Saya)", FormAbsensiGuru::new);
-            item("Absensi Siswa", FormAbsensiSiswa::new);
+            item("Absensi Siswa", FormMonitorAbsensiSiswa::new);
             item("Input Nilai", FormInputNilai::new);
             item("Jadwal Ujian", () -> new FormJadwalUjian(false));
             section("LAPORAN");
@@ -171,12 +112,11 @@ public class MenuUtama extends JFrame {
         section("AKUN");
         SideButton pass = new SideButton("Ganti Password");
         pass.addActionListener(e -> new DialogGantiPassword(this).setVisible(true));
-        menu.add(pass);
+        pnlMenu.add(pass);
         SideButton out = new SideButton("Logout");
         out.addActionListener(e -> logout());
-        menu.add(out);
-        menu.add(Box.createVerticalStrut(16));
-
+        pnlMenu.add(out);
+        pnlMenu.add(Box.createVerticalStrut(16));
         if (!buttons.isEmpty()) {
             buttons.get(0).doClick();
         }
@@ -188,13 +128,13 @@ public class MenuUtama extends JFrame {
         l.setForeground(new Color(0x7F93B5));
         l.setBorder(new EmptyBorder(14, 24, 4, 10));
         l.setAlignmentX(Component.LEFT_ALIGNMENT);
-        menu.add(l);
+        pnlMenu.add(l);
     }
 
     private void item(String text, Supplier<JComponent> factory) {
         SideButton b = new SideButton(text);
         b.addActionListener(e -> open(b, factory));
-        menu.add(b);
+        pnlMenu.add(b);
         buttons.add(b);
     }
 
@@ -202,10 +142,10 @@ public class MenuUtama extends JFrame {
         setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             JComponent c = factory.get();
-            content.removeAll();
-            content.add(c, BorderLayout.CENTER);
-            content.revalidate();
-            content.repaint();
+            pnlContent.removeAll();
+            pnlContent.add(c, BorderLayout.CENTER);
+            pnlContent.revalidate();
+            pnlContent.repaint();
             for (SideButton x : buttons) {
                 x.setActive(x == b);
             }
@@ -223,4 +163,85 @@ public class MenuUtama extends JFrame {
             new FormLogin().setVisible(true);
         }
     }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+        setDefaultCloseOperation(3);
+        getContentPane().setLayout(new java.awt.BorderLayout(0, 0));
+
+        jPanel1 = new javax.swing.JPanel();
+        jPanel1.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(220, 227, 236)));
+        jPanel1.setLayout(new java.awt.BorderLayout(0, 0));
+        lblAplikasi = new javax.swing.JLabel();
+        lblAplikasi.setText("SMP Dharma Pertiwi  |  Sistem Informasi Akademik");
+        lblAplikasi.setFont(new java.awt.Font("Segoe UI", 1, 15));
+        lblAplikasi.setForeground(new java.awt.Color(15, 39, 71));
+        lblAplikasi.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 20, 12, 20));
+        jPanel1.add(lblAplikasi, java.awt.BorderLayout.WEST);
+
+        lblPeriode = new javax.swing.JLabel();
+        lblPeriode.setText("Tahun Ajaran");
+        lblPeriode.setForeground(new java.awt.Color(100, 116, 139));
+        lblPeriode.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 20, 12, 20));
+        jPanel1.add(lblPeriode, java.awt.BorderLayout.EAST);
+
+        getContentPane().add(jPanel1, java.awt.BorderLayout.NORTH);
+
+        jPanel2 = new javax.swing.JPanel();
+        jPanel2.setBackground(new java.awt.Color(19, 40, 74));
+        jPanel2.setPreferredSize(new java.awt.Dimension(240, 10));
+        jPanel2.setLayout(new java.awt.BorderLayout(0, 0));
+        jPanel3 = new javax.swing.JPanel();
+        jPanel3.setOpaque(false);
+        jPanel3.setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 18, 14, 14));
+        jPanel3.setLayout(new java.awt.BorderLayout(10, 0));
+        avatar = new akademik.util.Avatar();
+        jPanel3.add(avatar, java.awt.BorderLayout.WEST);
+
+        lblPengguna = new javax.swing.JLabel();
+        lblPengguna.setText("Nama Pengguna");
+        lblPengguna.setForeground(new java.awt.Color(255, 255, 255));
+        jPanel3.add(lblPengguna, java.awt.BorderLayout.CENTER);
+
+        jPanel2.add(jPanel3, java.awt.BorderLayout.NORTH);
+
+        scrollMenu = new javax.swing.JScrollPane();
+        scrollMenu.setOpaque(false);
+        scrollMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        pnlMenu = new javax.swing.JPanel();
+        pnlMenu.setOpaque(false);
+        pnlMenu.setAlignmentX(0.0F);
+        pnlMenu.setLayout(new javax.swing.BoxLayout(pnlMenu, 1));
+        scrollMenu.setViewportView(pnlMenu);
+
+        jPanel2.add(scrollMenu, java.awt.BorderLayout.CENTER);
+
+        getContentPane().add(jPanel2, java.awt.BorderLayout.WEST);
+
+        pnlContent = new javax.swing.JPanel();
+        pnlContent.setBackground(new java.awt.Color(241, 245, 249));
+        pnlContent.setLayout(new java.awt.BorderLayout(0, 0));
+        getContentPane().add(pnlContent, java.awt.BorderLayout.CENTER);
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private akademik.util.Avatar avatar;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JLabel lblAplikasi;
+    private javax.swing.JLabel lblPengguna;
+    private javax.swing.JLabel lblPeriode;
+    private javax.swing.JPanel pnlContent;
+    private javax.swing.JPanel pnlMenu;
+    private javax.swing.JScrollPane scrollMenu;
+    // End of variables declaration//GEN-END:variables
 }

@@ -2,14 +2,13 @@ package akademik.view.akademik;
 
 import akademik.config.DB;
 import akademik.config.Session;
+import akademik.util.FlatButton;
 import akademik.util.SppService;
 import akademik.util.UI;
 import akademik.util.UI.Item;
-import akademik.view.BasePanel;
 import java.awt.BorderLayout;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -20,12 +19,10 @@ import javax.swing.table.DefaultTableModel;
  * FORM INPUT NILAI (Guru) - input nilai tugas, UTS, dan UAS untuk mata pelajaran yang diampu.
  * Siswa yang belum lunas SPP tidak dapat mengikuti ujian, sehingga kolom UTS/UAS-nya dikunci.
  */
-public class FormInputNilai extends BasePanel {
+public class FormInputNilai extends javax.swing.JPanel {
 
-    private static final int C_NIS = 0, C_IZIN_UTS = 2, C_IZIN_UAS = 3, C_TUGAS = 4, C_UTS = 5, C_UAS = 6, C_AKHIR = 7, C_PRED = 8;
+    private static final int C_NIS = 0, C_IZIN_UTS = 2, C_IZIN_UAS = 3, C_TUGAS = 4, C_UTS = 5, C_UAS = 6;
 
-    private final JComboBox<Item> cbKelas = UI.combo();
-    private final JLabel lblInfo = UI.alert();
     private final DefaultTableModel model = new DefaultTableModel(new String[]{"NIS", "Nama Siswa", "Izin UTS", "Izin UAS",
         "Tugas", "UTS", "UAS", "Nilai Akhir", "Predikat"}, 0) {
         @Override
@@ -42,11 +39,14 @@ public class FormInputNilai extends BasePanel {
             return false;
         }
     };
-    private final JTable table = UI.table(model);
     private Object[] mapel;
 
     public FormInputNilai() {
-        super("Input Nilai", Session.periode() + "  |  Nilai Akhir = 30% Tugas + 30% UTS + 40% UAS");
+        initComponents();
+        setup();
+    }
+
+    private void setup() {
         mapel = Session.mapelGuru();
         table.setAutoCreateRowSorter(false);
         table.setSurrendersFocusOnKeystroke(true);
@@ -54,35 +54,20 @@ public class FormInputNilai extends BasePanel {
         UI.statusColumns(table, C_IZIN_UTS, C_IZIN_UAS);
         UI.widths(table, 90, 230, 80, 80, 70, 70, 70, 90, 70);
         UI.loadCombo(cbKelas, null, "SELECT id_kelas, nama_kelas FROM kelas ORDER BY tingkat, id_kelas");
-
-        JButton bTampil = UI.button("Tampilkan", UI.INFO);
-        JButton bSimpan = UI.button("Simpan Nilai", UI.SUCCESS);
-        bTampil.addActionListener(e -> run(this::load));
+        lblMapel.setText(mapel == null ? "-" : mapel[1] + " (KKM " + mapel[2] + ")  |  " + Session.periode());
+        btnTampil.addActionListener(e -> run(this::load));
         cbKelas.addActionListener(e -> run(this::load));
-        bSimpan.addActionListener(e -> run(this::simpan));
-
-        String namaMapel = mapel == null ? "-" : mapel[1] + " (KKM " + mapel[2] + ")";
-        JPanel top = new JPanel(new BorderLayout(0, 8));
-        top.add(UI.row(new JLabel("Mata Pelajaran: "), bold(namaMapel), new JLabel("   Kelas:"), cbKelas, bTampil, bSimpan),
-                BorderLayout.NORTH);
-        UI.setAlert(lblInfo, "Kolom <b>UTS/UAS terkunci</b> untuk siswa yang SPP-nya belum lunas, karena siswa tersebut "
-                + "<b>tidak dapat mengikuti ujian</b>. Klik dua kali pada sel untuk mengisi nilai (0 - 100).", UI.INFO);
-        top.add(lblInfo, BorderLayout.CENTER);
-        body.add(UI.card("Pilih Kelas", top), BorderLayout.NORTH);
-        body.add(UI.card("Daftar Nilai Siswa", UI.scroll(table)), BorderLayout.CENTER);
-
+        btnSimpan.addActionListener(e -> run(this::simpan));
         if (mapel == null) {
-            bSimpan.setEnabled(false);
+            btnSimpan.setEnabled(false);
             UI.setAlert(lblInfo, "Anda belum memiliki mata pelajaran. Hubungi admin untuk mengatur mata pelajaran pada Data Guru.", UI.DANGER);
         } else {
             load();
         }
     }
 
-    private JLabel bold(String s) {
-        JLabel l = new JLabel(s);
-        l.setFont(UI.BOLD);
-        return l;
+    private void run(Runnable r) {
+        UI.run(this, r);
     }
 
     private void load() {
@@ -92,7 +77,7 @@ public class FormInputNilai extends BasePanel {
         List<Object[]> rows = new ArrayList<>();
         for (Object[] r : DB.rows("SELECT s.nis, s.nama, n.nilai_tugas, n.nilai_uts, n.nilai_uas, n.nilai_akhir, n.predikat "
                 + "FROM siswa s LEFT JOIN nilai n ON n.nis = s.nis AND n.kode_mapel = ? AND n.tahun_ajaran = ? AND n.semester = ? "
-                + "WHERE s.id_kelas = ? ORDER BY s.nama", mapel[0], Session.tahunAjaran, Session.semester, UI.id(cbKelas))) {
+                + "WHERE s.id_kelas = ? ORDER BY s.no_absen, s.nama", mapel[0], Session.tahunAjaran, Session.semester, UI.id(cbKelas))) {
             String nis = DB.str(r[0]);
             rows.add(new Object[]{nis, r[1],
                 SppService.bolehUjian(nis, "UTS") ? "Boleh" : "Diblokir",
@@ -181,4 +166,135 @@ public class FormInputNilai extends BasePanel {
         UI.info(this, msg);
         load();
     }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+        setBackground(new java.awt.Color(241, 245, 249));
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
+        setLayout(new java.awt.BorderLayout(0, 14));
+
+        jPanel1 = new javax.swing.JPanel();
+        jPanel1.setOpaque(false);
+        jPanel1.setLayout(new java.awt.BorderLayout(0, 2));
+        lblInputNilai = new javax.swing.JLabel();
+        lblInputNilai.setText("Input Nilai");
+        lblInputNilai.setFont(new java.awt.Font("Segoe UI", 1, 22));
+        lblInputNilai.setForeground(new java.awt.Color(15, 39, 71));
+        jPanel1.add(lblInputNilai, java.awt.BorderLayout.NORTH);
+
+        lblNilaiAkhir30 = new javax.swing.JLabel();
+        lblNilaiAkhir30.setText("Nilai Akhir = 30% Tugas + 30% UTS + 40% UAS");
+        lblNilaiAkhir30.setForeground(new java.awt.Color(100, 116, 139));
+        jPanel1.add(lblNilaiAkhir30, java.awt.BorderLayout.CENTER);
+
+        add(jPanel1, java.awt.BorderLayout.NORTH);
+
+        jPanel2 = new javax.swing.JPanel();
+        jPanel2.setOpaque(false);
+        jPanel2.setLayout(new java.awt.BorderLayout(14, 14));
+        jPanel3 = new javax.swing.JPanel();
+        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel3.setLayout(new java.awt.BorderLayout(0, 10));
+        lblPilihKelas = new javax.swing.JLabel();
+        lblPilihKelas.setText("Pilih Kelas");
+        lblPilihKelas.setFont(new java.awt.Font("Segoe UI", 1, 15));
+        lblPilihKelas.setForeground(new java.awt.Color(15, 39, 71));
+        jPanel3.add(lblPilihKelas, java.awt.BorderLayout.NORTH);
+
+        jPanel4 = new javax.swing.JPanel();
+        jPanel4.setOpaque(false);
+        jPanel4.setLayout(new java.awt.BorderLayout(0, 8));
+        jPanel5 = new javax.swing.JPanel();
+        jPanel5.setOpaque(false);
+        jPanel5.setLayout(new java.awt.FlowLayout(0, 8, 4));
+        lblMataPelajaran = new javax.swing.JLabel();
+        lblMataPelajaran.setText("Mata Pelajaran: ");
+        jPanel5.add(lblMataPelajaran);
+
+        lblMapel = new javax.swing.JLabel();
+        lblMapel.setText("Mata Pelajaran");
+        lblMapel.setFont(new java.awt.Font("Segoe UI", 1, 13));
+        jPanel5.add(lblMapel);
+
+        lblKelas = new javax.swing.JLabel();
+        lblKelas.setText("   Kelas:");
+        jPanel5.add(lblKelas);
+
+        cbKelas = UI.combo();
+        jPanel5.add(cbKelas);
+
+        btnTampil = new akademik.util.FlatButton();
+        btnTampil.setText("Tampilkan");
+        btnTampil.setColor(new java.awt.Color(14, 116, 144));
+        jPanel5.add(btnTampil);
+
+        btnSimpan = new akademik.util.FlatButton();
+        btnSimpan.setText("Simpan Nilai");
+        btnSimpan.setColor(new java.awt.Color(21, 128, 61));
+        jPanel5.add(btnSimpan);
+
+        jPanel4.add(jPanel5, java.awt.BorderLayout.NORTH);
+
+        lblInfo = new javax.swing.JLabel();
+        lblInfo.setText("<html>Kolom <b>UTS/UAS terkunci</b> untuk siswa yang SPP-nya belum lunas, karena siswa tersebut <b>tidak dapat mengikuti ujian</b>. Klik dua kali pada sel untuk mengisi nilai (0 - 100).</html>");
+        lblInfo.setForeground(new java.awt.Color(9, 81, 100));
+        lblInfo.setBackground(new java.awt.Color(226, 238, 241));
+        lblInfo.setOpaque(true);
+        lblInfo.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 5, 0, 0, new java.awt.Color(14, 116, 144)), javax.swing.BorderFactory.createEmptyBorder(10, 12, 10, 12)));
+        jPanel4.add(lblInfo, java.awt.BorderLayout.CENTER);
+
+        jPanel3.add(jPanel4, java.awt.BorderLayout.CENTER);
+
+        jPanel2.add(jPanel3, java.awt.BorderLayout.NORTH);
+
+        jPanel6 = new javax.swing.JPanel();
+        jPanel6.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel6.setLayout(new java.awt.BorderLayout(0, 10));
+        lblDaftarNilaiSiswa = new javax.swing.JLabel();
+        lblDaftarNilaiSiswa.setText("Daftar Nilai Siswa");
+        lblDaftarNilaiSiswa.setFont(new java.awt.Font("Segoe UI", 1, 15));
+        lblDaftarNilaiSiswa.setForeground(new java.awt.Color(15, 39, 71));
+        jPanel6.add(lblDaftarNilaiSiswa, java.awt.BorderLayout.NORTH);
+
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jScrollPane1.setOpaque(false);
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false));
+        table = UI.table(model);
+        jScrollPane1.setViewportView(table);
+
+        jPanel6.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        jPanel2.add(jPanel6, java.awt.BorderLayout.CENTER);
+
+        add(jPanel2, java.awt.BorderLayout.CENTER);
+
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private akademik.util.FlatButton btnSimpan;
+    private akademik.util.FlatButton btnTampil;
+    private javax.swing.JComboBox<akademik.util.UI.Item> cbKelas;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblDaftarNilaiSiswa;
+    private javax.swing.JLabel lblInfo;
+    private javax.swing.JLabel lblInputNilai;
+    private javax.swing.JLabel lblKelas;
+    private javax.swing.JLabel lblMapel;
+    private javax.swing.JLabel lblMataPelajaran;
+    private javax.swing.JLabel lblNilaiAkhir30;
+    private javax.swing.JLabel lblPilihKelas;
+    private javax.swing.JTable table;
+    // End of variables declaration//GEN-END:variables
 }

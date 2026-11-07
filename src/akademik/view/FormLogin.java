@@ -2,27 +2,19 @@ package akademik.view;
 
 import akademik.config.DB;
 import akademik.config.Session;
+import akademik.util.FlatButton;
+import akademik.util.GradientPanel;
+import akademik.util.Logo;
 import akademik.util.UI;
-import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.GradientPaint;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.Image;
 import java.awt.Insets;
-import java.awt.RenderingHints;
-import java.net.URL;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
-import javax.swing.JComponent;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
@@ -33,156 +25,57 @@ import javax.swing.border.EmptyBorder;
 /**
  * FORM LOGIN - pengguna memilih aktor (Admin / Guru / Siswa) lalu memasukkan username & password.
  */
-public class FormLogin extends JFrame {
-
-    private final JComboBox<String> cbRole = new JComboBox<>(new String[]{"Admin", "Guru", "Siswa"});
-    private final JLabel lblUser = new JLabel("Username");
-    private final JTextField txtUser = new JTextField(20);
-    private final JPasswordField txtPass = new JPasswordField(20);
-    private final JLabel lblInfo = new JLabel(" ");
+public class FormLogin extends javax.swing.JFrame {
 
     public FormLogin() {
-        setTitle("Login - Sistem Informasi Akademik");
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(860, 500);
-        setResizable(false);
-        setLocationRelativeTo(null);
-
-        // memuat nama sekolah & tahun ajaran (sekaligus mengecek koneksi database)
-        String periode = "";
-        try {
-            Session.loadPengaturan();
-            periode = Session.periode();
-        } catch (Exception ex) {
-            lblInfo.setText("<html>Database belum terhubung: " + String.valueOf(ex.getMessage()).replace("\n", "<br>") + "</html>");
-        }
-
-        JPanel root = new JPanel(new GridLayout(1, 2));
-        root.add(brandPanel(periode));
-        root.add(formPanel());
-        setContentPane(root);
-        getRootPane().setDefaultButton(null);
+        initComponents();
+        setup();
     }
 
-    private JPanel brandPanel(String periode) {
-        JPanel p = new JPanel(new GridBagLayout()) {
-            @Override
-            protected void paintComponent(Graphics g) {
-                Graphics2D g2 = (Graphics2D) g;
-                g2.setPaint(new GradientPaint(0, 0, UI.PRIMARY_DARK, getWidth(), getHeight(), UI.PRIMARY));
-                g2.fillRect(0, 0, getWidth(), getHeight());
-            }
-        };
-        GridBagConstraints c = new GridBagConstraints();
-        c.gridx = 0;
-        c.insets = new Insets(6, 30, 6, 30);
-        p.add(logo(), c);
-        p.add(label("SISTEM INFORMASI AKADEMIK", 15, Font.BOLD, new Color(0xBFDBFE)), c);
-        p.add(label(Session.namaSekolah.toUpperCase(), 26, Font.BOLD, Color.WHITE), c);
-        p.add(label(periode, 13, Font.PLAIN, new Color(0xDBEAFE)), c);
-        c.insets = new Insets(26, 30, 6, 30);
-        p.add(label("<html><center>Absensi &bull; Nilai &bull; Raport &bull; Jadwal Ujian &bull; Pembayaran SPP</center></html>",
-                12, Font.PLAIN, new Color(0xBFDBFE)), c);
-        return p;
+    /** Menambah satu baris komponen (lebar penuh) ke form login. */
+    private static void baris(JPanel p, java.awt.Component comp, int y, int top, int bottom) {
+        GridBagConstraints g = new GridBagConstraints();
+        g.gridx = 0;
+        g.gridy = y;
+        g.fill = GridBagConstraints.HORIZONTAL;
+        g.weightx = 1;
+        g.insets = new Insets(top, 0, bottom, 0);
+        p.add(comp, g);
     }
 
-    /** Logo sekolah: letakkan file logo.png di src/akademik/img/ untuk mengganti logo default. */
-    private JComponent logo() {
-        URL url = getClass().getResource("/akademik/img/logo.png");
-        if (url != null) {
-            Image img = new ImageIcon(url).getImage().getScaledInstance(110, 110, Image.SCALE_SMOOTH);
-            return new JLabel(new ImageIcon(img));
-        }
-        JComponent c = new JComponent() {
-            @Override
-            protected void paintComponent(Graphics g) {
-                Graphics2D g2 = (Graphics2D) g.create();
-                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-                g2.setColor(Color.WHITE);
-                g2.fillOval(0, 0, 100, 100);
-                g2.setColor(new Color(0xFACC15));
-                g2.fillOval(6, 6, 88, 88);
-                g2.setColor(UI.PRIMARY_DARK);
-                g2.fillOval(12, 12, 76, 76);
-                g2.setColor(Color.WHITE);
-                g2.setFont(new Font("Segoe UI", Font.BOLD, 30));
-                String s = "DP";
-                int w = g2.getFontMetrics().stringWidth(s);
-                g2.drawString(s, 50 - w / 2, 61);
-                g2.dispose();
-            }
-        };
-        c.setPreferredSize(new Dimension(100, 100));
-        return c;
-    }
-
-    private JLabel label(String text, int size, int style, Color color) {
+    private static JLabel label(String text, int size, int style, Color color) {
         JLabel l = new JLabel(text, SwingConstants.CENTER);
+        return style(l, size, style, color);
+    }
+
+    private static JLabel style(JLabel l, int size, int style, Color color) {
         l.setFont(new Font("Segoe UI", style, size));
         l.setForeground(color);
         return l;
     }
 
-    private JPanel formPanel() {
-        JPanel p = new JPanel(new GridBagLayout());
-        p.setBackground(Color.WHITE);
-        p.setBorder(new EmptyBorder(30, 46, 30, 46));
-        GridBagConstraints c = new GridBagConstraints();
-        c.gridx = 0;
-        c.fill = GridBagConstraints.HORIZONTAL;
-        c.weightx = 1;
-        c.insets = new Insets(3, 0, 3, 0);
-
-        JLabel title = new JLabel("Selamat Datang");
-        title.setFont(new Font("Segoe UI", Font.BOLD, 26));
-        title.setForeground(UI.PRIMARY_DARK);
-        JLabel sub = new JLabel("Silakan masuk sesuai peran Anda");
-        sub.setForeground(UI.GRAY);
-        p.add(title, c);
-        c.insets = new Insets(0, 0, 18, 0);
-        p.add(sub, c);
-        c.insets = new Insets(3, 0, 3, 0);
-
-        p.add(new JLabel("Masuk sebagai"), c);
-        p.add(cbRole, c);
-        c.insets = new Insets(10, 0, 3, 0);
-        p.add(lblUser, c);
-        c.insets = new Insets(3, 0, 3, 0);
-        p.add(txtUser, c);
-        c.insets = new Insets(10, 0, 3, 0);
-        p.add(new JLabel("Password"), c);
-        c.insets = new Insets(3, 0, 3, 0);
-        p.add(txtPass, c);
-
-        JCheckBox show = new JCheckBox("Tampilkan password");
-        show.setOpaque(false);
-        show.addActionListener(e -> txtPass.setEchoChar(show.isSelected() ? (char) 0 : '•'));
-        p.add(show, c);
-
-        JButton btn = UI.button("MASUK", UI.PRIMARY);
-        btn.setPreferredSize(new Dimension(10, 40));
-        c.insets = new Insets(14, 0, 6, 0);
-        p.add(btn, c);
-        lblInfo.setForeground(UI.DANGER);
-        lblInfo.setFont(UI.SMALL);
-        c.insets = new Insets(4, 0, 0, 0);
-        p.add(lblInfo, c);
-
-        for (JComponent comp : new JComponent[]{cbRole, txtUser, txtPass}) {
-            comp.setPreferredSize(new Dimension(10, 32));
+    private void setup() {
+        setTitle("Login - Sistem Informasi Akademik");
+        setSize(860, 500);
+        setResizable(false);
+        setLocationRelativeTo(null);
+        // memuat nama sekolah & tahun ajaran (sekaligus mengecek koneksi database)
+        try {
+            Session.loadPengaturan();
+            lblSekolah.setText(Session.namaSekolah.toUpperCase());
+            lblPeriode.setText(Session.periode());
+        } catch (Exception ex) {
+            lblPeriode.setText(" ");
+            lblInfo.setText("<html>Database belum terhubung: " + String.valueOf(ex.getMessage()).replace("\n", "<br>") + "</html>");
         }
         cbRole.addActionListener(e -> {
             String r = String.valueOf(cbRole.getSelectedItem());
             lblUser.setText("Guru".equals(r) ? "NIP / ID Guru" : "Siswa".equals(r) ? "NIS" : "Username");
         });
-        btn.addActionListener(e -> login());
+        chkTampil.addActionListener(e -> txtPass.setEchoChar(chkTampil.isSelected() ? (char) 0 : '•'));
+        btnMasuk.addActionListener(e -> login());
         txtUser.addActionListener(e -> txtPass.requestFocus());
         txtPass.addActionListener(e -> login());
-
-        JPanel wrap = new JPanel(new BorderLayout());
-        wrap.add(p);
-        return wrap;
     }
 
     private void login() {
@@ -209,4 +102,222 @@ public class FormLogin extends JFrame {
             UI.error(this, ex);
         }
     }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
+
+        setDefaultCloseOperation(3);
+        getContentPane().setLayout(new java.awt.GridLayout(1, 2, 0, 0));
+
+        jGradientPanel1 = new akademik.util.GradientPanel();
+        jGradientPanel1.setLayout(new java.awt.GridBagLayout());
+        jLogo1 = new akademik.util.Logo();
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 30, 6, 30);
+        jGradientPanel1.add(jLogo1, gridBagConstraints);
+
+        lblSistemInformasiAkademik = new javax.swing.JLabel();
+        lblSistemInformasiAkademik.setText("SISTEM INFORMASI AKADEMIK");
+        lblSistemInformasiAkademik.setFont(new java.awt.Font("Segoe UI", 1, 15));
+        lblSistemInformasiAkademik.setForeground(new java.awt.Color(191, 219, 254));
+        lblSistemInformasiAkademik.setHorizontalAlignment(0);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.insets = new java.awt.Insets(6, 30, 6, 30);
+        jGradientPanel1.add(lblSistemInformasiAkademik, gridBagConstraints);
+
+        lblSekolah = new javax.swing.JLabel();
+        lblSekolah.setText("SMP DHARMA PERTIWI");
+        lblSekolah.setFont(new java.awt.Font("Segoe UI", 1, 26));
+        lblSekolah.setForeground(new java.awt.Color(255, 255, 255));
+        lblSekolah.setHorizontalAlignment(0);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.insets = new java.awt.Insets(6, 30, 6, 30);
+        jGradientPanel1.add(lblSekolah, gridBagConstraints);
+
+        lblPeriode = new javax.swing.JLabel();
+        lblPeriode.setText("Tahun Ajaran");
+        lblPeriode.setForeground(new java.awt.Color(219, 234, 254));
+        lblPeriode.setHorizontalAlignment(0);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.insets = new java.awt.Insets(6, 30, 6, 30);
+        jGradientPanel1.add(lblPeriode, gridBagConstraints);
+
+        lblAbsensiNilaiRaport = new javax.swing.JLabel();
+        lblAbsensiNilaiRaport.setText("Absensi - Nilai - Raport - Jadwal Ujian - Pembayaran SPP");
+        lblAbsensiNilaiRaport.setFont(new java.awt.Font("Segoe UI", 0, 12));
+        lblAbsensiNilaiRaport.setForeground(new java.awt.Color(191, 219, 254));
+        lblAbsensiNilaiRaport.setHorizontalAlignment(0);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.insets = new java.awt.Insets(26, 30, 6, 30);
+        jGradientPanel1.add(lblAbsensiNilaiRaport, gridBagConstraints);
+
+        getContentPane().add(jGradientPanel1);
+
+        jPanel1 = new javax.swing.JPanel();
+        jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(30, 46, 30, 46));
+        jPanel1.setLayout(new java.awt.GridBagLayout());
+        lblSelamatDatang = new javax.swing.JLabel();
+        lblSelamatDatang.setText("Selamat Datang");
+        lblSelamatDatang.setFont(new java.awt.Font("Segoe UI", 1, 26));
+        lblSelamatDatang.setForeground(new java.awt.Color(15, 39, 71));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 0, 3, 0);
+        jPanel1.add(lblSelamatDatang, gridBagConstraints);
+
+        lblSilakanMasukSesuai = new javax.swing.JLabel();
+        lblSilakanMasukSesuai.setText("Silakan masuk sesuai peran Anda");
+        lblSilakanMasukSesuai.setForeground(new java.awt.Color(100, 116, 139));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 18, 0);
+        jPanel1.add(lblSilakanMasukSesuai, gridBagConstraints);
+
+        lblMasukSebagai = new javax.swing.JLabel();
+        lblMasukSebagai.setText("Masuk sebagai");
+        lblMasukSebagai.setForeground(new java.awt.Color(15, 23, 42));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 0, 3, 0);
+        jPanel1.add(lblMasukSebagai, gridBagConstraints);
+
+        cbRole = new JComboBox<>(new String[]{"Admin", "Guru", "Siswa"});
+        cbRole.setPreferredSize(new java.awt.Dimension(10, 32));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 0, 3, 0);
+        jPanel1.add(cbRole, gridBagConstraints);
+
+        lblUser = new javax.swing.JLabel();
+        lblUser.setText("Username");
+        lblUser.setForeground(new java.awt.Color(15, 23, 42));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(10, 0, 3, 0);
+        jPanel1.add(lblUser, gridBagConstraints);
+
+        txtUser = new javax.swing.JTextField();
+        txtUser.setColumns(20);
+        txtUser.setPreferredSize(new java.awt.Dimension(226, 32));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 0, 3, 0);
+        jPanel1.add(txtUser, gridBagConstraints);
+
+        lblPassword = new javax.swing.JLabel();
+        lblPassword.setText("Password");
+        lblPassword.setForeground(new java.awt.Color(15, 23, 42));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(10, 0, 3, 0);
+        jPanel1.add(lblPassword, gridBagConstraints);
+
+        txtPass = new javax.swing.JPasswordField();
+        txtPass.setColumns(20);
+        txtPass.setPreferredSize(new java.awt.Dimension(226, 32));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 0, 3, 0);
+        jPanel1.add(txtPass, gridBagConstraints);
+
+        chkTampil = new javax.swing.JCheckBox();
+        chkTampil.setText("Tampilkan password");
+        chkTampil.setOpaque(false);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 0, 3, 0);
+        jPanel1.add(chkTampil, gridBagConstraints);
+
+        btnMasuk = new akademik.util.FlatButton();
+        btnMasuk.setText("MASUK");
+        btnMasuk.setPreferredSize(new java.awt.Dimension(10, 40));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 9;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(14, 0, 6, 0);
+        jPanel1.add(btnMasuk, gridBagConstraints);
+
+        lblInfo = new javax.swing.JLabel();
+        lblInfo.setText(" ");
+        lblInfo.setFont(new java.awt.Font("Segoe UI", 0, 12));
+        lblInfo.setForeground(new java.awt.Color(185, 28, 28));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 10;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 0, 0, 0);
+        jPanel1.add(lblInfo, gridBagConstraints);
+
+        getContentPane().add(jPanel1);
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private akademik.util.FlatButton btnMasuk;
+    private javax.swing.JComboBox<java.lang.String> cbRole;
+    private javax.swing.JCheckBox chkTampil;
+    private akademik.util.GradientPanel jGradientPanel1;
+    private akademik.util.Logo jLogo1;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblAbsensiNilaiRaport;
+    private javax.swing.JLabel lblInfo;
+    private javax.swing.JLabel lblMasukSebagai;
+    private javax.swing.JLabel lblPassword;
+    private javax.swing.JLabel lblPeriode;
+    private javax.swing.JLabel lblSekolah;
+    private javax.swing.JLabel lblSelamatDatang;
+    private javax.swing.JLabel lblSilakanMasukSesuai;
+    private javax.swing.JLabel lblSistemInformasiAkademik;
+    private javax.swing.JLabel lblUser;
+    private javax.swing.JPasswordField txtPass;
+    private javax.swing.JTextField txtUser;
+    // End of variables declaration//GEN-END:variables
 }

@@ -2,16 +2,15 @@ package akademik.view.akademik;
 
 import akademik.config.DB;
 import akademik.config.Session;
+import akademik.util.FlatButton;
 import akademik.util.Report;
 import akademik.util.SppService;
 import akademik.util.UI;
 import akademik.util.UI.Item;
-import akademik.view.BasePanel;
 import java.awt.BorderLayout;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -23,68 +22,51 @@ import javax.swing.table.DefaultTableModel;
 /**
  * FORM JADWAL UJIAN - Admin: kelola jadwal UTS/UAS. Guru: hanya melihat & mencetak.
  */
-public class FormJadwalUjian extends BasePanel {
+public class FormJadwalUjian extends javax.swing.JPanel {
 
     static final String SQL_HARI = "DATE_FORMAT(j.tanggal,'%W, %d %M %Y')";
     static final String SQL_JAM = "CONCAT(TIME_FORMAT(j.jam_mulai,'%H:%i'),' - ',TIME_FORMAT(j.jam_selesai,'%H:%i'))";
 
     private final boolean editable;
-    private final JComboBox<Item> cbJenis = UI.comboOf("UTS", "UTS - Ujian Tengah Semester", "UAS", "UAS - Ujian Akhir Semester");
-    private final JComboBox<Item> cbKelas = UI.combo();
-    private final JComboBox<Item> cbMapel = UI.combo();
-    private final JSpinner spTanggal = UI.dateSpinner();
-    private final JSpinner spMulai = UI.timeSpinner();
-    private final JSpinner spSelesai = UI.timeSpinner();
-    private final JTextField txtRuang = UI.field();
-    private final JComboBox<Item> cbFJenis = UI.comboOf(null, "Semua Ujian", "UTS", "UTS", "UAS", "UAS");
-    private final JComboBox<Item> cbFKelas = UI.combo();
     private final DefaultTableModel model = UI.model("ID", "Jenis", "Hari, Tanggal", "Jam", "Kelas", "Mata Pelajaran", "Ruang");
-    private final JTable table = UI.table(model);
     private Integer selectedId;
 
+    /** @param editable true untuk admin (boleh mengubah), false untuk guru (hanya lihat) */
     public FormJadwalUjian(boolean editable) {
-        super("Jadwal Ujian", Session.periode() + (editable ? "" : "  (hanya lihat)"));
         this.editable = editable;
+        initComponents();
+        setup();
+    }
+
+    private void setup() {
+        lblSubjudul.setText(Session.periode() + (editable ? "" : "  (hanya lihat)"));
+        pnlForm.setVisible(editable);
         String sqlKelas = "SELECT id_kelas, nama_kelas FROM kelas ORDER BY tingkat, id_kelas";
         UI.loadCombo(cbKelas, null, sqlKelas);
         UI.loadCombo(cbFKelas, "Semua Kelas", sqlKelas);
         UI.loadCombo(cbMapel, null, "SELECT kode_mapel, nama_mapel FROM mapel ORDER BY no_urut");
         UI.setTime(spMulai, LocalTime.of(7, 30));
         UI.setTime(spSelesai, LocalTime.of(9, 0));
-
+        UI.widths(table, 40, 60, 220, 110, 90, 220, 100);
         if (editable) {
-            JPanel form = UI.form(4, "Jenis Ujian", cbJenis, "Kelas", cbKelas, "Mata Pelajaran", cbMapel, "Tanggal", spTanggal,
-                    "Jam Mulai", spMulai, "Jam Selesai", spSelesai, "Ruang", txtRuang);
-            JButton bTambah = UI.button("Tambah", UI.SUCCESS);
-            JButton bUbah = UI.button("Ubah", UI.PRIMARY);
-            JButton bHapus = UI.button("Hapus", UI.DANGER);
-            JButton bBersih = UI.button("Bersihkan", UI.GRAY);
-            bTambah.addActionListener(e -> run(this::tambah));
-            bUbah.addActionListener(e -> run(this::ubah));
-            bHapus.addActionListener(e -> run(this::hapus));
-            bBersih.addActionListener(e -> bersih());
-            JPanel top = new JPanel(new BorderLayout());
-            top.add(form, BorderLayout.CENTER);
-            top.add(UI.row(bTambah, bUbah, bHapus, bBersih), BorderLayout.SOUTH);
-            body.add(UI.card("Form Jadwal Ujian", top), BorderLayout.NORTH);
+            btnTambah.addActionListener(e -> run(this::tambah));
+            btnUbah.addActionListener(e -> run(this::ubah));
+            btnHapus.addActionListener(e -> run(this::hapus));
+            btnBersih.addActionListener(e -> bersih());
             table.getSelectionModel().addListSelectionListener(e -> {
                 if (!e.getValueIsAdjusting()) {
                     run(this::pilih);
                 }
             });
         }
-
-        JButton bCetak = UI.button("Cetak Jadwal", UI.PURPLE);
-        bCetak.addActionListener(e -> run(() -> laporan(UI.id(cbFJenis), UI.id(cbFKelas)).show(this)));
-        JPanel list = new JPanel(new BorderLayout(0, 8));
-        list.add(UI.row(new JLabel("Jenis:"), cbFJenis, new JLabel("Kelas:"), cbFKelas, bCetak), BorderLayout.NORTH);
-        list.add(UI.scroll(table), BorderLayout.CENTER);
-        body.add(UI.card("Daftar Jadwal Ujian", list), BorderLayout.CENTER);
-        UI.widths(table, 40, 60, 220, 110, 90, 220, 100);
-
+        btnCetak.addActionListener(e -> run(() -> laporan(UI.id(cbFJenis), UI.id(cbFKelas)).show(this)));
         cbFJenis.addActionListener(e -> run(this::load));
         cbFKelas.addActionListener(e -> run(this::load));
         load();
+    }
+
+    private void run(Runnable r) {
+        UI.run(this, r);
     }
 
     private void load() {
@@ -199,4 +181,315 @@ public class FormJadwalUjian extends BasePanel {
         r.ttd(new String[]{"Kepala Sekolah", Session.kepalaSekolah, "NIP. " + Session.nipKepsek});
         return r;
     }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
+
+        setBackground(new java.awt.Color(241, 245, 249));
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
+        setLayout(new java.awt.BorderLayout(0, 14));
+
+        jPanel1 = new javax.swing.JPanel();
+        jPanel1.setOpaque(false);
+        jPanel1.setLayout(new java.awt.BorderLayout(0, 2));
+        lblJadwalUjian = new javax.swing.JLabel();
+        lblJadwalUjian.setText("Jadwal Ujian");
+        lblJadwalUjian.setFont(new java.awt.Font("Segoe UI", 1, 22));
+        lblJadwalUjian.setForeground(new java.awt.Color(15, 39, 71));
+        jPanel1.add(lblJadwalUjian, java.awt.BorderLayout.NORTH);
+
+        lblSubjudul = new javax.swing.JLabel();
+        lblSubjudul.setText("Tahun Ajaran");
+        lblSubjudul.setForeground(new java.awt.Color(100, 116, 139));
+        jPanel1.add(lblSubjudul, java.awt.BorderLayout.CENTER);
+
+        add(jPanel1, java.awt.BorderLayout.NORTH);
+
+        jPanel2 = new javax.swing.JPanel();
+        jPanel2.setOpaque(false);
+        jPanel2.setLayout(new java.awt.BorderLayout(14, 14));
+        pnlForm = new javax.swing.JPanel();
+        pnlForm.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        pnlForm.setLayout(new java.awt.BorderLayout(0, 10));
+        lblFormJadwalUjian = new javax.swing.JLabel();
+        lblFormJadwalUjian.setText("Form Jadwal Ujian");
+        lblFormJadwalUjian.setFont(new java.awt.Font("Segoe UI", 1, 15));
+        lblFormJadwalUjian.setForeground(new java.awt.Color(15, 39, 71));
+        pnlForm.add(lblFormJadwalUjian, java.awt.BorderLayout.NORTH);
+
+        jPanel3 = new javax.swing.JPanel();
+        jPanel3.setOpaque(false);
+        jPanel3.setLayout(new java.awt.BorderLayout(0, 0));
+        jPanel4 = new javax.swing.JPanel();
+        jPanel4.setOpaque(false);
+        jPanel4.setLayout(new java.awt.GridBagLayout());
+        lblJenisUjian = new javax.swing.JLabel();
+        lblJenisUjian.setText("Jenis Ujian");
+        lblJenisUjian.setForeground(new java.awt.Color(15, 23, 42));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel4.add(lblJenisUjian, gridBagConstraints);
+
+        cbJenis = UI.comboOf("UTS", "UTS - Ujian Tengah Semester", "UAS", "UAS - Ujian Akhir Semester");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel4.add(cbJenis, gridBagConstraints);
+
+        lblKelas = new javax.swing.JLabel();
+        lblKelas.setText("Kelas");
+        lblKelas.setForeground(new java.awt.Color(15, 23, 42));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel4.add(lblKelas, gridBagConstraints);
+
+        cbKelas = UI.combo();
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel4.add(cbKelas, gridBagConstraints);
+
+        lblMataPelajaran = new javax.swing.JLabel();
+        lblMataPelajaran.setText("Mata Pelajaran");
+        lblMataPelajaran.setForeground(new java.awt.Color(15, 23, 42));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 4;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel4.add(lblMataPelajaran, gridBagConstraints);
+
+        cbMapel = UI.combo();
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 5;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel4.add(cbMapel, gridBagConstraints);
+
+        lblTanggal = new javax.swing.JLabel();
+        lblTanggal.setText("Tanggal");
+        lblTanggal.setForeground(new java.awt.Color(15, 23, 42));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 6;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel4.add(lblTanggal, gridBagConstraints);
+
+        spTanggal = UI.dateSpinner();
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 7;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel4.add(spTanggal, gridBagConstraints);
+
+        lblJamMulai = new javax.swing.JLabel();
+        lblJamMulai.setText("Jam Mulai");
+        lblJamMulai.setForeground(new java.awt.Color(15, 23, 42));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel4.add(lblJamMulai, gridBagConstraints);
+
+        spMulai = UI.timeSpinner();
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel4.add(spMulai, gridBagConstraints);
+
+        lblJamSelesai = new javax.swing.JLabel();
+        lblJamSelesai.setText("Jam Selesai");
+        lblJamSelesai.setForeground(new java.awt.Color(15, 23, 42));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel4.add(lblJamSelesai, gridBagConstraints);
+
+        spSelesai = UI.timeSpinner();
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel4.add(spSelesai, gridBagConstraints);
+
+        lblRuang = new javax.swing.JLabel();
+        lblRuang.setText("Ruang");
+        lblRuang.setForeground(new java.awt.Color(15, 23, 42));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 4;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel4.add(lblRuang, gridBagConstraints);
+
+        txtRuang = new javax.swing.JTextField();
+        txtRuang.setColumns(16);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 5;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel4.add(txtRuang, gridBagConstraints);
+
+        jPanel3.add(jPanel4, java.awt.BorderLayout.CENTER);
+
+        jPanel5 = new javax.swing.JPanel();
+        jPanel5.setOpaque(false);
+        jPanel5.setLayout(new java.awt.FlowLayout(0, 8, 4));
+        btnTambah = new akademik.util.FlatButton();
+        btnTambah.setText("Tambah");
+        btnTambah.setColor(new java.awt.Color(21, 128, 61));
+        jPanel5.add(btnTambah);
+
+        btnUbah = new akademik.util.FlatButton();
+        btnUbah.setText("Ubah");
+        jPanel5.add(btnUbah);
+
+        btnHapus = new akademik.util.FlatButton();
+        btnHapus.setText("Hapus");
+        btnHapus.setColor(new java.awt.Color(185, 28, 28));
+        jPanel5.add(btnHapus);
+
+        btnBersih = new akademik.util.FlatButton();
+        btnBersih.setText("Bersihkan");
+        btnBersih.setColor(new java.awt.Color(100, 116, 139));
+        jPanel5.add(btnBersih);
+
+        jPanel3.add(jPanel5, java.awt.BorderLayout.SOUTH);
+
+        pnlForm.add(jPanel3, java.awt.BorderLayout.CENTER);
+
+        jPanel2.add(pnlForm, java.awt.BorderLayout.NORTH);
+
+        jPanel6 = new javax.swing.JPanel();
+        jPanel6.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel6.setLayout(new java.awt.BorderLayout(0, 10));
+        lblDaftarJadwalUjian = new javax.swing.JLabel();
+        lblDaftarJadwalUjian.setText("Daftar Jadwal Ujian");
+        lblDaftarJadwalUjian.setFont(new java.awt.Font("Segoe UI", 1, 15));
+        lblDaftarJadwalUjian.setForeground(new java.awt.Color(15, 39, 71));
+        jPanel6.add(lblDaftarJadwalUjian, java.awt.BorderLayout.NORTH);
+
+        jPanel7 = new javax.swing.JPanel();
+        jPanel7.setOpaque(false);
+        jPanel7.setLayout(new java.awt.BorderLayout(0, 8));
+        jPanel8 = new javax.swing.JPanel();
+        jPanel8.setOpaque(false);
+        jPanel8.setLayout(new java.awt.FlowLayout(0, 8, 4));
+        lblJenis = new javax.swing.JLabel();
+        lblJenis.setText("Jenis:");
+        jPanel8.add(lblJenis);
+
+        cbFJenis = UI.comboOf(null, "Semua Ujian", "UTS", "UTS", "UAS", "UAS");
+        jPanel8.add(cbFJenis);
+
+        lblKelas2 = new javax.swing.JLabel();
+        lblKelas2.setText("Kelas:");
+        jPanel8.add(lblKelas2);
+
+        cbFKelas = UI.combo();
+        jPanel8.add(cbFKelas);
+
+        btnCetak = new akademik.util.FlatButton();
+        btnCetak.setText("Cetak Jadwal");
+        btnCetak.setColor(new java.awt.Color(109, 40, 217));
+        jPanel8.add(btnCetak);
+
+        jPanel7.add(jPanel8, java.awt.BorderLayout.NORTH);
+
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false));
+        table = UI.table(model);
+        jScrollPane1.setViewportView(table);
+
+        jPanel7.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        jPanel6.add(jPanel7, java.awt.BorderLayout.CENTER);
+
+        jPanel2.add(jPanel6, java.awt.BorderLayout.CENTER);
+
+        add(jPanel2, java.awt.BorderLayout.CENTER);
+
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private akademik.util.FlatButton btnBersih;
+    private akademik.util.FlatButton btnCetak;
+    private akademik.util.FlatButton btnHapus;
+    private akademik.util.FlatButton btnTambah;
+    private akademik.util.FlatButton btnUbah;
+    private javax.swing.JComboBox<akademik.util.UI.Item> cbFJenis;
+    private javax.swing.JComboBox<akademik.util.UI.Item> cbFKelas;
+    private javax.swing.JComboBox<akademik.util.UI.Item> cbJenis;
+    private javax.swing.JComboBox<akademik.util.UI.Item> cbKelas;
+    private javax.swing.JComboBox<akademik.util.UI.Item> cbMapel;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JPanel jPanel7;
+    private javax.swing.JPanel jPanel8;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblDaftarJadwalUjian;
+    private javax.swing.JLabel lblFormJadwalUjian;
+    private javax.swing.JLabel lblJadwalUjian;
+    private javax.swing.JLabel lblJamMulai;
+    private javax.swing.JLabel lblJamSelesai;
+    private javax.swing.JLabel lblJenis;
+    private javax.swing.JLabel lblJenisUjian;
+    private javax.swing.JLabel lblKelas;
+    private javax.swing.JLabel lblKelas2;
+    private javax.swing.JLabel lblMataPelajaran;
+    private javax.swing.JLabel lblRuang;
+    private javax.swing.JLabel lblSubjudul;
+    private javax.swing.JLabel lblTanggal;
+    private javax.swing.JPanel pnlForm;
+    private javax.swing.JSpinner spMulai;
+    private javax.swing.JSpinner spSelesai;
+    private javax.swing.JSpinner spTanggal;
+    private javax.swing.JTable table;
+    private javax.swing.JTextField txtRuang;
+    // End of variables declaration//GEN-END:variables
 }

@@ -136,43 +136,70 @@ public final class UI {
         });
     }
 
-    // ------------------------------------------------------------------ tombol
-    /** Tombol datar berwarna (tampilannya sama di semua Look & Feel). */
-    public static class FlatButton extends JButton {
+    // ------------------------------------------------------------------ dukungan GUI Builder
+    /** Dipakai alat pembuat file .form: bila true, setup() form tidak dijalankan. */
+    public static boolean CAPTURE = false;
 
-        private final Color base;
-
-        public FlatButton(String text, Color base) {
-            super(text);
-            this.base = base;
-            setForeground(Color.WHITE);
-            setFont(BOLD);
-            setFocusPainted(false);
-            setBorderPainted(false);
-            setContentAreaFilled(false);
-            setOpaque(false);
-            setRolloverEnabled(true);
-            setBorder(new EmptyBorder(7, 16, 7, 16));
-            setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+    /** Menjalankan aksi; IllegalArgumentException tampil sebagai peringatan, lainnya sebagai error. */
+    public static void run(Component parent, Runnable r) {
+        try {
+            r.run();
+        } catch (IllegalArgumentException ex) {
+            warn(parent, ex.getMessage());
+        } catch (Exception ex) {
+            error(parent, ex);
         }
+    }
 
-        @Override
-        protected void paintComponent(Graphics g) {
-            Graphics2D g2 = (Graphics2D) g.create();
-            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            Color c = base;
-            if (!isEnabled()) {
-                c = new Color(0xCBD5E1);
-            } else if (getModel().isPressed()) {
-                c = base.darker();
-            } else if (getModel().isRollover()) {
-                c = mix(base, Color.WHITE, 0.15);
-            }
-            g2.setColor(c);
-            g2.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
-            g2.dispose();
-            super.paintComponent(g);
+    /**
+     * Kerangka halaman: latar, padding, judul + subjudul di atas.
+     * @return panel isi (BorderLayout) untuk konten halaman
+     */
+    public static JPanel page(JPanel self, String title, JLabel subtitle) {
+        self.setBackground(BG);
+        self.setBorder(new EmptyBorder(18, 22, 18, 22));
+        self.setLayout(new BorderLayout(0, 14));
+        self.add(header(title, subtitle), BorderLayout.NORTH);
+        JPanel body = new JPanel(new BorderLayout(14, 14));
+        body.setOpaque(false);
+        self.add(body, BorderLayout.CENTER);
+        return body;
+    }
+
+    /** Label subjudul halaman (teksnya bisa diubah dari kode). */
+    public static JLabel subtitle(JLabel l, String text) {
+        l.setText(text);
+        l.setFont(FONT);
+        l.setForeground(GRAY);
+        return l;
+    }
+
+    public static JPanel header(String title, JLabel subtitle) {
+        JPanel p = new JPanel(new BorderLayout(0, 2));
+        p.setOpaque(false);
+        JLabel t = new JLabel(title);
+        t.setFont(TITLE);
+        t.setForeground(PRIMARY_DARK);
+        p.add(t, BorderLayout.NORTH);
+        if (subtitle != null) {
+            p.add(subtitle, BorderLayout.CENTER);
         }
+        return p;
+    }
+
+    /** Label judul kartu (teksnya bisa diubah dari kode). */
+    public static JLabel cardTitle(JLabel l, String text) {
+        l.setText(text);
+        l.setFont(BOLD.deriveFont(15f));
+        l.setForeground(PRIMARY_DARK);
+        return l;
+    }
+
+    /** Kartu dengan label judul yang disediakan pemanggil. */
+    public static JPanel card(JLabel title, JComponent content) {
+        JPanel p = card((String) null, content);
+        p.add(title, BorderLayout.NORTH);
+        return p;
     }
 
     /** Tombol menu di sidebar. */
@@ -267,10 +294,7 @@ public final class UI {
         p.setBackground(Color.WHITE);
         p.setBorder(new CompoundBorder(new LineBorder(BORDER, 1, true), new EmptyBorder(12, 14, 12, 14)));
         if (title != null) {
-            JLabel l = new JLabel(title);
-            l.setFont(BOLD.deriveFont(14.5f));
-            l.setForeground(PRIMARY_DARK);
-            p.add(l, BorderLayout.NORTH);
+            p.add(cardTitle(new JLabel(), title), BorderLayout.NORTH);
         }
         content.setOpaque(false);
         p.add(content, BorderLayout.CENTER);

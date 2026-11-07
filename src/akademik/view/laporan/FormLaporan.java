@@ -2,11 +2,11 @@ package akademik.view.laporan;
 
 import akademik.config.DB;
 import akademik.config.Session;
+import akademik.util.FlatButton;
 import akademik.util.Report;
 import akademik.util.SppService;
 import akademik.util.UI;
 import akademik.util.UI.Item;
-import akademik.view.BasePanel;
 import akademik.view.siswa.FormRaport;
 import java.awt.BorderLayout;
 import java.awt.Component;
@@ -21,7 +21,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.DefaultListCellRenderer;
-import javax.swing.JButton;
+import javax.swing.DefaultListModel;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
@@ -35,7 +35,7 @@ import javax.swing.border.EmptyBorder;
  * FORM LAPORAN - pusat semua laporan (report).
  *  Admin : 8 laporan.   Guru : laporan akademik (absensi siswa, kelayakan ujian, nilai, raport).
  */
-public class FormLaporan extends BasePanel {
+public class FormLaporan extends javax.swing.JPanel {
 
     private static final String R_SISWA = "Laporan Data Siswa";
     private static final String R_GURU = "Laporan Data Guru";
@@ -48,21 +48,15 @@ public class FormLaporan extends BasePanel {
 
     /** laporan -> {deskripsi, parameter yang dipakai} */
     private final Map<String, String[]> reports = new LinkedHashMap<>();
-    private final JList<String> list;
-    private final JLabel lblDesc = new JLabel();
-
-    private final JComboBox<Item> cbKelas = UI.combo();
-    private final JComboBox<Item> cbMapel = UI.combo();
-    private final JComboBox<Item> cbSiswa = UI.combo();
-    private final JComboBox<Item> cbStatus = UI.comboOf(null, "Semua Status", "Lunas", "Lunas",
-            "Menunggu Verifikasi", "Menunggu Verifikasi", "Ditolak", "Ditolak");
-    private final JComboBox<Item> cbJenis = UI.comboOf("UTS", "UTS", "UAS", "UAS");
-    private final JSpinner spDari = UI.dateSpinner();
-    private final JSpinner spSampai = UI.dateSpinner();
     private final Map<String, JComponent[]> params = new LinkedHashMap<>();
+    private final DefaultListModel<String> listModel = new DefaultListModel<>();
 
     public FormLaporan() {
-        super("Laporan", "Pilih jenis laporan, atur parameter, lalu klik Tampilkan. Laporan dapat dicetak atau diunduh.");
+        initComponents();
+        setup();
+    }
+
+    private void setup() {
         if (Session.isAdmin()) {
             reports.put(R_SISWA, new String[]{"Daftar seluruh siswa per kelas.", "kelas"});
             reports.put(R_GURU, new String[]{"Daftar guru beserta mata pelajaran dan perwalian.", ""});
@@ -76,9 +70,18 @@ public class FormLaporan extends BasePanel {
             + "Laporan ini menjadi daftar peserta ujian.", "kelas,jenis"});
         reports.put(R_NILAI, new String[]{"Nilai tugas, UTS, UAS dan nilai akhir siswa pada semester aktif.", "kelas,mapel"});
         reports.put(R_RAPORT, new String[]{"Raport siswa pada semester aktif.", "siswa"});
+        for (String r : reports.keySet()) {
+            listModel.addElement(r);
+        }
+        params.put("kelas", new JComponent[]{lblKelas, cbKelas});
+        params.put("mapel", new JComponent[]{lblMapel, cbMapel});
+        params.put("siswa", new JComponent[]{lblSiswa, cbSiswa});
+        params.put("jenis", new JComponent[]{lblJenis, cbJenis});
+        params.put("dari", new JComponent[]{lblDari, spDari});
+        params.put("sampai", new JComponent[]{lblSampai, spSampai});
+        params.put("status", new JComponent[]{lblStatus, cbStatus});
 
-        String sqlKelas = "SELECT id_kelas, nama_kelas FROM kelas ORDER BY tingkat, id_kelas";
-        UI.loadCombo(cbKelas, "Semua Kelas", sqlKelas);
+        UI.loadCombo(cbKelas, "Semua Kelas", "SELECT id_kelas, nama_kelas FROM kelas ORDER BY tingkat, id_kelas");
         if (Session.isGuru()) {
             Object[] m = Session.mapelGuru();
             cbMapel.removeAllItems();
@@ -89,14 +92,11 @@ public class FormLaporan extends BasePanel {
             UI.loadCombo(cbMapel, "Semua Mapel", "SELECT kode_mapel, nama_mapel FROM mapel ORDER BY no_urut");
         }
         UI.loadCombo(cbSiswa, null, "SELECT s.nis, CONCAT(s.nis, ' - ', s.nama, ' (', IFNULL(k.nama_kelas,'-'), ')') "
-                + "FROM siswa s LEFT JOIN kelas k ON k.id_kelas = s.id_kelas ORDER BY k.tingkat, s.id_kelas, s.nama");
+                + "FROM siswa s LEFT JOIN kelas k ON k.id_kelas = s.id_kelas ORDER BY k.tingkat, s.id_kelas, s.no_absen, s.nama");
         LocalDate[] sem = Session.rentangSemester(Session.tahunAjaran, Session.semester);
         UI.setDate(spDari, sem[0]);
         UI.setDate(spSampai, LocalDate.now().isBefore(sem[1]) ? LocalDate.now() : sem[1]);
 
-        list = new JList<>(reports.keySet().toArray(new String[0]));
-        list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        list.setFixedCellHeight(38);
         list.setCellRenderer(new DefaultListCellRenderer() {
             @Override
             public Component getListCellRendererComponent(JList<?> l, Object v, int i, boolean s, boolean f) {
@@ -111,50 +111,8 @@ public class FormLaporan extends BasePanel {
                 updateParams();
             }
         });
-        JPanel left = UI.card("Jenis Laporan", UI.scroll(list));
-        left.setPreferredSize(new Dimension(340, 10));
-        body.add(left, BorderLayout.WEST);
-
-        // panel parameter
-        JPanel form = new JPanel(new GridBagLayout());
-        GridBagConstraints c = new GridBagConstraints();
-        c.insets = new Insets(5, 4, 5, 12);
-        c.anchor = GridBagConstraints.WEST;
-        addParam(form, c, "kelas", "Kelas", cbKelas);
-        addParam(form, c, "mapel", "Mata Pelajaran", cbMapel);
-        addParam(form, c, "siswa", "Siswa", cbSiswa);
-        addParam(form, c, "jenis", "Jenis Ujian", cbJenis);
-        addParam(form, c, "dari", "Dari Tanggal", spDari);
-        addParam(form, c, "sampai", "Sampai Tanggal", spSampai);
-        addParam(form, c, "status", "Status Pembayaran", cbStatus);
-
-        JButton bTampil = UI.button("Tampilkan Laporan", UI.PRIMARY);
-        bTampil.addActionListener(e -> run(this::tampil));
-        lblDesc.setForeground(UI.GRAY);
-        JPanel right = new JPanel(new BorderLayout(0, 12));
-        right.add(lblDesc, BorderLayout.NORTH);
-        right.add(form, BorderLayout.CENTER);
-        right.add(UI.row(bTampil), BorderLayout.SOUTH);
-        JPanel rightWrap = new JPanel(new BorderLayout());
-        rightWrap.setOpaque(false);
-        rightWrap.add(UI.card("Parameter Laporan", right), BorderLayout.NORTH);
-        body.add(rightWrap, BorderLayout.CENTER);
+        btnTampil.addActionListener(e -> UI.run(this, this::tampil));
         list.setSelectedIndex(0);
-    }
-
-    private void addParam(JPanel form, GridBagConstraints c, String key, String label, JComponent comp) {
-        JLabel l = new JLabel(label);
-        c.gridy = params.size();
-        c.gridx = 0;
-        c.weightx = 0;
-        c.fill = GridBagConstraints.NONE;
-        form.add(l, c);
-        c.gridx = 1;
-        c.weightx = 1;
-        c.fill = GridBagConstraints.HORIZONTAL;
-        comp.setPreferredSize(new Dimension(320, comp.getPreferredSize().height));
-        form.add(comp, c);
-        params.put(key, new JComponent[]{l, comp});
     }
 
     private void updateParams() {
@@ -268,8 +226,8 @@ public class FormLaporan extends BasePanel {
                 + "SUM(a.status='Sakit'), SUM(a.status='Alpha'), COUNT(a.id_absensi) FROM siswa s "
                 + "LEFT JOIN kelas k ON k.id_kelas = s.id_kelas "
                 + "LEFT JOIN absensi_siswa a ON a.nis = s.nis AND a.tanggal BETWEEN ? AND ? "
-                + "WHERE (? IS NULL OR s.id_kelas = ?) GROUP BY s.nis, s.nama, k.nama_kelas, k.tingkat "
-                + "ORDER BY k.tingkat, k.nama_kelas, s.nama", dari, sampai, kelas, kelas)) {
+                + "WHERE (? IS NULL OR s.id_kelas = ?) GROUP BY s.nis, s.nama, k.nama_kelas, k.tingkat, s.no_absen "
+                + "ORDER BY k.tingkat, k.nama_kelas, s.no_absen, s.nama", dari, sampai, kelas, kelas)) {
             int h = DB.toInt(x[3]);
             int total = DB.toInt(x[7]);
             rows.add(new Object[]{x[0], x[1], x[2], h, DB.toInt(x[4]), DB.toInt(x[5]), DB.toInt(x[6]),
@@ -327,7 +285,7 @@ public class FormLaporan extends BasePanel {
         List<Object[]> rows = new ArrayList<>();
         int boleh = 0;
         for (Object[] x : DB.rows("SELECT s.nis, s.nama, k.nama_kelas FROM siswa s LEFT JOIN kelas k ON k.id_kelas = s.id_kelas "
-                + "WHERE (? IS NULL OR s.id_kelas = ?) ORDER BY k.tingkat, s.id_kelas, s.nama", kelas, kelas)) {
+                + "WHERE (? IS NULL OR s.id_kelas = ?) ORDER BY k.tingkat, s.id_kelas, s.no_absen, s.nama", kelas, kelas)) {
             List<String> t = SppService.tunggakan(DB.str(x[0]), jenis);
             if (t.isEmpty()) {
                 boleh++;
@@ -360,7 +318,7 @@ public class FormLaporan extends BasePanel {
                 + "n.nilai_akhir, n.predikat, m.kkm FROM nilai n JOIN siswa s ON s.nis = n.nis "
                 + "JOIN mapel m ON m.kode_mapel = n.kode_mapel LEFT JOIN kelas k ON k.id_kelas = s.id_kelas "
                 + "WHERE n.tahun_ajaran = ? AND n.semester = ? AND (? IS NULL OR s.id_kelas = ?) AND (? IS NULL OR n.kode_mapel = ?) "
-                + "ORDER BY k.tingkat, s.id_kelas, s.nama, m.no_urut",
+                + "ORDER BY k.tingkat, s.id_kelas, s.no_absen, s.nama, m.no_urut",
                 Session.tahunAjaran, Session.semester, kelas, kelas, mapel, mapel)) {
             Double akhir = DB.toDouble(x[7]);
             rows.add(new Object[]{x[0], x[1], x[2], x[3], UI.angka(x[4]), UI.angka(x[5]), UI.angka(x[6]), UI.angka(x[7]),
@@ -373,4 +331,273 @@ public class FormLaporan extends BasePanel {
         }
         return r.ttd(ttdKepsek());
     }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
+
+        setBackground(new java.awt.Color(241, 245, 249));
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
+        setLayout(new java.awt.BorderLayout(0, 14));
+
+        jPanel1 = new javax.swing.JPanel();
+        jPanel1.setOpaque(false);
+        jPanel1.setLayout(new java.awt.BorderLayout(0, 2));
+        lblLaporan = new javax.swing.JLabel();
+        lblLaporan.setText("Laporan");
+        lblLaporan.setFont(new java.awt.Font("Segoe UI", 1, 22));
+        lblLaporan.setForeground(new java.awt.Color(15, 39, 71));
+        jPanel1.add(lblLaporan, java.awt.BorderLayout.NORTH);
+
+        lblPilihJenisLaporan = new javax.swing.JLabel();
+        lblPilihJenisLaporan.setText("Pilih jenis laporan, atur parameter, lalu klik Tampilkan. Laporan dapat dicetak atau diunduh.");
+        lblPilihJenisLaporan.setForeground(new java.awt.Color(100, 116, 139));
+        jPanel1.add(lblPilihJenisLaporan, java.awt.BorderLayout.CENTER);
+
+        add(jPanel1, java.awt.BorderLayout.NORTH);
+
+        jPanel2 = new javax.swing.JPanel();
+        jPanel2.setOpaque(false);
+        jPanel2.setLayout(new java.awt.BorderLayout(14, 14));
+        jPanel3 = new javax.swing.JPanel();
+        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel3.setPreferredSize(new java.awt.Dimension(340, 10));
+        jPanel3.setLayout(new java.awt.BorderLayout(0, 10));
+        lblJenisLaporan = new javax.swing.JLabel();
+        lblJenisLaporan.setText("Jenis Laporan");
+        lblJenisLaporan.setFont(new java.awt.Font("Segoe UI", 1, 15));
+        lblJenisLaporan.setForeground(new java.awt.Color(15, 39, 71));
+        jPanel3.add(lblJenisLaporan, java.awt.BorderLayout.NORTH);
+
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jScrollPane1.setOpaque(false);
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false));
+        list = new JList<>(listModel);
+        jScrollPane1.setViewportView(list);
+
+        jPanel3.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        jPanel2.add(jPanel3, java.awt.BorderLayout.WEST);
+
+        jPanel4 = new javax.swing.JPanel();
+        jPanel4.setOpaque(false);
+        jPanel4.setLayout(new java.awt.BorderLayout(0, 0));
+        jPanel5 = new javax.swing.JPanel();
+        jPanel5.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel5.setLayout(new java.awt.BorderLayout(0, 10));
+        lblParameterLaporan = new javax.swing.JLabel();
+        lblParameterLaporan.setText("Parameter Laporan");
+        lblParameterLaporan.setFont(new java.awt.Font("Segoe UI", 1, 15));
+        lblParameterLaporan.setForeground(new java.awt.Color(15, 39, 71));
+        jPanel5.add(lblParameterLaporan, java.awt.BorderLayout.NORTH);
+
+        jPanel6 = new javax.swing.JPanel();
+        jPanel6.setOpaque(false);
+        jPanel6.setLayout(new java.awt.BorderLayout(0, 12));
+        lblDesc = new javax.swing.JLabel();
+        lblDesc.setText("Deskripsi laporan");
+        lblDesc.setForeground(new java.awt.Color(100, 116, 139));
+        jPanel6.add(lblDesc, java.awt.BorderLayout.NORTH);
+
+        jPanel7 = new javax.swing.JPanel();
+        jPanel7.setLayout(new java.awt.GridBagLayout());
+        lblKelas = new javax.swing.JLabel();
+        lblKelas.setText("Kelas");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(5, 4, 5, 12);
+        jPanel7.add(lblKelas, gridBagConstraints);
+
+        cbKelas = UI.combo();
+        cbKelas.setPreferredSize(new java.awt.Dimension(320, 24));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 4, 5, 12);
+        jPanel7.add(cbKelas, gridBagConstraints);
+
+        lblMapel = new javax.swing.JLabel();
+        lblMapel.setText("Mata Pelajaran");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(5, 4, 5, 12);
+        jPanel7.add(lblMapel, gridBagConstraints);
+
+        cbMapel = UI.combo();
+        cbMapel.setPreferredSize(new java.awt.Dimension(320, 24));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 4, 5, 12);
+        jPanel7.add(cbMapel, gridBagConstraints);
+
+        lblSiswa = new javax.swing.JLabel();
+        lblSiswa.setText("Siswa");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(5, 4, 5, 12);
+        jPanel7.add(lblSiswa, gridBagConstraints);
+
+        cbSiswa = UI.combo();
+        cbSiswa.setPreferredSize(new java.awt.Dimension(320, 24));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 4, 5, 12);
+        jPanel7.add(cbSiswa, gridBagConstraints);
+
+        lblJenis = new javax.swing.JLabel();
+        lblJenis.setText("Jenis Ujian");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(5, 4, 5, 12);
+        jPanel7.add(lblJenis, gridBagConstraints);
+
+        cbJenis = UI.comboOf("UTS", "UTS", "UAS", "UAS");
+        cbJenis.setPreferredSize(new java.awt.Dimension(320, 24));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 4, 5, 12);
+        jPanel7.add(cbJenis, gridBagConstraints);
+
+        lblDari = new javax.swing.JLabel();
+        lblDari.setText("Dari Tanggal");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(5, 4, 5, 12);
+        jPanel7.add(lblDari, gridBagConstraints);
+
+        spDari = UI.dateSpinner();
+        spDari.setPreferredSize(new java.awt.Dimension(320, 24));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 4, 5, 12);
+        jPanel7.add(spDari, gridBagConstraints);
+
+        lblSampai = new javax.swing.JLabel();
+        lblSampai.setText("Sampai Tanggal");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(5, 4, 5, 12);
+        jPanel7.add(lblSampai, gridBagConstraints);
+
+        spSampai = UI.dateSpinner();
+        spSampai.setPreferredSize(new java.awt.Dimension(320, 24));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 4, 5, 12);
+        jPanel7.add(spSampai, gridBagConstraints);
+
+        lblStatus = new javax.swing.JLabel();
+        lblStatus.setText("Status Pembayaran");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(5, 4, 5, 12);
+        jPanel7.add(lblStatus, gridBagConstraints);
+
+        cbStatus = UI.comboOf(null, "Semua Status", "Lunas", "Lunas", "Menunggu Verifikasi", "Menunggu Verifikasi", "Ditolak", "Ditolak");
+        cbStatus.setPreferredSize(new java.awt.Dimension(320, 24));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 4, 5, 12);
+        jPanel7.add(cbStatus, gridBagConstraints);
+
+        jPanel6.add(jPanel7, java.awt.BorderLayout.CENTER);
+
+        jPanel8 = new javax.swing.JPanel();
+        jPanel8.setOpaque(false);
+        jPanel8.setLayout(new java.awt.FlowLayout(0, 8, 4));
+        btnTampil = new akademik.util.FlatButton();
+        btnTampil.setText("Tampilkan Laporan");
+        jPanel8.add(btnTampil);
+
+        jPanel6.add(jPanel8, java.awt.BorderLayout.SOUTH);
+
+        jPanel5.add(jPanel6, java.awt.BorderLayout.CENTER);
+
+        jPanel4.add(jPanel5, java.awt.BorderLayout.NORTH);
+
+        jPanel2.add(jPanel4, java.awt.BorderLayout.CENTER);
+
+        add(jPanel2, java.awt.BorderLayout.CENTER);
+
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private akademik.util.FlatButton btnTampil;
+    private javax.swing.JComboBox<akademik.util.UI.Item> cbJenis;
+    private javax.swing.JComboBox<akademik.util.UI.Item> cbKelas;
+    private javax.swing.JComboBox<akademik.util.UI.Item> cbMapel;
+    private javax.swing.JComboBox<akademik.util.UI.Item> cbSiswa;
+    private javax.swing.JComboBox<akademik.util.UI.Item> cbStatus;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JPanel jPanel7;
+    private javax.swing.JPanel jPanel8;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblDari;
+    private javax.swing.JLabel lblDesc;
+    private javax.swing.JLabel lblJenis;
+    private javax.swing.JLabel lblJenisLaporan;
+    private javax.swing.JLabel lblKelas;
+    private javax.swing.JLabel lblLaporan;
+    private javax.swing.JLabel lblMapel;
+    private javax.swing.JLabel lblParameterLaporan;
+    private javax.swing.JLabel lblPilihJenisLaporan;
+    private javax.swing.JLabel lblSampai;
+    private javax.swing.JLabel lblSiswa;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JList<java.lang.String> list;
+    private javax.swing.JSpinner spDari;
+    private javax.swing.JSpinner spSampai;
+    // End of variables declaration//GEN-END:variables
 }

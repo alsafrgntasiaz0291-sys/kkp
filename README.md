@@ -13,7 +13,24 @@ atau **SQLite**. Pilihannya diatur di file `db.properties` (`db.type=mysql` atau
    File `nbproject/build-impl.xml` dibuat otomatis oleh NetBeans saat proyek dibuka.
 4. Pastikan di **Projects > Libraries** ada `mysql-connector-java-5.1.23-bin.jar` dan `sqlite-jdbc-3.40.0.0.jar`
    (keduanya ada di folder `lib`). Jika belum muncul, klik kanan **Libraries > Add JAR/Folder**.
-5. Tekan **F6 (Run Project)**. Kelas utamanya adalah `akademik.Main`.
+5. Klik kanan proyek > **Clean and Build** (sekali saja di awal), lalu tekan **F6 (Run Project)**.
+   Aplikasi selalu dimulai dari **halaman Login** (kelas utama `akademik.Main`).
+
+> **Jangan memakai Run File (Shift+F6) pada file selain `Main.java`.** Jika muncul pesan
+> *"Class akademik.config.DB does not have a main method"*, berarti yang dijalankan adalah file DB.java.
+> Gunakan **F6 (Run Project)**, atau klik kanan `Main.java` > **Run File**. Bila F6 masih menanyakan kelas utama,
+> buka klik kanan proyek > **Properties > Run > Main Class** lalu isi `akademik.Main`.
+
+### Desain form (GUI Builder)
+
+Semua form dibuat dengan format GUI Builder NetBeans: setiap form punya file `.java` dan `.form`.
+Buka file form (misalnya `FormLogin.java`) lalu klik tab **Design** untuk melihat dan mengubah tampilan secara
+drag-and-drop. Kode di dalam `initComponents()` dibuat otomatis oleh NetBeans, sedangkan logika program ada di
+method `setup()` dan method lain di bawahnya.
+
+Komponen khusus yang dipakai di desain (ada di paket `akademik.util`): `FlatButton` (tombol berwarna, ubah warna lewat
+properti **color**), `StatCard` (kartu dashboard), `GradientPanel` & `Logo` (halaman login), dan `Avatar` (menu).
+Jika tab Design menampilkan pesan kelas tidak ditemukan, lakukan **Clean and Build** terlebih dahulu.
 
 Jika user/password MySQL Anda bukan `root` dengan password kosong, ubah `db.user` dan `db.password` di `db.properties`.
 Import ulang file yang sama kapan saja untuk mengembalikan database ke data awal
@@ -79,7 +96,7 @@ dan `2026007` belum bayar (UTS & UAS diblokir).
 | Login | `FormLogin` (password di-hash SHA-256) |
 | Dashboard | `PanelDashboard` — isi berbeda untuk admin, guru, dan siswa |
 | Absensi guru & siswa | `FormAbsensiGuru` dan `FormAbsensiSiswa` |
-| Minimal 7 form | 18 form |
+| Minimal 7 form | 21 form GUI Builder (.java + .form) |
 | 1 transaksi | **Pembayaran SPP** (master–detail, commit/rollback) |
 | 4 report | 8 laporan + raport, kartu ujian, jadwal ujian, kwitansi |
 | SPP belum lunas → tidak bisa cetak kartu & ikut ujian | `SppService.bolehUjian()`: tombol kartu ujian nonaktif, nilai UTS/UAS dikunci, ditandai "TIDAK BOLEH IKUT UJIAN" |
@@ -101,8 +118,15 @@ dan `2026007` belum bayar (UTS & UAS diblokir).
 ├── db.properties                  pilihan database (mysql / sqlite) & koneksi
 └── src/akademik/
     ├── config/   Koneksi (MySQL & SQLite), SqliteFunctions, DB, Session, DBException
-    ├── util/     UI, Report, ReportPanel, SppService
-    └── view/     login, menu utama, dashboard, master, akademik, keuangan, siswa, laporan
+    ├── util/     UI, Report, ReportPanel, SppService, FlatButton, StatCard, GradientPanel, Logo, Avatar
+    └── view/                         (setiap form = .java + .form)
+        ├── FormLogin, MenuUtama, PanelDashboard, DialogGantiPassword
+        ├── master/    FormSiswa, FormGuru, FormKelas, FormMapel, FormPengaturan
+        ├── akademik/  FormJadwalUjian, FormAbsensiGuru, FormMonitorAbsensiGuru,
+        │              FormAbsensiSiswa, FormMonitorAbsensiSiswa, FormInputNilai
+        ├── keuangan/  FormTransaksiSpp (admin), FormBayarSpp (siswa), PanelBulanSpp
+        ├── siswa/     FormNilaiSiswa, FormRaport, FormJadwalSiswa
+        └── laporan/   FormLaporan
 ```
 
 Query aplikasi ditulis dengan gaya MySQL. Saat memakai SQLite, `SqliteFunctions` menambahkan fungsi DATE_FORMAT,

@@ -21,6 +21,11 @@ public class ReportPanel extends JPanel {
     private final JButton btnUnduh = UI.button("Unduh (HTML)", UI.SUCCESS);
     private Report report;
 
+    /** Konstruktor kosong (dipakai GUI Builder NetBeans). */
+    public ReportPanel() {
+        this(null);
+    }
+
     public ReportPanel(Report r) {
         super(new BorderLayout());
         setBackground(Color.WHITE);

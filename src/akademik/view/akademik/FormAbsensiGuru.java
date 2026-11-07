@@ -2,10 +2,9 @@ package akademik.view.akademik;
 
 import akademik.config.DB;
 import akademik.config.Session;
-import akademik.util.Report;
+import akademik.util.FlatButton;
 import akademik.util.UI;
 import akademik.util.UI.Item;
-import akademik.view.BasePanel;
 import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
@@ -13,104 +12,55 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 /**
- * FORM ABSENSI GURU.
- *  - Guru  : absen masuk / pulang untuk hari ini dan melihat riwayat.
- *  - Admin : memantau & mengoreksi absensi seluruh guru per tanggal.
+ * FORM ABSENSI GURU (Guru) - absen masuk / pulang untuk hari ini dan melihat riwayat absensi sendiri.
  */
-public class FormAbsensiGuru extends BasePanel {
+public class FormAbsensiGuru extends javax.swing.JPanel {
 
     /** Batas jam masuk; lewat dari jam ini dicatat "Terlambat". */
     public static final LocalTime BATAS_MASUK = LocalTime.of(7, 15);
 
-    private final JComboBox<Item> cbStatus = UI.comboOf("Hadir", "Hadir", "Izin", "Izin", "Sakit", "Sakit", "Alpha", "Alpha");
-    private final JTextField txtKet = UI.field();
-    private final DefaultTableModel model;
-    private final JTable table;
-    // mode guru
-    private final JLabel lblStatus = UI.alert();
-    private final JLabel lblRekap = new JLabel();
-    private JButton bMasuk;
-    private JButton bPulang;
-    // mode admin
-    private final JSpinner spTanggal = UI.dateSpinner();
+    private final DefaultTableModel model = UI.model("Tanggal", "Jam Masuk", "Jam Pulang", "Status", "Keterangan");
 
     public FormAbsensiGuru() {
-        super(Session.isGuru() ? "Absensi Guru" : "Absensi Guru (Monitoring)",
-                Session.isGuru() ? "Lakukan absen masuk saat datang dan absen pulang saat selesai mengajar"
-                        : "Pantau kehadiran guru per tanggal dan koreksi status bila diperlukan");
-        if (Session.isGuru()) {
-            model = UI.model("Tanggal", "Jam Masuk", "Jam Pulang", "Status", "Keterangan");
-            table = UI.table(model);
-            UI.statusColumns(table, 3);
-            buildGuru();
-            loadGuru();
-        } else {
-            model = UI.model("NIP", "Nama Guru", "Mata Pelajaran", "Jam Masuk", "Jam Pulang", "Status", "Keterangan");
-            table = UI.table(model);
-            UI.statusColumns(table, 5);
-            buildAdmin();
-            loadAdmin();
-        }
+        initComponents();
+        setup();
     }
 
-    // ================================================================ MODE GURU
-    private void buildGuru() {
-        cbStatus.removeItemAt(3); // guru tidak dapat memilih Alpha untuk dirinya sendiri
-        JLabel jam = new JLabel();
-        jam.setFont(new Font("Segoe UI", Font.BOLD, 34));
-        jam.setForeground(UI.PRIMARY_DARK);
-        UI.clock(jam);
-        JLabel tgl = new JLabel(UI.hariTgl(LocalDate.now()));
-        tgl.setForeground(UI.GRAY);
-
-        bMasuk = UI.button("Absen Masuk", UI.SUCCESS);
-        bPulang = UI.button("Absen Pulang", UI.WARNING);
-        bMasuk.addActionListener(e -> run(this::absenMasuk));
-        bPulang.addActionListener(e -> run(this::absenPulang));
-
-        JPanel left = new JPanel(new BorderLayout(0, 4));
-        left.add(jam, BorderLayout.NORTH);
-        left.add(tgl, BorderLayout.CENTER);
-        JPanel right = new JPanel(new BorderLayout(0, 6));
-        right.add(UI.form(2, "Status", cbStatus, "Keterangan", txtKet), BorderLayout.NORTH);
-        right.add(UI.row(bMasuk, bPulang), BorderLayout.CENTER);
-        right.add(lblStatus, BorderLayout.SOUTH);
-        JPanel top = new JPanel(new GridLayout(1, 2, 20, 0));
-        top.add(UI.card(null, left));
-        top.add(UI.card(null, right));
-        top.setOpaque(false);
-        body.add(top, BorderLayout.NORTH);
-
-        JPanel list = new JPanel(new BorderLayout(0, 8));
-        list.add(lblRekap, BorderLayout.NORTH);
-        list.add(UI.scroll(table), BorderLayout.CENTER);
-        body.add(UI.card("Riwayat Absensi Saya", list), BorderLayout.CENTER);
+    private void setup() {
+        UI.clock(lblJam);
+        lblTanggal.setText(UI.hariTgl(LocalDate.now()));
+        UI.statusColumns(table, 3);
+        btnMasuk.addActionListener(e -> run(this::absenMasuk));
+        btnPulang.addActionListener(e -> run(this::absenPulang));
+        load();
     }
 
-    private void loadGuru() {
+    private void run(Runnable r) {
+        UI.run(this, r);
+    }
+
+    private void load() {
         Object[] today = DB.row("SELECT status, jam_masuk, jam_pulang FROM absensi_guru WHERE nip = ? AND tanggal = CURDATE()",
                 Session.refId);
         if (today == null) {
             UI.setAlert(lblStatus, "Anda <b>belum absen</b> hari ini.", UI.DANGER);
-            bMasuk.setEnabled(true);
-            bPulang.setEnabled(false);
+            btnMasuk.setEnabled(true);
+            btnPulang.setEnabled(false);
         } else {
             String st = DB.str(today[0]);
             boolean sudahPulang = today[2] != null;
             UI.setAlert(lblStatus, "Status hari ini: <b>" + st + "</b>, masuk " + UI.jam(DB.toTime(today[1]))
                     + (sudahPulang ? ", pulang " + UI.jam(DB.toTime(today[2])) : ""), UI.SUCCESS);
-            bMasuk.setEnabled(false);
-            bPulang.setEnabled("Hadir".equals(st) && !sudahPulang);
+            btnMasuk.setEnabled(false);
+            btnPulang.setEnabled("Hadir".equals(st) && !sudahPulang);
         }
         List<Object[]> rows = new ArrayList<>();
         for (Object[] r : DB.rows("SELECT DATE_FORMAT(tanggal,'%W, %d %M %Y'), jam_masuk, jam_pulang, status, keterangan "
@@ -144,7 +94,7 @@ public class FormAbsensiGuru extends BasePanel {
                 Session.refId, now, st, ket.isEmpty() ? null : ket);
         UI.info(this, "Absensi berhasil dicatat pukul " + UI.jam(now) + ".");
         txtKet.setText("");
-        loadGuru();
+        load();
     }
 
     private void absenPulang() {
@@ -152,74 +102,200 @@ public class FormAbsensiGuru extends BasePanel {
         DB.exec("UPDATE absensi_guru SET jam_pulang = ? WHERE nip = ? AND tanggal = CURDATE() AND jam_pulang IS NULL",
                 now, Session.refId);
         UI.info(this, "Absen pulang berhasil dicatat pukul " + UI.jam(now) + ".");
-        loadGuru();
+        load();
     }
 
-    // ================================================================ MODE ADMIN
-    private void buildAdmin() {
-        JButton bTampil = UI.button("Tampilkan", UI.INFO);
-        JButton bSimpan = UI.button("Simpan Status", UI.PRIMARY);
-        JButton bAlpha = UI.button("Tandai Alpha (Belum Absen)", UI.DANGER);
-        JButton bCetak = UI.button("Cetak", UI.PURPLE);
-        bTampil.addActionListener(e -> run(this::loadAdmin));
-        bSimpan.addActionListener(e -> run(this::simpanStatus));
-        bAlpha.addActionListener(e -> run(this::tandaiAlpha));
-        bCetak.addActionListener(e -> run(this::cetakHarian));
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
-        JPanel top = new JPanel(new BorderLayout(0, 6));
-        top.add(UI.row(new JLabel("Tanggal:"), spTanggal, bTampil, bCetak), BorderLayout.NORTH);
-        top.add(UI.row(new JLabel("Ubah status guru terpilih:"), cbStatus, new JLabel("Keterangan:"), txtKet, bSimpan, bAlpha),
-                BorderLayout.CENTER);
-        body.add(UI.card("Filter & Koreksi", top), BorderLayout.NORTH);
-        body.add(UI.card("Kehadiran Guru", UI.scroll(table)), BorderLayout.CENTER);
-        UI.widths(table, 80, 200, 170, 80, 80, 100, 200);
-    }
+        setBackground(new java.awt.Color(241, 245, 249));
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
+        setLayout(new java.awt.BorderLayout(0, 14));
 
-    private List<Object[]> dataHarian(LocalDate tgl) {
-        List<Object[]> rows = new ArrayList<>();
-        for (Object[] r : DB.rows("SELECT g.nip, g.nama, IFNULL(m.nama_mapel,'-'), a.jam_masuk, a.jam_pulang, "
-                + "IFNULL(a.status,'Belum Absen'), a.keterangan FROM guru g LEFT JOIN mapel m ON m.kode_mapel = g.kode_mapel "
-                + "LEFT JOIN absensi_guru a ON a.nip = g.nip AND a.tanggal = ? ORDER BY g.nama", tgl)) {
-            r[3] = UI.jam(DB.toTime(r[3]));
-            r[4] = UI.jam(DB.toTime(r[4]));
-            rows.add(r);
-        }
-        return rows;
-    }
+        jPanel1 = new javax.swing.JPanel();
+        jPanel1.setOpaque(false);
+        jPanel1.setLayout(new java.awt.BorderLayout(0, 2));
+        lblAbsensiGuru = new javax.swing.JLabel();
+        lblAbsensiGuru.setText("Absensi Guru");
+        lblAbsensiGuru.setFont(new java.awt.Font("Segoe UI", 1, 22));
+        lblAbsensiGuru.setForeground(new java.awt.Color(15, 39, 71));
+        jPanel1.add(lblAbsensiGuru, java.awt.BorderLayout.NORTH);
 
-    private void loadAdmin() {
-        UI.fill(model, dataHarian(UI.getDate(spTanggal)));
-    }
+        lblLakukanAbsenMasuk = new javax.swing.JLabel();
+        lblLakukanAbsenMasuk.setText("Lakukan absen masuk saat datang dan absen pulang saat selesai mengajar");
+        lblLakukanAbsenMasuk.setForeground(new java.awt.Color(100, 116, 139));
+        jPanel1.add(lblLakukanAbsenMasuk, java.awt.BorderLayout.CENTER);
 
-    private void simpanStatus() {
-        String nip = UI.selected(table, 0);
-        if (nip == null) {
-            throw new IllegalArgumentException("Pilih guru pada tabel terlebih dahulu.");
-        }
-        String ket = txtKet.getText().trim();
-        DB.exec("INSERT INTO absensi_guru (nip, tanggal, status, keterangan) VALUES (?,?,?,?) "
-                + DB.upsert("nip, tanggal", "status", "keterangan"),
-                nip, UI.getDate(spTanggal), UI.id(cbStatus), ket.isEmpty() ? null : ket);
-        txtKet.setText("");
-        loadAdmin();
-    }
+        add(jPanel1, java.awt.BorderLayout.NORTH);
 
-    private void tandaiAlpha() {
-        LocalDate tgl = UI.getDate(spTanggal);
-        if (!UI.confirm(this, "Tandai semua guru yang belum absen pada " + UI.tgl(tgl) + " sebagai Alpha?")) {
-            return;
-        }
-        int n = DB.exec("INSERT INTO absensi_guru (nip, tanggal, status, keterangan) SELECT g.nip, ?, 'Alpha', 'Tidak absen' "
-                + "FROM guru g WHERE NOT EXISTS (SELECT 1 FROM absensi_guru a WHERE a.nip = g.nip AND a.tanggal = ?)", tgl, tgl);
-        UI.info(this, n + " guru ditandai Alpha.");
-        loadAdmin();
-    }
+        jPanel2 = new javax.swing.JPanel();
+        jPanel2.setOpaque(false);
+        jPanel2.setLayout(new java.awt.BorderLayout(14, 14));
+        jPanel3 = new javax.swing.JPanel();
+        jPanel3.setOpaque(false);
+        jPanel3.setLayout(new java.awt.GridLayout(1, 2, 20, 0));
+        jPanel4 = new javax.swing.JPanel();
+        jPanel4.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel4.setLayout(new java.awt.BorderLayout(0, 10));
+        jPanel5 = new javax.swing.JPanel();
+        jPanel5.setOpaque(false);
+        jPanel5.setLayout(new java.awt.BorderLayout(0, 4));
+        lblJam = new javax.swing.JLabel();
+        lblJam.setText("00:00:00");
+        lblJam.setFont(new java.awt.Font("Segoe UI", 1, 34));
+        lblJam.setForeground(new java.awt.Color(15, 39, 71));
+        jPanel5.add(lblJam, java.awt.BorderLayout.NORTH);
 
-    private void cetakHarian() {
-        LocalDate tgl = UI.getDate(spTanggal);
-        Report r = new Report("Daftar Hadir Guru", UI.hariTgl(tgl));
-        r.table(new String[]{"NIP", "Nama Guru", "Mata Pelajaran", "Masuk", "Pulang", "Status", "Keterangan"}, dataHarian(tgl));
-        r.ttd(new String[]{"Kepala Sekolah", Session.kepalaSekolah, "NIP. " + Session.nipKepsek});
-        r.show(this);
-    }
+        lblTanggal = new javax.swing.JLabel();
+        lblTanggal.setText("Hari, tanggal");
+        lblTanggal.setForeground(new java.awt.Color(100, 116, 139));
+        jPanel5.add(lblTanggal, java.awt.BorderLayout.CENTER);
+
+        jPanel4.add(jPanel5, java.awt.BorderLayout.CENTER);
+
+        jPanel3.add(jPanel4);
+
+        jPanel6 = new javax.swing.JPanel();
+        jPanel6.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel6.setLayout(new java.awt.BorderLayout(0, 10));
+        jPanel7 = new javax.swing.JPanel();
+        jPanel7.setOpaque(false);
+        jPanel7.setLayout(new java.awt.BorderLayout(0, 6));
+        jPanel8 = new javax.swing.JPanel();
+        jPanel8.setOpaque(false);
+        jPanel8.setLayout(new java.awt.GridBagLayout());
+        lblStatus2 = new javax.swing.JLabel();
+        lblStatus2.setText("Status");
+        lblStatus2.setForeground(new java.awt.Color(15, 23, 42));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel8.add(lblStatus2, gridBagConstraints);
+
+        cbStatus = UI.comboOf("Hadir", "Hadir", "Izin", "Izin", "Sakit", "Sakit");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel8.add(cbStatus, gridBagConstraints);
+
+        lblKeterangan = new javax.swing.JLabel();
+        lblKeterangan.setText("Keterangan");
+        lblKeterangan.setForeground(new java.awt.Color(15, 23, 42));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel8.add(lblKeterangan, gridBagConstraints);
+
+        txtKet = new javax.swing.JTextField();
+        txtKet.setColumns(16);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(4, 4, 4, 12);
+        jPanel8.add(txtKet, gridBagConstraints);
+
+        jPanel7.add(jPanel8, java.awt.BorderLayout.NORTH);
+
+        jPanel9 = new javax.swing.JPanel();
+        jPanel9.setOpaque(false);
+        jPanel9.setLayout(new java.awt.FlowLayout(0, 8, 4));
+        btnMasuk = new akademik.util.FlatButton();
+        btnMasuk.setText("Absen Masuk");
+        btnMasuk.setColor(new java.awt.Color(21, 128, 61));
+        jPanel9.add(btnMasuk);
+
+        btnPulang = new akademik.util.FlatButton();
+        btnPulang.setText("Absen Pulang");
+        btnPulang.setColor(new java.awt.Color(194, 65, 12));
+        jPanel9.add(btnPulang);
+
+        jPanel7.add(jPanel9, java.awt.BorderLayout.CENTER);
+
+        lblStatus = new javax.swing.JLabel();
+        lblStatus.setOpaque(true);
+        jPanel7.add(lblStatus, java.awt.BorderLayout.SOUTH);
+
+        jPanel6.add(jPanel7, java.awt.BorderLayout.CENTER);
+
+        jPanel3.add(jPanel6);
+
+        jPanel2.add(jPanel3, java.awt.BorderLayout.NORTH);
+
+        jPanel10 = new javax.swing.JPanel();
+        jPanel10.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel10.setLayout(new java.awt.BorderLayout(0, 10));
+        lblRiwayatAbsensiSaya = new javax.swing.JLabel();
+        lblRiwayatAbsensiSaya.setText("Riwayat Absensi Saya");
+        lblRiwayatAbsensiSaya.setFont(new java.awt.Font("Segoe UI", 1, 15));
+        lblRiwayatAbsensiSaya.setForeground(new java.awt.Color(15, 39, 71));
+        jPanel10.add(lblRiwayatAbsensiSaya, java.awt.BorderLayout.NORTH);
+
+        jPanel11 = new javax.swing.JPanel();
+        jPanel11.setOpaque(false);
+        jPanel11.setLayout(new java.awt.BorderLayout(0, 8));
+        lblRekap = new javax.swing.JLabel();
+        lblRekap.setText("Rekap bulan ini");
+        jPanel11.add(lblRekap, java.awt.BorderLayout.NORTH);
+
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false));
+        table = UI.table(model);
+        jScrollPane1.setViewportView(table);
+
+        jPanel11.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        jPanel10.add(jPanel11, java.awt.BorderLayout.CENTER);
+
+        jPanel2.add(jPanel10, java.awt.BorderLayout.CENTER);
+
+        add(jPanel2, java.awt.BorderLayout.CENTER);
+
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private akademik.util.FlatButton btnMasuk;
+    private akademik.util.FlatButton btnPulang;
+    private javax.swing.JComboBox<akademik.util.UI.Item> cbStatus;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel10;
+    private javax.swing.JPanel jPanel11;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JPanel jPanel7;
+    private javax.swing.JPanel jPanel8;
+    private javax.swing.JPanel jPanel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblAbsensiGuru;
+    private javax.swing.JLabel lblJam;
+    private javax.swing.JLabel lblKeterangan;
+    private javax.swing.JLabel lblLakukanAbsenMasuk;
+    private javax.swing.JLabel lblRekap;
+    private javax.swing.JLabel lblRiwayatAbsensiSaya;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblStatus2;
+    private javax.swing.JLabel lblTanggal;
+    private javax.swing.JTable table;
+    private javax.swing.JTextField txtKet;
+    // End of variables declaration//GEN-END:variables
 }

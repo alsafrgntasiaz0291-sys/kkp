@@ -87,8 +87,10 @@ public class FormLogin extends javax.swing.JFrame {
             return;
         }
         try {
+            // password di database normalnya berupa hash SHA-256; password teks biasa
+            // (misalnya diisi langsung lewat phpMyAdmin) juga diterima
             Object[] r = DB.row("SELECT id_user, username, nama, role, ref_id FROM users "
-                    + "WHERE username = ? AND password = ? AND role = ?", user, Session.hash(pass), role);
+                    + "WHERE username = ? AND role = ? AND (password = ? OR password = ?)", user, role, Session.hash(pass), pass);
             if (r == null) {
                 UI.error(this, "Login gagal.\nUsername/password salah atau peran (aktor) yang dipilih tidak sesuai.");
                 txtPass.setText("");

@@ -35,8 +35,8 @@ public class DialogGantiPassword extends javax.swing.JDialog {
         String baru = new String(txtBaru.getPassword());
         String ulang = new String(txtUlang.getPassword());
         try {
-            Object ok = DB.value("SELECT COUNT(*) FROM users WHERE id_user = ? AND password = ?",
-                    Session.idUser, Session.hash(lama));
+            Object ok = DB.value("SELECT COUNT(*) FROM users WHERE id_user = ? AND (password = ? OR password = ?)",
+                    Session.idUser, Session.hash(lama), lama);
             if (DB.toInt(ok) == 0) {
                 UI.error(this, "Password lama salah.");
             } else if (baru.length() < 6) {

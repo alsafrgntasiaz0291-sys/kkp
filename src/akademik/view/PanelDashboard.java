@@ -72,7 +72,7 @@ public class PanelDashboard extends javax.swing.JPanel {
         long masuk = DB.toLong(DB.value("SELECT SUM(total) FROM pembayaran_spp WHERE status = 'Lunas' "
                 + "AND YEAR(tanggal) = YEAR(CURDATE()) AND MONTH(tanggal) = MONTH(CURDATE())"));
         card1.setData("Jumlah Siswa", String.valueOf(siswa), "siswa aktif", UI.PRIMARY);
-        card2.setData("Jumlah Guru", String.valueOf(guru), "tenaga pendidik", UI.INFO);
+        card2.setData("Guru & Staf", String.valueOf(guru), "pendidik & kependidikan", UI.INFO);
         card3.setData("Jumlah Kelas", String.valueOf(count("SELECT COUNT(*) FROM kelas")), "rombongan belajar", UI.PURPLE);
         card4.setData("Mata Pelajaran", String.valueOf(count("SELECT COUNT(*) FROM mapel")), "mapel", UI.GRAY);
         card5.setData("Siswa Hadir Hari Ini", hadirSiswa + " / " + siswa, "absensi siswa", UI.SUCCESS);

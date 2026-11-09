@@ -76,7 +76,7 @@ public class MenuUtama extends javax.swing.JFrame {
             item("Dashboard", PanelDashboard::new);
             section("MASTER DATA");
             item("Data Siswa", FormSiswa::new);
-            item("Data Guru", FormGuru::new);
+            item("Data Guru & Staf", FormGuru::new);
             item("Data Kelas", FormKelas::new);
             item("Data Mata Pelajaran", FormMapel::new);
             section("AKADEMIK");

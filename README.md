@@ -14,7 +14,7 @@ Untuk memahami isi program, baca [PANDUAN.md](PANDUAN.md).
 | Aktor | Username | Password |
 |---|---|---|
 | Admin | `admin` | `admin123` |
-| Guru | `G001` s/d `G008` | `guru123` |
+| Guru & staf | `G001` s/d `G033` | `guru123` |
 | Siswa | NIS, contoh `2026001` | `siswa123` |
 
 ## Pemenuhan ketentuan
@@ -33,7 +33,9 @@ Untuk memahami isi program, baca [PANDUAN.md](PANDUAN.md).
 ## Catatan data
 
 - 603 siswa berasal dari file Excel sekolah. NIS dibuat sementara karena tidak ada di Excel.
-- Guru, nilai, absensi, jadwal, dan pembayaran SPP adalah data contoh.
-- Alamat, kepala sekolah, dan rekening adalah data contoh. Ubah lewat menu **Pengaturan Sekolah**.
+- 33 guru dan staf beserta jabatannya berasal dari file `STRUKTURAL 2627`. ID login (`G001` dst.) dibuat sementara.
+  NIP, jenis kelamin, mata pelajaran, dan wali kelas belum ada datanya; isi lewat menu **Data Guru & Staf** dan **Data Kelas**.
+- Nilai, absensi siswa, jadwal, dan pembayaran SPP adalah data contoh.
+- Alamat dan rekening sekolah adalah data contoh. Ubah lewat menu **Pengaturan Sekolah**.
 - Database berisi data pribadi siswa, jadi jangan unggah ke repository **Public**.
 - Script `database/db_akademik_smp.sql` bisa dipakai untuk membuat ulang file database lewat DB Browser for SQLite.

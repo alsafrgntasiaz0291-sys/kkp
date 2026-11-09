@@ -165,22 +165,23 @@ public class FormGuru extends javax.swing.JPanel {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        setBackground(new java.awt.Color(241, 245, 249));
+        setBackground(new java.awt.Color(243, 245, 252));
         setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
         setLayout(new java.awt.BorderLayout(0, 14));
 
         jPanel1 = new javax.swing.JPanel();
         jPanel1.setOpaque(false);
+        jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 5, 0, 0, new java.awt.Color(229, 38, 127)), javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0)));
         jPanel1.setLayout(new java.awt.BorderLayout(0, 2));
         lblDataGuru = new javax.swing.JLabel();
         lblDataGuru.setText("Data Guru");
         lblDataGuru.setFont(new java.awt.Font("Segoe UI", 1, 22));
-        lblDataGuru.setForeground(new java.awt.Color(15, 39, 71));
+        lblDataGuru.setForeground(new java.awt.Color(43, 33, 131));
         jPanel1.add(lblDataGuru, java.awt.BorderLayout.NORTH);
 
         lblAkunLoginGuru = new javax.swing.JLabel();
         lblAkunLoginGuru.setText("Akun login guru dibuat otomatis: username = NIP, password awal = guru123");
-        lblAkunLoginGuru.setForeground(new java.awt.Color(100, 116, 139));
+        lblAkunLoginGuru.setForeground(new java.awt.Color(91, 100, 128));
         jPanel1.add(lblAkunLoginGuru, java.awt.BorderLayout.CENTER);
 
         add(jPanel1, java.awt.BorderLayout.NORTH);
@@ -189,12 +190,12 @@ public class FormGuru extends javax.swing.JPanel {
         jPanel2.setOpaque(false);
         jPanel2.setLayout(new java.awt.BorderLayout(14, 14));
         jPanel3 = new javax.swing.JPanel();
-        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel3.setLayout(new java.awt.BorderLayout(0, 10));
         lblFormGuru = new javax.swing.JLabel();
         lblFormGuru.setText("Form Guru");
         lblFormGuru.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblFormGuru.setForeground(new java.awt.Color(15, 39, 71));
+        lblFormGuru.setForeground(new java.awt.Color(43, 33, 131));
         jPanel3.add(lblFormGuru, java.awt.BorderLayout.NORTH);
 
         jPanel4 = new javax.swing.JPanel();
@@ -205,7 +206,7 @@ public class FormGuru extends javax.swing.JPanel {
         jPanel5.setLayout(new java.awt.GridBagLayout());
         lblNipIdGuru = new javax.swing.JLabel();
         lblNipIdGuru.setText("NIP / ID Guru");
-        lblNipIdGuru.setForeground(new java.awt.Color(15, 23, 42));
+        lblNipIdGuru.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -226,7 +227,7 @@ public class FormGuru extends javax.swing.JPanel {
 
         lblNamaLengkap = new javax.swing.JLabel();
         lblNamaLengkap.setText("Nama Lengkap");
-        lblNamaLengkap.setForeground(new java.awt.Color(15, 23, 42));
+        lblNamaLengkap.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -247,7 +248,7 @@ public class FormGuru extends javax.swing.JPanel {
 
         lblJenisKelamin = new javax.swing.JLabel();
         lblJenisKelamin.setText("Jenis Kelamin");
-        lblJenisKelamin.setForeground(new java.awt.Color(15, 23, 42));
+        lblJenisKelamin.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 4;
         gridBagConstraints.gridy = 0;
@@ -267,7 +268,7 @@ public class FormGuru extends javax.swing.JPanel {
 
         lblMataPelajaran = new javax.swing.JLabel();
         lblMataPelajaran.setText("Mata Pelajaran");
-        lblMataPelajaran.setForeground(new java.awt.Color(15, 23, 42));
+        lblMataPelajaran.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -287,7 +288,7 @@ public class FormGuru extends javax.swing.JPanel {
 
         lblNoHp = new javax.swing.JLabel();
         lblNoHp.setText("No. HP");
-        lblNoHp.setForeground(new java.awt.Color(15, 23, 42));
+        lblNoHp.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
@@ -308,7 +309,7 @@ public class FormGuru extends javax.swing.JPanel {
 
         lblAlamat = new javax.swing.JLabel();
         lblAlamat.setText("Alamat");
-        lblAlamat.setForeground(new java.awt.Color(15, 23, 42));
+        lblAlamat.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 4;
         gridBagConstraints.gridy = 1;
@@ -353,7 +354,7 @@ public class FormGuru extends javax.swing.JPanel {
 
         btnBersih = new akademik.util.FlatButton();
         btnBersih.setText("Bersihkan");
-        btnBersih.setColor(new java.awt.Color(100, 116, 139));
+        btnBersih.setColor(new java.awt.Color(91, 100, 128));
         jPanel6.add(btnBersih);
 
         jPanel4.add(jPanel6, java.awt.BorderLayout.SOUTH);
@@ -363,12 +364,12 @@ public class FormGuru extends javax.swing.JPanel {
         jPanel2.add(jPanel3, java.awt.BorderLayout.NORTH);
 
         jPanel7 = new javax.swing.JPanel();
-        jPanel7.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel7.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel7.setLayout(new java.awt.BorderLayout(0, 10));
         lblDaftarGuru = new javax.swing.JLabel();
         lblDaftarGuru.setText("Daftar Guru");
         lblDaftarGuru.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblDaftarGuru.setForeground(new java.awt.Color(15, 39, 71));
+        lblDaftarGuru.setForeground(new java.awt.Color(43, 33, 131));
         jPanel7.add(lblDaftarGuru, java.awt.BorderLayout.NORTH);
 
         jPanel8 = new javax.swing.JPanel();
@@ -387,13 +388,13 @@ public class FormGuru extends javax.swing.JPanel {
 
         btnCari = new akademik.util.FlatButton();
         btnCari.setText("Cari");
-        btnCari.setColor(new java.awt.Color(14, 116, 144));
+        btnCari.setColor(new java.awt.Color(3, 105, 161));
         jPanel9.add(btnCari);
 
         jPanel8.add(jPanel9, java.awt.BorderLayout.NORTH);
 
         jScrollPane1 = new javax.swing.JScrollPane();
-        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false));
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, false));
         table = UI.table(model);
         jScrollPane1.setViewportView(table);
 

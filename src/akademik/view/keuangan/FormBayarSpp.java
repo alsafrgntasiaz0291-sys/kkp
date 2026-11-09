@@ -115,22 +115,23 @@ public class FormBayarSpp extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        setBackground(new java.awt.Color(241, 245, 249));
+        setBackground(new java.awt.Color(243, 245, 252));
         setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
         setLayout(new java.awt.BorderLayout(0, 14));
 
         jPanel1 = new javax.swing.JPanel();
         jPanel1.setOpaque(false);
+        jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 5, 0, 0, new java.awt.Color(229, 38, 127)), javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0)));
         jPanel1.setLayout(new java.awt.BorderLayout(0, 2));
         lblPembayaranSpp = new javax.swing.JLabel();
         lblPembayaranSpp.setText("Pembayaran SPP");
         lblPembayaranSpp.setFont(new java.awt.Font("Segoe UI", 1, 22));
-        lblPembayaranSpp.setForeground(new java.awt.Color(15, 39, 71));
+        lblPembayaranSpp.setForeground(new java.awt.Color(43, 33, 131));
         jPanel1.add(lblPembayaranSpp, java.awt.BorderLayout.NORTH);
 
         lblSubjudul = new javax.swing.JLabel();
         lblSubjudul.setText("Tahun Ajaran");
-        lblSubjudul.setForeground(new java.awt.Color(100, 116, 139));
+        lblSubjudul.setForeground(new java.awt.Color(91, 100, 128));
         jPanel1.add(lblSubjudul, java.awt.BorderLayout.CENTER);
 
         add(jPanel1, java.awt.BorderLayout.NORTH);
@@ -139,12 +140,12 @@ public class FormBayarSpp extends javax.swing.JPanel {
         jPanel2.setOpaque(false);
         jPanel2.setLayout(new java.awt.BorderLayout(14, 14));
         jPanel3 = new javax.swing.JPanel();
-        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel3.setLayout(new java.awt.BorderLayout(0, 10));
         lblPilihBulanYang = new javax.swing.JLabel();
         lblPilihBulanYang.setText("Pilih Bulan yang Akan Dibayar");
         lblPilihBulanYang.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblPilihBulanYang.setForeground(new java.awt.Color(15, 39, 71));
+        lblPilihBulanYang.setForeground(new java.awt.Color(43, 33, 131));
         jPanel3.add(lblPilihBulanYang, java.awt.BorderLayout.NORTH);
 
         jPanel4 = new javax.swing.JPanel();
@@ -184,7 +185,7 @@ public class FormBayarSpp extends javax.swing.JPanel {
         lblTotal = new javax.swing.JLabel();
         lblTotal.setText("Rp 0");
         lblTotal.setFont(new java.awt.Font("Segoe UI", 1, 20));
-        lblTotal.setForeground(new java.awt.Color(15, 39, 71));
+        lblTotal.setForeground(new java.awt.Color(43, 33, 131));
         jPanel6.add(lblTotal);
 
         btnBayar = new akademik.util.FlatButton();
@@ -213,12 +214,12 @@ public class FormBayarSpp extends javax.swing.JPanel {
         jPanel2.add(jPanel3, java.awt.BorderLayout.NORTH);
 
         jPanel8 = new javax.swing.JPanel();
-        jPanel8.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel8.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel8.setLayout(new java.awt.BorderLayout(0, 10));
         lblRiwayatPembayaran = new javax.swing.JLabel();
         lblRiwayatPembayaran.setText("Riwayat Pembayaran");
         lblRiwayatPembayaran.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblRiwayatPembayaran.setForeground(new java.awt.Color(15, 39, 71));
+        lblRiwayatPembayaran.setForeground(new java.awt.Color(43, 33, 131));
         jPanel8.add(lblRiwayatPembayaran, java.awt.BorderLayout.NORTH);
 
         jPanel9 = new javax.swing.JPanel();
@@ -229,7 +230,7 @@ public class FormBayarSpp extends javax.swing.JPanel {
         jPanel10.setLayout(new java.awt.FlowLayout(0, 8, 4));
         btnKwitansi = new akademik.util.FlatButton();
         btnKwitansi.setText("Cetak Kwitansi");
-        btnKwitansi.setColor(new java.awt.Color(109, 40, 217));
+        btnKwitansi.setColor(new java.awt.Color(181, 23, 106));
         jPanel10.add(btnKwitansi);
 
         lblKwitansiResmiDapat = new javax.swing.JLabel();
@@ -239,7 +240,7 @@ public class FormBayarSpp extends javax.swing.JPanel {
         jPanel9.add(jPanel10, java.awt.BorderLayout.NORTH);
 
         jScrollPane1 = new javax.swing.JScrollPane();
-        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false));
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, false));
         table = UI.table(model);
         jScrollPane1.setViewportView(table);
 

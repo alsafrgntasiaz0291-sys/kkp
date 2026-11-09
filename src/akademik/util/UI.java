@@ -64,18 +64,20 @@ public final class UI {
     }
 
     // ------------------------------------------------------------------ warna & font
-    public static final Color PRIMARY = new Color(0x1D4ED8);
-    public static final Color PRIMARY_DARK = new Color(0x0F2747);
-    public static final Color SIDEBAR = new Color(0x13284A);
+    // tema mengikuti warna logo yayasan: biru, ungu tua, dan pink
+    public static final Color PRIMARY = new Color(0x0E76BC);
+    public static final Color PRIMARY_DARK = new Color(0x2B2183);
+    public static final Color SIDEBAR = new Color(0x241C70);
+    public static final Color ACCENT = new Color(0xE5267F);
     public static final Color SUCCESS = new Color(0x15803D);
     public static final Color DANGER = new Color(0xB91C1C);
     public static final Color WARNING = new Color(0xC2410C);
-    public static final Color INFO = new Color(0x0E7490);
-    public static final Color PURPLE = new Color(0x6D28D9);
-    public static final Color GRAY = new Color(0x64748B);
-    public static final Color BG = new Color(0xF1F5F9);
-    public static final Color BORDER = new Color(0xDCE3EC);
-    public static final Color TEXT = new Color(0x0F172A);
+    public static final Color INFO = new Color(0x0369A1);
+    public static final Color PURPLE = new Color(0xB5176A);
+    public static final Color GRAY = new Color(0x5B6480);
+    public static final Color BG = new Color(0xF3F5FC);
+    public static final Color BORDER = new Color(0xDDE1F0);
+    public static final Color TEXT = new Color(0x1B1B3A);
 
     public static final Font FONT = new Font("Segoe UI", Font.PLAIN, 13);
     public static final Font BOLD = FONT.deriveFont(Font.BOLD);
@@ -114,7 +116,7 @@ public final class UI {
         sb.setUI(new javax.swing.plaf.basic.BasicScrollBarUI() {
             @Override
             protected void configureScrollBarColors() {
-                thumbColor = new Color(0x2E4A7A);
+                thumbColor = new Color(0x4A42A8);
                 trackColor = SIDEBAR;
             }
 
@@ -177,6 +179,7 @@ public final class UI {
     public static JPanel header(String title, JLabel subtitle) {
         JPanel p = new JPanel(new BorderLayout(0, 2));
         p.setOpaque(false);
+        p.setBorder(new CompoundBorder(new MatteBorder(0, 5, 0, 0, ACCENT), new EmptyBorder(0, 12, 0, 0)));
         JLabel t = new JLabel(title);
         t.setFont(TITLE);
         t.setForeground(PRIMARY_DARK);
@@ -210,7 +213,7 @@ public final class UI {
         public SideButton(String text) {
             super(text);
             setHorizontalAlignment(SwingConstants.LEFT);
-            setForeground(new Color(0xCBD5E1));
+            setForeground(new Color(0xD9DCF7));
             setFont(FONT);
             setFocusPainted(false);
             setBorderPainted(false);
@@ -225,7 +228,7 @@ public final class UI {
 
         public void setActive(boolean a) {
             active = a;
-            setForeground(a ? Color.WHITE : new Color(0xCBD5E1));
+            setForeground(a ? Color.WHITE : new Color(0xD9DCF7));
             setFont(a ? BOLD : FONT);
             repaint();
         }
@@ -238,7 +241,7 @@ public final class UI {
                 g2.setColor(active ? PRIMARY : new Color(255, 255, 255, 28));
                 g2.fillRoundRect(10, 2, getWidth() - 20, getHeight() - 4, 10, 10);
                 if (active) {
-                    g2.setColor(new Color(0x93C5FD));
+                    g2.setColor(ACCENT);
                     g2.fillRoundRect(10, 9, 4, getHeight() - 18, 4, 4);
                 }
                 g2.dispose();
@@ -367,8 +370,8 @@ public final class UI {
         t.setAutoCreateRowSorter(true);
         t.setFillsViewportHeight(true);
         t.setShowVerticalLines(false);
-        t.setGridColor(new Color(0xEEF2F7));
-        t.setSelectionBackground(new Color(0x2563EB));
+        t.setGridColor(new Color(0xE9ECF7));
+        t.setSelectionBackground(PRIMARY);
         t.setSelectionForeground(Color.WHITE);
         t.setDefaultRenderer(Object.class, new CellRenderer());
         JTableHeader h = t.getTableHeader();
@@ -379,9 +382,9 @@ public final class UI {
             public Component getTableCellRendererComponent(JTable tb, Object v, boolean s, boolean f, int r, int col) {
                 super.getTableCellRendererComponent(tb, v, false, false, r, col);
                 setFont(BOLD);
-                setBackground(new Color(0xE8EEF7));
-                setForeground(PRIMARY_DARK);
-                setBorder(new CompoundBorder(new MatteBorder(0, 0, 1, 1, BORDER), new EmptyBorder(0, 8, 0, 8)));
+                setBackground(PRIMARY_DARK);
+                setForeground(Color.WHITE);
+                setBorder(new CompoundBorder(new MatteBorder(0, 0, 0, 1, new Color(0x4A42A8)), new EmptyBorder(0, 8, 0, 8)));
                 return this;
             }
         });
@@ -452,7 +455,7 @@ public final class UI {
             setBorder(new EmptyBorder(0, 8, 0, 8));
             setFont(t.getFont());
             if (!sel) {
-                setBackground(row % 2 == 0 ? Color.WHITE : new Color(0xF8FAFC));
+                setBackground(row % 2 == 0 ? Color.WHITE : new Color(0xF7F8FE));
                 setForeground(TEXT);
             }
             Object sc = t.getClientProperty("statusCols");

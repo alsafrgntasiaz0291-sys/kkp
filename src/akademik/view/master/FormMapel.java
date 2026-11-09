@@ -125,22 +125,23 @@ public class FormMapel extends javax.swing.JPanel {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        setBackground(new java.awt.Color(241, 245, 249));
+        setBackground(new java.awt.Color(243, 245, 252));
         setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
         setLayout(new java.awt.BorderLayout(0, 14));
 
         jPanel1 = new javax.swing.JPanel();
         jPanel1.setOpaque(false);
+        jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 5, 0, 0, new java.awt.Color(229, 38, 127)), javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0)));
         jPanel1.setLayout(new java.awt.BorderLayout(0, 2));
         lblDataMataPelajaran = new javax.swing.JLabel();
         lblDataMataPelajaran.setText("Data Mata Pelajaran");
         lblDataMataPelajaran.setFont(new java.awt.Font("Segoe UI", 1, 22));
-        lblDataMataPelajaran.setForeground(new java.awt.Color(15, 39, 71));
+        lblDataMataPelajaran.setForeground(new java.awt.Color(43, 33, 131));
         jPanel1.add(lblDataMataPelajaran, java.awt.BorderLayout.NORTH);
 
         lblKkmKriteriaKetuntasan = new javax.swing.JLabel();
         lblKkmKriteriaKetuntasan.setText("KKM = Kriteria Ketuntasan Minimal; No. urut menentukan urutan di raport");
-        lblKkmKriteriaKetuntasan.setForeground(new java.awt.Color(100, 116, 139));
+        lblKkmKriteriaKetuntasan.setForeground(new java.awt.Color(91, 100, 128));
         jPanel1.add(lblKkmKriteriaKetuntasan, java.awt.BorderLayout.CENTER);
 
         add(jPanel1, java.awt.BorderLayout.NORTH);
@@ -149,12 +150,12 @@ public class FormMapel extends javax.swing.JPanel {
         jPanel2.setOpaque(false);
         jPanel2.setLayout(new java.awt.BorderLayout(14, 14));
         jPanel3 = new javax.swing.JPanel();
-        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel3.setLayout(new java.awt.BorderLayout(0, 10));
         lblFormMataPelajaran = new javax.swing.JLabel();
         lblFormMataPelajaran.setText("Form Mata Pelajaran");
         lblFormMataPelajaran.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblFormMataPelajaran.setForeground(new java.awt.Color(15, 39, 71));
+        lblFormMataPelajaran.setForeground(new java.awt.Color(43, 33, 131));
         jPanel3.add(lblFormMataPelajaran, java.awt.BorderLayout.NORTH);
 
         jPanel4 = new javax.swing.JPanel();
@@ -165,7 +166,7 @@ public class FormMapel extends javax.swing.JPanel {
         jPanel5.setLayout(new java.awt.GridBagLayout());
         lblKodeMapel = new javax.swing.JLabel();
         lblKodeMapel.setText("Kode Mapel");
-        lblKodeMapel.setForeground(new java.awt.Color(15, 23, 42));
+        lblKodeMapel.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -186,7 +187,7 @@ public class FormMapel extends javax.swing.JPanel {
 
         lblNamaMataPelajaran = new javax.swing.JLabel();
         lblNamaMataPelajaran.setText("Nama Mata Pelajaran");
-        lblNamaMataPelajaran.setForeground(new java.awt.Color(15, 23, 42));
+        lblNamaMataPelajaran.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -207,7 +208,7 @@ public class FormMapel extends javax.swing.JPanel {
 
         lblKkm = new javax.swing.JLabel();
         lblKkm.setText("KKM");
-        lblKkm.setForeground(new java.awt.Color(15, 23, 42));
+        lblKkm.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -227,7 +228,7 @@ public class FormMapel extends javax.swing.JPanel {
 
         lblNoUrutRaport = new javax.swing.JLabel();
         lblNoUrutRaport.setText("No. Urut Raport");
-        lblNoUrutRaport.setForeground(new java.awt.Color(15, 23, 42));
+        lblNoUrutRaport.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
@@ -266,7 +267,7 @@ public class FormMapel extends javax.swing.JPanel {
 
         btnBersih = new akademik.util.FlatButton();
         btnBersih.setText("Bersihkan");
-        btnBersih.setColor(new java.awt.Color(100, 116, 139));
+        btnBersih.setColor(new java.awt.Color(91, 100, 128));
         jPanel6.add(btnBersih);
 
         jPanel4.add(jPanel6, java.awt.BorderLayout.SOUTH);
@@ -276,17 +277,17 @@ public class FormMapel extends javax.swing.JPanel {
         jPanel2.add(jPanel3, java.awt.BorderLayout.NORTH);
 
         jPanel7 = new javax.swing.JPanel();
-        jPanel7.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel7.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel7.setLayout(new java.awt.BorderLayout(0, 10));
         lblDaftarMataPelajaran = new javax.swing.JLabel();
         lblDaftarMataPelajaran.setText("Daftar Mata Pelajaran");
         lblDaftarMataPelajaran.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblDaftarMataPelajaran.setForeground(new java.awt.Color(15, 39, 71));
+        lblDaftarMataPelajaran.setForeground(new java.awt.Color(43, 33, 131));
         jPanel7.add(lblDaftarMataPelajaran, java.awt.BorderLayout.NORTH);
 
         jScrollPane1 = new javax.swing.JScrollPane();
         jScrollPane1.setOpaque(false);
-        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false));
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, false));
         table = UI.table(model);
         jScrollPane1.setViewportView(table);
 

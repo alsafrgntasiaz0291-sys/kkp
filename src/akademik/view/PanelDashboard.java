@@ -39,13 +39,15 @@ public class PanelDashboard extends javax.swing.JPanel {
         if (Session.isAdmin()) {
             admin();
         } else {
-            // guru & siswa: 4 kartu dan 1 tabel
+            // guru & siswa: 4 kartu dan 1 tabel (GridLayout tetap menghitung komponen
+            // yang disembunyikan, jadi komponen yang tidak dipakai harus dilepas)
             pnlCards.setLayout(new GridLayout(1, 4, 14, 14));
             for (StatCard c : new StatCard[]{card5, card6, card7, card8}) {
-                c.setVisible(false);
+                pnlCards.remove(c);
             }
             pnlBottom.setLayout(new GridLayout(1, 1, 14, 14));
-            pnlTabel2.setVisible(false);
+            pnlBottom.remove(pnlTabel2);
+            pnlAlerts.setLayout(new GridLayout(2, 1, 8, 8)); // status UTS & UAS bertumpuk agar teksnya tidak terpotong
             if (Session.isGuru()) {
                 guru();
             } else {
@@ -166,22 +168,23 @@ public class PanelDashboard extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        setBackground(new java.awt.Color(241, 245, 249));
+        setBackground(new java.awt.Color(243, 245, 252));
         setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
         setLayout(new java.awt.BorderLayout(0, 14));
 
         jPanel1 = new javax.swing.JPanel();
         jPanel1.setOpaque(false);
+        jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 5, 0, 0, new java.awt.Color(229, 38, 127)), javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0)));
         jPanel1.setLayout(new java.awt.BorderLayout(0, 2));
         lblDashboard = new javax.swing.JLabel();
         lblDashboard.setText("Dashboard");
         lblDashboard.setFont(new java.awt.Font("Segoe UI", 1, 22));
-        lblDashboard.setForeground(new java.awt.Color(15, 39, 71));
+        lblDashboard.setForeground(new java.awt.Color(43, 33, 131));
         jPanel1.add(lblDashboard, java.awt.BorderLayout.NORTH);
 
         lblSubjudul = new javax.swing.JLabel();
         lblSubjudul.setText("Selamat datang");
-        lblSubjudul.setForeground(new java.awt.Color(100, 116, 139));
+        lblSubjudul.setForeground(new java.awt.Color(91, 100, 128));
         jPanel1.add(lblSubjudul, java.awt.BorderLayout.CENTER);
 
         add(jPanel1, java.awt.BorderLayout.NORTH);
@@ -240,11 +243,11 @@ public class PanelDashboard extends javax.swing.JPanel {
         pnlBottom.setOpaque(false);
         pnlBottom.setLayout(new java.awt.GridLayout(1, 2, 14, 14));
         jPanel4 = new javax.swing.JPanel();
-        jPanel4.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel4.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel4.setLayout(new java.awt.BorderLayout(0, 10));
         jScrollPane1 = new javax.swing.JScrollPane();
         jScrollPane1.setOpaque(false);
-        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false));
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, false));
         tabel1 = UI.table(model1);
         jScrollPane1.setViewportView(tabel1);
 
@@ -253,17 +256,17 @@ public class PanelDashboard extends javax.swing.JPanel {
         lblJudulTabel1 = new javax.swing.JLabel();
         lblJudulTabel1.setText("Tabel 1");
         lblJudulTabel1.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblJudulTabel1.setForeground(new java.awt.Color(15, 39, 71));
+        lblJudulTabel1.setForeground(new java.awt.Color(43, 33, 131));
         jPanel4.add(lblJudulTabel1, java.awt.BorderLayout.NORTH);
 
         pnlBottom.add(jPanel4);
 
         pnlTabel2 = new javax.swing.JPanel();
-        pnlTabel2.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        pnlTabel2.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         pnlTabel2.setLayout(new java.awt.BorderLayout(0, 10));
         jScrollPane2 = new javax.swing.JScrollPane();
         jScrollPane2.setOpaque(false);
-        jScrollPane2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false));
+        jScrollPane2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, false));
         tabel2 = UI.table(model2);
         jScrollPane2.setViewportView(tabel2);
 
@@ -272,7 +275,7 @@ public class PanelDashboard extends javax.swing.JPanel {
         lblJudulTabel2 = new javax.swing.JLabel();
         lblJudulTabel2.setText("Tabel 2");
         lblJudulTabel2.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblJudulTabel2.setForeground(new java.awt.Color(15, 39, 71));
+        lblJudulTabel2.setForeground(new java.awt.Color(43, 33, 131));
         pnlTabel2.add(lblJudulTabel2, java.awt.BorderLayout.NORTH);
 
         pnlBottom.add(pnlTabel2);

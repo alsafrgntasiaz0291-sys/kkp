@@ -31,7 +31,7 @@ public class Avatar extends JComponent {
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         int s = Math.min(getWidth(), getHeight());
-        g2.setColor(new Color(0x3B82F6));
+        g2.setColor(UI.ACCENT);
         g2.fillOval(0, 0, s, s);
         g2.setColor(Color.WHITE);
         g2.setFont(new Font("Segoe UI", Font.BOLD, s * 43 / 100));

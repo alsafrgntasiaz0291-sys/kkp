@@ -2,6 +2,7 @@ package akademik.view;
 
 import akademik.config.Session;
 import akademik.util.Avatar;
+import akademik.util.Logo;
 import akademik.util.UI;
 import akademik.util.UI.SideButton;
 import akademik.view.akademik.FormAbsensiGuru;
@@ -54,7 +55,7 @@ public class MenuUtama extends javax.swing.JFrame {
 
     private void setup() {
         setTitle("Sistem Informasi Akademik - " + Session.namaSekolah);
-        setIconImage(akademik.util.Logo.gambar());
+        setIconImage(Logo.gambar());
         setSize(1280, 760);
         setMinimumSize(new Dimension(1100, 650));
         setLocationRelativeTo(null);
@@ -62,7 +63,7 @@ public class MenuUtama extends javax.swing.JFrame {
         lblAplikasi.setText(Session.namaSekolah + "  |  Sistem Informasi Akademik");
         lblPeriode.setText(Session.periode() + "   |   " + UI.hariTgl(LocalDate.now()));
         avatar.setInitial(Session.nama);
-        lblPengguna.setText("<html><b>" + Session.nama + "</b><br><font color='#93C5FD'>"
+        lblPengguna.setText("<html><b>" + Session.nama + "</b><br><font color='#C7CCF7'>"
                 + Session.roleLabel() + (Session.refId != null ? " - " + Session.refId : "") + "</font></html>");
         scrollMenu.getViewport().setOpaque(false);
         scrollMenu.getVerticalScrollBar().setUnitIncrement(16);
@@ -126,7 +127,7 @@ public class MenuUtama extends javax.swing.JFrame {
     private void section(String text) {
         JLabel l = new JLabel(text);
         l.setFont(UI.SMALL.deriveFont(Font.BOLD, 11f));
-        l.setForeground(new Color(0x7F93B5));
+        l.setForeground(new Color(0xA9AEEA));
         l.setBorder(new EmptyBorder(14, 24, 4, 10));
         l.setAlignmentX(Component.LEFT_ALIGNMENT);
         pnlMenu.add(l);
@@ -177,40 +178,48 @@ public class MenuUtama extends javax.swing.JFrame {
         getContentPane().setLayout(new java.awt.BorderLayout(0, 0));
 
         jPanel1 = new javax.swing.JPanel();
-        jPanel1.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(220, 227, 236)));
+        jPanel1.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 3, 0, new java.awt.Color(229, 38, 127)));
         jPanel1.setLayout(new java.awt.BorderLayout(0, 0));
+        jPanel2 = new javax.swing.JPanel();
+        jPanel2.setOpaque(false);
+        jPanel2.setLayout(new java.awt.FlowLayout(0, 8, 4));
+        logoKecil = new akademik.util.Logo();
+        logoKecil.setPreferredSize(new java.awt.Dimension(42, 42));
+        jPanel2.add(logoKecil);
+
         lblAplikasi = new javax.swing.JLabel();
         lblAplikasi.setText("SMP Dharma Pertiwi  |  Sistem Informasi Akademik");
         lblAplikasi.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblAplikasi.setForeground(new java.awt.Color(15, 39, 71));
-        lblAplikasi.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 20, 12, 20));
-        jPanel1.add(lblAplikasi, java.awt.BorderLayout.WEST);
+        lblAplikasi.setForeground(new java.awt.Color(43, 33, 131));
+        jPanel2.add(lblAplikasi);
+
+        jPanel1.add(jPanel2, java.awt.BorderLayout.WEST);
 
         lblPeriode = new javax.swing.JLabel();
         lblPeriode.setText("Tahun Ajaran");
-        lblPeriode.setForeground(new java.awt.Color(100, 116, 139));
+        lblPeriode.setForeground(new java.awt.Color(91, 100, 128));
         lblPeriode.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 20, 12, 20));
         jPanel1.add(lblPeriode, java.awt.BorderLayout.EAST);
 
         getContentPane().add(jPanel1, java.awt.BorderLayout.NORTH);
 
-        jPanel2 = new javax.swing.JPanel();
-        jPanel2.setBackground(new java.awt.Color(19, 40, 74));
-        jPanel2.setPreferredSize(new java.awt.Dimension(240, 10));
-        jPanel2.setLayout(new java.awt.BorderLayout(0, 0));
         jPanel3 = new javax.swing.JPanel();
-        jPanel3.setOpaque(false);
-        jPanel3.setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 18, 14, 14));
-        jPanel3.setLayout(new java.awt.BorderLayout(10, 0));
+        jPanel3.setBackground(new java.awt.Color(36, 28, 112));
+        jPanel3.setPreferredSize(new java.awt.Dimension(240, 10));
+        jPanel3.setLayout(new java.awt.BorderLayout(0, 0));
+        jPanel4 = new javax.swing.JPanel();
+        jPanel4.setOpaque(false);
+        jPanel4.setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 18, 14, 14));
+        jPanel4.setLayout(new java.awt.BorderLayout(10, 0));
         avatar = new akademik.util.Avatar();
-        jPanel3.add(avatar, java.awt.BorderLayout.WEST);
+        jPanel4.add(avatar, java.awt.BorderLayout.WEST);
 
         lblPengguna = new javax.swing.JLabel();
         lblPengguna.setText("Nama Pengguna");
         lblPengguna.setForeground(new java.awt.Color(255, 255, 255));
-        jPanel3.add(lblPengguna, java.awt.BorderLayout.CENTER);
+        jPanel4.add(lblPengguna, java.awt.BorderLayout.CENTER);
 
-        jPanel2.add(jPanel3, java.awt.BorderLayout.NORTH);
+        jPanel3.add(jPanel4, java.awt.BorderLayout.NORTH);
 
         scrollMenu = new javax.swing.JScrollPane();
         scrollMenu.setOpaque(false);
@@ -221,12 +230,12 @@ public class MenuUtama extends javax.swing.JFrame {
         pnlMenu.setLayout(new javax.swing.BoxLayout(pnlMenu, 1));
         scrollMenu.setViewportView(pnlMenu);
 
-        jPanel2.add(scrollMenu, java.awt.BorderLayout.CENTER);
+        jPanel3.add(scrollMenu, java.awt.BorderLayout.CENTER);
 
-        getContentPane().add(jPanel2, java.awt.BorderLayout.WEST);
+        getContentPane().add(jPanel3, java.awt.BorderLayout.WEST);
 
         pnlContent = new javax.swing.JPanel();
-        pnlContent.setBackground(new java.awt.Color(241, 245, 249));
+        pnlContent.setBackground(new java.awt.Color(243, 245, 252));
         pnlContent.setLayout(new java.awt.BorderLayout(0, 0));
         getContentPane().add(pnlContent, java.awt.BorderLayout.CENTER);
 
@@ -238,9 +247,11 @@ public class MenuUtama extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JLabel lblAplikasi;
     private javax.swing.JLabel lblPengguna;
     private javax.swing.JLabel lblPeriode;
+    private akademik.util.Logo logoKecil;
     private javax.swing.JPanel pnlContent;
     private javax.swing.JPanel pnlMenu;
     private javax.swing.JScrollPane scrollMenu;

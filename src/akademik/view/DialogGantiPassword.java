@@ -71,16 +71,17 @@ public class DialogGantiPassword extends javax.swing.JDialog {
         jPanel1.setLayout(new java.awt.BorderLayout(0, 12));
         jPanel2 = new javax.swing.JPanel();
         jPanel2.setOpaque(false);
+        jPanel2.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 5, 0, 0, new java.awt.Color(229, 38, 127)), javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0)));
         jPanel2.setLayout(new java.awt.BorderLayout(0, 2));
         lblGantiPassword = new javax.swing.JLabel();
         lblGantiPassword.setText("Ganti Password");
         lblGantiPassword.setFont(new java.awt.Font("Segoe UI", 1, 22));
-        lblGantiPassword.setForeground(new java.awt.Color(15, 39, 71));
+        lblGantiPassword.setForeground(new java.awt.Color(43, 33, 131));
         jPanel2.add(lblGantiPassword, java.awt.BorderLayout.NORTH);
 
         lblAkun = new javax.swing.JLabel();
         lblAkun.setText("Akun:");
-        lblAkun.setForeground(new java.awt.Color(100, 116, 139));
+        lblAkun.setForeground(new java.awt.Color(91, 100, 128));
         jPanel2.add(lblAkun, java.awt.BorderLayout.CENTER);
 
         jPanel1.add(jPanel2, java.awt.BorderLayout.NORTH);
@@ -90,7 +91,7 @@ public class DialogGantiPassword extends javax.swing.JDialog {
         jPanel3.setLayout(new java.awt.GridBagLayout());
         lblPasswordLama = new javax.swing.JLabel();
         lblPasswordLama.setText("Password Lama");
-        lblPasswordLama.setForeground(new java.awt.Color(15, 23, 42));
+        lblPasswordLama.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -111,7 +112,7 @@ public class DialogGantiPassword extends javax.swing.JDialog {
 
         lblPasswordBaru = new javax.swing.JLabel();
         lblPasswordBaru.setText("Password Baru");
-        lblPasswordBaru.setForeground(new java.awt.Color(15, 23, 42));
+        lblPasswordBaru.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -132,7 +133,7 @@ public class DialogGantiPassword extends javax.swing.JDialog {
 
         lblUlangiPasswordBaru = new javax.swing.JLabel();
         lblUlangiPasswordBaru.setText("Ulangi Password Baru");
-        lblUlangiPasswordBaru.setForeground(new java.awt.Color(15, 23, 42));
+        lblUlangiPasswordBaru.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -158,7 +159,7 @@ public class DialogGantiPassword extends javax.swing.JDialog {
         jPanel4.setLayout(new java.awt.FlowLayout(2, 8, 4));
         btnBatal = new akademik.util.FlatButton();
         btnBatal.setText("Batal");
-        btnBatal.setColor(new java.awt.Color(100, 116, 139));
+        btnBatal.setColor(new java.awt.Color(91, 100, 128));
         jPanel4.add(btnBatal);
 
         btnSimpan = new akademik.util.FlatButton();

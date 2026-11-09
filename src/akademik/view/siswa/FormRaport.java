@@ -125,22 +125,23 @@ public class FormRaport extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        setBackground(new java.awt.Color(241, 245, 249));
+        setBackground(new java.awt.Color(243, 245, 252));
         setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
         setLayout(new java.awt.BorderLayout(0, 14));
 
         jPanel1 = new javax.swing.JPanel();
         jPanel1.setOpaque(false);
+        jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 5, 0, 0, new java.awt.Color(229, 38, 127)), javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0)));
         jPanel1.setLayout(new java.awt.BorderLayout(0, 2));
         lblRaport = new javax.swing.JLabel();
         lblRaport.setText("Raport");
         lblRaport.setFont(new java.awt.Font("Segoe UI", 1, 22));
-        lblRaport.setForeground(new java.awt.Color(15, 39, 71));
+        lblRaport.setForeground(new java.awt.Color(43, 33, 131));
         jPanel1.add(lblRaport, java.awt.BorderLayout.NORTH);
 
         lblLaporanHasilBelajar = new javax.swing.JLabel();
         lblLaporanHasilBelajar.setText("Laporan hasil belajar per semester - klik \"Cetak\" untuk mencetak raport");
-        lblLaporanHasilBelajar.setForeground(new java.awt.Color(100, 116, 139));
+        lblLaporanHasilBelajar.setForeground(new java.awt.Color(91, 100, 128));
         jPanel1.add(lblLaporanHasilBelajar, java.awt.BorderLayout.CENTER);
 
         add(jPanel1, java.awt.BorderLayout.NORTH);
@@ -161,7 +162,7 @@ public class FormRaport extends javax.swing.JPanel {
         jPanel2.add(jPanel3, java.awt.BorderLayout.NORTH);
 
         viewer = new akademik.util.ReportPanel();
-        viewer.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false));
+        viewer.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, false));
         jPanel2.add(viewer, java.awt.BorderLayout.CENTER);
 
         add(jPanel2, java.awt.BorderLayout.CENTER);

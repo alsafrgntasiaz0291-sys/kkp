@@ -187,22 +187,23 @@ public class FormTransaksiSpp extends javax.swing.JPanel {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        setBackground(new java.awt.Color(241, 245, 249));
+        setBackground(new java.awt.Color(243, 245, 252));
         setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
         setLayout(new java.awt.BorderLayout(0, 14));
 
         jPanel1 = new javax.swing.JPanel();
         jPanel1.setOpaque(false);
+        jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 5, 0, 0, new java.awt.Color(229, 38, 127)), javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0)));
         jPanel1.setLayout(new java.awt.BorderLayout(0, 2));
         lblTransaksiPembayaranSpp = new javax.swing.JLabel();
         lblTransaksiPembayaranSpp.setText("Transaksi Pembayaran SPP");
         lblTransaksiPembayaranSpp.setFont(new java.awt.Font("Segoe UI", 1, 22));
-        lblTransaksiPembayaranSpp.setForeground(new java.awt.Color(15, 39, 71));
+        lblTransaksiPembayaranSpp.setForeground(new java.awt.Color(43, 33, 131));
         jPanel1.add(lblTransaksiPembayaranSpp, java.awt.BorderLayout.NORTH);
 
         lblSubjudul = new javax.swing.JLabel();
         lblSubjudul.setText("Tahun Ajaran");
-        lblSubjudul.setForeground(new java.awt.Color(100, 116, 139));
+        lblSubjudul.setForeground(new java.awt.Color(91, 100, 128));
         jPanel1.add(lblSubjudul, java.awt.BorderLayout.CENTER);
 
         add(jPanel1, java.awt.BorderLayout.NORTH);
@@ -213,10 +214,10 @@ public class FormTransaksiSpp extends javax.swing.JPanel {
         tabs = new javax.swing.JTabbedPane();
         tabs.setFont(new java.awt.Font("Segoe UI", 1, 13));
         jPanel3 = new javax.swing.JPanel();
-        jPanel3.setBackground(new java.awt.Color(241, 245, 249));
+        jPanel3.setBackground(new java.awt.Color(243, 245, 252));
         jPanel3.setLayout(new java.awt.BorderLayout(0, 0));
         jPanel4 = new javax.swing.JPanel();
-        jPanel4.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel4.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel4.setLayout(new java.awt.BorderLayout(0, 10));
         jPanel5 = new javax.swing.JPanel();
         jPanel5.setOpaque(false);
@@ -226,7 +227,7 @@ public class FormTransaksiSpp extends javax.swing.JPanel {
         jPanel6.setLayout(new java.awt.GridBagLayout());
         lblNoTransaksi = new javax.swing.JLabel();
         lblNoTransaksi.setText("No. Transaksi");
-        lblNoTransaksi.setForeground(new java.awt.Color(15, 23, 42));
+        lblNoTransaksi.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -248,7 +249,7 @@ public class FormTransaksiSpp extends javax.swing.JPanel {
 
         lblTanggal2 = new javax.swing.JLabel();
         lblTanggal2.setText("Tanggal");
-        lblTanggal2.setForeground(new java.awt.Color(15, 23, 42));
+        lblTanggal2.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -269,7 +270,7 @@ public class FormTransaksiSpp extends javax.swing.JPanel {
 
         lblSiswa = new javax.swing.JLabel();
         lblSiswa.setText("Siswa");
-        lblSiswa.setForeground(new java.awt.Color(15, 23, 42));
+        lblSiswa.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 4;
         gridBagConstraints.gridy = 0;
@@ -308,7 +309,7 @@ public class FormTransaksiSpp extends javax.swing.JPanel {
         jPanel9.setLayout(new java.awt.GridBagLayout());
         lblMetode = new javax.swing.JLabel();
         lblMetode.setText("Metode");
-        lblMetode.setForeground(new java.awt.Color(15, 23, 42));
+        lblMetode.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -328,7 +329,7 @@ public class FormTransaksiSpp extends javax.swing.JPanel {
 
         lblNoReferensi = new javax.swing.JLabel();
         lblNoReferensi.setText("No. Referensi");
-        lblNoReferensi.setForeground(new java.awt.Color(15, 23, 42));
+        lblNoReferensi.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -349,7 +350,7 @@ public class FormTransaksiSpp extends javax.swing.JPanel {
 
         lblKeterangan = new javax.swing.JLabel();
         lblKeterangan.setText("Keterangan");
-        lblKeterangan.setForeground(new java.awt.Color(15, 23, 42));
+        lblKeterangan.setForeground(new java.awt.Color(27, 27, 58));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 4;
         gridBagConstraints.gridy = 0;
@@ -380,7 +381,7 @@ public class FormTransaksiSpp extends javax.swing.JPanel {
         lblTotal = new javax.swing.JLabel();
         lblTotal.setText("Rp 0");
         lblTotal.setFont(new java.awt.Font("Segoe UI", 1, 22));
-        lblTotal.setForeground(new java.awt.Color(15, 39, 71));
+        lblTotal.setForeground(new java.awt.Color(43, 33, 131));
         jPanel10.add(lblTotal);
 
         jPanel8.add(jPanel10, java.awt.BorderLayout.CENTER);
@@ -395,7 +396,7 @@ public class FormTransaksiSpp extends javax.swing.JPanel {
 
         btnBersih = new akademik.util.FlatButton();
         btnBersih.setText("Bersihkan");
-        btnBersih.setColor(new java.awt.Color(100, 116, 139));
+        btnBersih.setColor(new java.awt.Color(91, 100, 128));
         jPanel11.add(btnBersih);
 
         jPanel8.add(jPanel11, java.awt.BorderLayout.SOUTH);
@@ -409,10 +410,10 @@ public class FormTransaksiSpp extends javax.swing.JPanel {
         tabs.addTab("  Input Pembayaran  ", jPanel3);
 
         jPanel12 = new javax.swing.JPanel();
-        jPanel12.setBackground(new java.awt.Color(241, 245, 249));
+        jPanel12.setBackground(new java.awt.Color(243, 245, 252));
         jPanel12.setLayout(new java.awt.BorderLayout(0, 0));
         jPanel13 = new javax.swing.JPanel();
-        jPanel13.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel13.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel13.setLayout(new java.awt.BorderLayout(0, 10));
         jPanel14 = new javax.swing.JPanel();
         jPanel14.setOpaque(false);
@@ -439,7 +440,7 @@ public class FormTransaksiSpp extends javax.swing.JPanel {
 
         btnTampil = new akademik.util.FlatButton();
         btnTampil.setText("Tampilkan");
-        btnTampil.setColor(new java.awt.Color(14, 116, 144));
+        btnTampil.setColor(new java.awt.Color(3, 105, 161));
         jPanel16.add(btnTampil);
 
         jPanel15.add(jPanel16, java.awt.BorderLayout.WEST);
@@ -459,12 +460,12 @@ public class FormTransaksiSpp extends javax.swing.JPanel {
 
         btnKwitansi = new akademik.util.FlatButton();
         btnKwitansi.setText("Cetak Kwitansi");
-        btnKwitansi.setColor(new java.awt.Color(109, 40, 217));
+        btnKwitansi.setColor(new java.awt.Color(181, 23, 106));
         jPanel17.add(btnKwitansi);
 
         btnHapus = new akademik.util.FlatButton();
         btnHapus.setText("Hapus");
-        btnHapus.setColor(new java.awt.Color(100, 116, 139));
+        btnHapus.setColor(new java.awt.Color(91, 100, 128));
         jPanel17.add(btnHapus);
 
         jPanel15.add(jPanel17, java.awt.BorderLayout.EAST);
@@ -472,7 +473,7 @@ public class FormTransaksiSpp extends javax.swing.JPanel {
         jPanel14.add(jPanel15, java.awt.BorderLayout.NORTH);
 
         jScrollPane1 = new javax.swing.JScrollPane();
-        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false));
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, false));
         table = UI.table(model);
         jScrollPane1.setViewportView(table);
 

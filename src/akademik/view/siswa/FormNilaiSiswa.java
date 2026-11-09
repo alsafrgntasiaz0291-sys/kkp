@@ -81,22 +81,23 @@ public class FormNilaiSiswa extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        setBackground(new java.awt.Color(241, 245, 249));
+        setBackground(new java.awt.Color(243, 245, 252));
         setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
         setLayout(new java.awt.BorderLayout(0, 14));
 
         jPanel1 = new javax.swing.JPanel();
         jPanel1.setOpaque(false);
+        jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 5, 0, 0, new java.awt.Color(229, 38, 127)), javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0)));
         jPanel1.setLayout(new java.awt.BorderLayout(0, 2));
         lblNilaiUjian = new javax.swing.JLabel();
         lblNilaiUjian.setText("Nilai Ujian");
         lblNilaiUjian.setFont(new java.awt.Font("Segoe UI", 1, 22));
-        lblNilaiUjian.setForeground(new java.awt.Color(15, 39, 71));
+        lblNilaiUjian.setForeground(new java.awt.Color(43, 33, 131));
         jPanel1.add(lblNilaiUjian, java.awt.BorderLayout.NORTH);
 
         lblNilaiYangTelah = new javax.swing.JLabel();
         lblNilaiYangTelah.setText("Nilai yang telah diinput oleh guru mata pelajaran");
-        lblNilaiYangTelah.setForeground(new java.awt.Color(100, 116, 139));
+        lblNilaiYangTelah.setForeground(new java.awt.Color(91, 100, 128));
         jPanel1.add(lblNilaiYangTelah, java.awt.BorderLayout.CENTER);
 
         add(jPanel1, java.awt.BorderLayout.NORTH);
@@ -105,7 +106,7 @@ public class FormNilaiSiswa extends javax.swing.JPanel {
         jPanel2.setOpaque(false);
         jPanel2.setLayout(new java.awt.BorderLayout(14, 14));
         jPanel3 = new javax.swing.JPanel();
-        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel3.setLayout(new java.awt.BorderLayout(0, 10));
         jPanel4 = new javax.swing.JPanel();
         jPanel4.setOpaque(false);
@@ -133,10 +134,10 @@ public class FormNilaiSiswa extends javax.swing.JPanel {
 
         lblCatatan = new javax.swing.JLabel();
         lblCatatan.setText("<html>Nilai UTS/UAS yang kosong berarti belum diinput guru, atau Anda tidak mengikuti ujian karena SPP belum lunas.</html>");
-        lblCatatan.setForeground(new java.awt.Color(9, 81, 100));
-        lblCatatan.setBackground(new java.awt.Color(226, 238, 241));
+        lblCatatan.setForeground(new java.awt.Color(2, 73, 112));
+        lblCatatan.setBackground(new java.awt.Color(224, 237, 243));
         lblCatatan.setOpaque(true);
-        lblCatatan.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 5, 0, 0, new java.awt.Color(14, 116, 144)), javax.swing.BorderFactory.createEmptyBorder(10, 12, 10, 12)));
+        lblCatatan.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 5, 0, 0, new java.awt.Color(3, 105, 161)), javax.swing.BorderFactory.createEmptyBorder(10, 12, 10, 12)));
         jPanel4.add(lblCatatan, java.awt.BorderLayout.CENTER);
 
         jPanel3.add(jPanel4, java.awt.BorderLayout.CENTER);
@@ -144,17 +145,17 @@ public class FormNilaiSiswa extends javax.swing.JPanel {
         jPanel2.add(jPanel3, java.awt.BorderLayout.NORTH);
 
         jPanel6 = new javax.swing.JPanel();
-        jPanel6.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel6.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel6.setLayout(new java.awt.BorderLayout(0, 10));
         lblDaftarNilai = new javax.swing.JLabel();
         lblDaftarNilai.setText("Daftar Nilai");
         lblDaftarNilai.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblDaftarNilai.setForeground(new java.awt.Color(15, 39, 71));
+        lblDaftarNilai.setForeground(new java.awt.Color(43, 33, 131));
         jPanel6.add(lblDaftarNilai, java.awt.BorderLayout.NORTH);
 
         jScrollPane1 = new javax.swing.JScrollPane();
         jScrollPane1.setOpaque(false);
-        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false));
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, false));
         table = UI.table(model);
         jScrollPane1.setViewportView(table);
 

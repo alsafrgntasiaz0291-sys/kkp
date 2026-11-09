@@ -342,22 +342,23 @@ public class FormLaporan extends javax.swing.JPanel {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        setBackground(new java.awt.Color(241, 245, 249));
+        setBackground(new java.awt.Color(243, 245, 252));
         setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
         setLayout(new java.awt.BorderLayout(0, 14));
 
         jPanel1 = new javax.swing.JPanel();
         jPanel1.setOpaque(false);
+        jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 5, 0, 0, new java.awt.Color(229, 38, 127)), javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0)));
         jPanel1.setLayout(new java.awt.BorderLayout(0, 2));
         lblLaporan = new javax.swing.JLabel();
         lblLaporan.setText("Laporan");
         lblLaporan.setFont(new java.awt.Font("Segoe UI", 1, 22));
-        lblLaporan.setForeground(new java.awt.Color(15, 39, 71));
+        lblLaporan.setForeground(new java.awt.Color(43, 33, 131));
         jPanel1.add(lblLaporan, java.awt.BorderLayout.NORTH);
 
         lblPilihJenisLaporan = new javax.swing.JLabel();
         lblPilihJenisLaporan.setText("Pilih jenis laporan, atur parameter, lalu klik Tampilkan. Laporan dapat dicetak atau diunduh.");
-        lblPilihJenisLaporan.setForeground(new java.awt.Color(100, 116, 139));
+        lblPilihJenisLaporan.setForeground(new java.awt.Color(91, 100, 128));
         jPanel1.add(lblPilihJenisLaporan, java.awt.BorderLayout.CENTER);
 
         add(jPanel1, java.awt.BorderLayout.NORTH);
@@ -366,18 +367,18 @@ public class FormLaporan extends javax.swing.JPanel {
         jPanel2.setOpaque(false);
         jPanel2.setLayout(new java.awt.BorderLayout(14, 14));
         jPanel3 = new javax.swing.JPanel();
-        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel3.setPreferredSize(new java.awt.Dimension(340, 10));
         jPanel3.setLayout(new java.awt.BorderLayout(0, 10));
         lblJenisLaporan = new javax.swing.JLabel();
         lblJenisLaporan.setText("Jenis Laporan");
         lblJenisLaporan.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblJenisLaporan.setForeground(new java.awt.Color(15, 39, 71));
+        lblJenisLaporan.setForeground(new java.awt.Color(43, 33, 131));
         jPanel3.add(lblJenisLaporan, java.awt.BorderLayout.NORTH);
 
         jScrollPane1 = new javax.swing.JScrollPane();
         jScrollPane1.setOpaque(false);
-        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false));
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, false));
         list = new JList<>(listModel);
         jScrollPane1.setViewportView(list);
 
@@ -389,12 +390,12 @@ public class FormLaporan extends javax.swing.JPanel {
         jPanel4.setOpaque(false);
         jPanel4.setLayout(new java.awt.BorderLayout(0, 0));
         jPanel5 = new javax.swing.JPanel();
-        jPanel5.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel5.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel5.setLayout(new java.awt.BorderLayout(0, 10));
         lblParameterLaporan = new javax.swing.JLabel();
         lblParameterLaporan.setText("Parameter Laporan");
         lblParameterLaporan.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblParameterLaporan.setForeground(new java.awt.Color(15, 39, 71));
+        lblParameterLaporan.setForeground(new java.awt.Color(43, 33, 131));
         jPanel5.add(lblParameterLaporan, java.awt.BorderLayout.NORTH);
 
         jPanel6 = new javax.swing.JPanel();
@@ -402,7 +403,7 @@ public class FormLaporan extends javax.swing.JPanel {
         jPanel6.setLayout(new java.awt.BorderLayout(0, 12));
         lblDesc = new javax.swing.JLabel();
         lblDesc.setText("Deskripsi laporan");
-        lblDesc.setForeground(new java.awt.Color(100, 116, 139));
+        lblDesc.setForeground(new java.awt.Color(91, 100, 128));
         jPanel6.add(lblDesc, java.awt.BorderLayout.NORTH);
 
         jPanel7 = new javax.swing.JPanel();

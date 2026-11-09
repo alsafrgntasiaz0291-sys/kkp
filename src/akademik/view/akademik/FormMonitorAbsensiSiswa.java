@@ -110,22 +110,23 @@ public class FormMonitorAbsensiSiswa extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        setBackground(new java.awt.Color(241, 245, 249));
+        setBackground(new java.awt.Color(243, 245, 252));
         setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
         setLayout(new java.awt.BorderLayout(0, 14));
 
         jPanel1 = new javax.swing.JPanel();
         jPanel1.setOpaque(false);
+        jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 5, 0, 0, new java.awt.Color(229, 38, 127)), javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0)));
         jPanel1.setLayout(new java.awt.BorderLayout(0, 2));
         lblAbsensiSiswa = new javax.swing.JLabel();
         lblAbsensiSiswa.setText("Absensi Siswa");
         lblAbsensiSiswa.setFont(new java.awt.Font("Segoe UI", 1, 22));
-        lblAbsensiSiswa.setForeground(new java.awt.Color(15, 39, 71));
+        lblAbsensiSiswa.setForeground(new java.awt.Color(43, 33, 131));
         jPanel1.add(lblAbsensiSiswa, java.awt.BorderLayout.NORTH);
 
         lblPantauKehadiranSiswa = new javax.swing.JLabel();
         lblPantauKehadiranSiswa.setText("Pantau kehadiran siswa per kelas dan koreksi status");
-        lblPantauKehadiranSiswa.setForeground(new java.awt.Color(100, 116, 139));
+        lblPantauKehadiranSiswa.setForeground(new java.awt.Color(91, 100, 128));
         jPanel1.add(lblPantauKehadiranSiswa, java.awt.BorderLayout.CENTER);
 
         add(jPanel1, java.awt.BorderLayout.NORTH);
@@ -134,12 +135,12 @@ public class FormMonitorAbsensiSiswa extends javax.swing.JPanel {
         jPanel2.setOpaque(false);
         jPanel2.setLayout(new java.awt.BorderLayout(14, 14));
         jPanel3 = new javax.swing.JPanel();
-        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel3.setLayout(new java.awt.BorderLayout(0, 10));
         lblFilterKoreksi = new javax.swing.JLabel();
         lblFilterKoreksi.setText("Filter & Koreksi");
         lblFilterKoreksi.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblFilterKoreksi.setForeground(new java.awt.Color(15, 39, 71));
+        lblFilterKoreksi.setForeground(new java.awt.Color(43, 33, 131));
         jPanel3.add(lblFilterKoreksi, java.awt.BorderLayout.NORTH);
 
         jPanel4 = new javax.swing.JPanel();
@@ -164,12 +165,12 @@ public class FormMonitorAbsensiSiswa extends javax.swing.JPanel {
 
         btnTampil = new akademik.util.FlatButton();
         btnTampil.setText("Tampilkan");
-        btnTampil.setColor(new java.awt.Color(14, 116, 144));
+        btnTampil.setColor(new java.awt.Color(3, 105, 161));
         jPanel5.add(btnTampil);
 
         btnCetak = new akademik.util.FlatButton();
         btnCetak.setText("Cetak");
-        btnCetak.setColor(new java.awt.Color(109, 40, 217));
+        btnCetak.setColor(new java.awt.Color(181, 23, 106));
         jPanel5.add(btnCetak);
 
         jPanel4.add(jPanel5, java.awt.BorderLayout.NORTH);
@@ -208,17 +209,17 @@ public class FormMonitorAbsensiSiswa extends javax.swing.JPanel {
         jPanel2.add(jPanel3, java.awt.BorderLayout.NORTH);
 
         jPanel7 = new javax.swing.JPanel();
-        jPanel7.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        jPanel7.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
         jPanel7.setLayout(new java.awt.BorderLayout(0, 10));
         lblKehadiranSiswa = new javax.swing.JLabel();
         lblKehadiranSiswa.setText("Kehadiran Siswa");
         lblKehadiranSiswa.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblKehadiranSiswa.setForeground(new java.awt.Color(15, 39, 71));
+        lblKehadiranSiswa.setForeground(new java.awt.Color(43, 33, 131));
         jPanel7.add(lblKehadiranSiswa, java.awt.BorderLayout.NORTH);
 
         jScrollPane1 = new javax.swing.JScrollPane();
         jScrollPane1.setOpaque(false);
-        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false));
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, false));
         table = UI.table(model);
         jScrollPane1.setViewportView(table);
 

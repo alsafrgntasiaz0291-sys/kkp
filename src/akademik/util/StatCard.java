@@ -22,7 +22,7 @@ public class StatCard extends JPanel {
         lblTitle.setFont(UI.SMALL.deriveFont(Font.BOLD));
         lblTitle.setForeground(UI.GRAY);
         lblValue.setFont(new Font("Segoe UI", Font.BOLD, 24));
-        lblValue.setForeground(UI.TEXT);
+        lblValue.setForeground(UI.PRIMARY_DARK);
         lblNote.setFont(UI.SMALL);
         add(lblTitle, BorderLayout.NORTH);
         add(lblValue, BorderLayout.CENTER);
@@ -35,7 +35,7 @@ public class StatCard extends JPanel {
         lblValue.setText(value);
         lblNote.setText(note == null || note.isEmpty() ? " " : note);
         lblNote.setForeground(accent);
-        setBorder(new CompoundBorder(new MatteBorder(0, 5, 0, 0, accent),
-                new CompoundBorder(new MatteBorder(1, 0, 1, 1, UI.BORDER), new EmptyBorder(12, 14, 12, 14))));
+        setBorder(new CompoundBorder(new MatteBorder(4, 0, 0, 0, accent),
+                new CompoundBorder(new MatteBorder(0, 1, 1, 1, UI.BORDER), new EmptyBorder(12, 16, 12, 16))));
     }
 }

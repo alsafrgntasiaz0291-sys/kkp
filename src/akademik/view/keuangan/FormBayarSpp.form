@@ -3,7 +3,7 @@
 <Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
   <Properties>
     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-      <Color blue="f9" green="f5" red="f1" type="rgb"/>
+      <Color blue="fc" green="f5" red="f3" type="rgb"/>
     </Property>
     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
       <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
@@ -30,6 +30,9 @@
     <Container class="javax.swing.JPanel" name="jPanel1">
       <Properties>
         <Property name="opaque" type="boolean" value="false"/>
+        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+          <Connection code="javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 5, 0, 0, new java.awt.Color(229, 38, 127)), javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0))" type="code"/>
+        </Property>
       </Properties>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
@@ -47,7 +50,7 @@
               <Font name="Segoe UI" size="22" style="1"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="47" green="27" red="f" type="rgb"/>
+              <Color blue="83" green="21" red="2b" type="rgb"/>
             </Property>
           </Properties>
           <Constraints>
@@ -60,7 +63,7 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Tahun Ajaran"/>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="8b" green="74" red="64" type="rgb"/>
+              <Color blue="80" green="64" red="5b" type="rgb"/>
             </Property>
           </Properties>
           <Constraints>
@@ -88,7 +91,7 @@
         <Container class="javax.swing.JPanel" name="jPanel3">
           <Properties>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
-              <Connection code="javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14))" type="code"/>
+              <Connection code="javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14))" type="code"/>
             </Property>
           </Properties>
           <Constraints>
@@ -107,7 +110,7 @@
                   <Font name="Segoe UI" size="15" style="1"/>
                 </Property>
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="47" green="27" red="f" type="rgb"/>
+                  <Color blue="83" green="21" red="2b" type="rgb"/>
                 </Property>
               </Properties>
               <Constraints>
@@ -204,7 +207,7 @@
                               <Font name="Segoe UI" size="20" style="1"/>
                             </Property>
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="47" green="27" red="f" type="rgb"/>
+                              <Color blue="83" green="21" red="2b" type="rgb"/>
                             </Property>
                           </Properties>
                         </Component>
@@ -251,7 +254,7 @@
         <Container class="javax.swing.JPanel" name="jPanel8">
           <Properties>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
-              <Connection code="javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14))" type="code"/>
+              <Connection code="javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, true), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14))" type="code"/>
             </Property>
           </Properties>
           <Constraints>
@@ -270,7 +273,7 @@
                   <Font name="Segoe UI" size="15" style="1"/>
                 </Property>
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="47" green="27" red="f" type="rgb"/>
+                  <Color blue="83" green="21" red="2b" type="rgb"/>
                 </Property>
               </Properties>
               <Constraints>
@@ -311,7 +314,7 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Cetak Kwitansi"/>
                         <Property name="color" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="d9" green="28" red="6d" type="rgb"/>
+                          <Color blue="6a" green="17" red="b5" type="rgb"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -325,7 +328,7 @@
                 <Container class="javax.swing.JScrollPane" name="jScrollPane1">
                   <Properties>
                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
-                      <Connection code="javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 227, 236), 1, false)" type="code"/>
+                      <Connection code="javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 225, 240), 1, false)" type="code"/>
                     </Property>
                   </Properties>
                   <Constraints>

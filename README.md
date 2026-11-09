@@ -1,19 +1,15 @@
 # Sistem Informasi Akademik Berbasis Desktop — SMP Dharma Pertiwi
 
-Aplikasi desktop Java Swing (NetBeans). Database bisa memakai **MySQL (XAMPP)**, yaitu pengaturan default,
-atau **SQLite**. Nama database MySQL adalah **`db_akademik_smp`** dan ditulis langsung di `src/akademik/Main.java` (`DB_NAME`).
+Aplikasi desktop Java Swing (NetBeans) dengan database **SQLite**: seluruh data ada di satu file,
+`database/db_akademik_smp.db`, jadi **tidak perlu XAMPP atau MySQL**.
 
-## 1. Cara menjalankan dengan MySQL (XAMPP) — default
+## 1. Cara menjalankan
 
-1. Jalankan **XAMPP Control Panel**, lalu klik **Start** pada **Apache** dan **MySQL**.
-2. Buka `http://localhost/phpmyadmin`, buka tab **Import**, klik **Choose File**, pilih
-   `database/db_akademik_smp.sql`, lalu klik **Import/Go** di bagian bawah halaman.
-   Database `db_akademik_smp` akan otomatis dibuat (603 siswa + seluruh tabel). Tidak perlu membuat database dulu.
-3. Buka NetBeans, pilih **File > Open Project**, lalu pilih folder proyek ini.
+1. Buka NetBeans, pilih **File > Open Project**, lalu pilih folder proyek ini.
    File `nbproject/build-impl.xml` dibuat otomatis oleh NetBeans saat proyek dibuka.
-4. Pastikan di **Projects > Libraries** ada `mysql-connector-java-5.1.23-bin.jar` dan `sqlite-jdbc-3.40.0.0.jar`
+2. Pastikan di **Projects > Libraries** ada `sqlite-jdbc-3.40.0.0.jar` dan `mysql-connector-java-5.1.23-bin.jar`
    (keduanya ada di folder `lib`). Jika belum muncul, klik kanan **Libraries > Add JAR/Folder**.
-5. Klik kanan proyek > **Clean and Build** (sekali saja di awal), lalu tekan **F6 (Run Project)**.
+3. Klik kanan proyek > **Clean and Build** (sekali saja di awal), lalu tekan **F6 (Run Project)**.
    Aplikasi selalu dimulai dari **halaman Login** (kelas utama `akademik.Main`).
 
 > **Jangan memakai Run File (Shift+F6) pada file selain `Main.java`.** Jika muncul pesan
@@ -32,14 +28,15 @@ Komponen khusus yang dipakai di desain (ada di paket `akademik.util`): `FlatButt
 properti **color**), `StatCard` (kartu dashboard), `GradientPanel` & `Logo` (halaman login), dan `Avatar` (menu).
 Jika tab Design menampilkan pesan kelas tidak ditemukan, lakukan **Clean and Build** terlebih dahulu.
 
-Jika user/password MySQL Anda bukan `root` dengan password kosong, ubah `DB_USER` dan `DB_PASSWORD` di `src/akademik/Main.java`.
-Import ulang file yang sama kapan saja untuk mengembalikan database ke data awal
-(**perhatian:** database lama `db_akademik_smp` akan dihapus dan diganti).
+## 2. Database
 
-## 2. Alternatif: memakai SQLite (tanpa XAMPP)
+Program langsung memakai file `database/db_akademik_smp.db`, jadi tidak ada yang perlu di-import.
 
-Ubah `PAKAI_SQLITE = true` di `src/akademik/config/Koneksi.java`. Aplikasi akan memakai file `database/db_akademik_smp.db`
-yang sudah siap pakai. Untuk membuat ulang file tersebut, gunakan salah satu cara berikut.
+**Bila ingin memakai MySQL (XAMPP):** ubah `PAKAI_SQLITE = false` di `src/akademik/config/Koneksi.java`, Start MySQL di
+XAMPP, import `database/db_akademik_smp.sql` lewat phpMyAdmin, lalu **Clean and Build**. Pengaturan koneksinya ada di
+`src/akademik/Main.java`. Import ulang akan menghapus dan mengganti database `db_akademik_smp` yang lama.
+
+Untuk mengembalikan atau membuat ulang file SQLite, gunakan salah satu cara berikut.
 
 **Cara A — DB Browser for SQLite (disarankan)**
 1. Buka **DB Browser for SQLite**.

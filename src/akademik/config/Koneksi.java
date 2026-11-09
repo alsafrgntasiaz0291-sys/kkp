@@ -8,15 +8,15 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 /**
- * Mengatur koneksi ke database MySQL (XAMPP).
- * Nama database, host, user, dan password diatur di kelas akademik.Main (DB_NAME, DB_HOST, ...).
+ * Mengatur koneksi database. Default memakai file SQLite database/db_akademik_smp.db (tanpa XAMPP).
  *
- * Alternatif tanpa XAMPP: ubah PAKAI_SQLITE menjadi true agar memakai file database/db_akademik_smp.db.
+ * Untuk memakai MySQL XAMPP: ubah PAKAI_SQLITE menjadi false, lalu Clean and Build.
+ * Pengaturan MySQL (DB_NAME, DB_HOST, ...) ada di kelas akademik.Main.
  */
 public final class Koneksi {
 
-    /** false = MySQL XAMPP (default), true = file SQLite. */
-    public static final boolean PAKAI_SQLITE = false;
+    /** true = file SQLite (default), false = MySQL XAMPP. */
+    public static final boolean PAKAI_SQLITE = true;
     /** Lokasi file SQLite (hanya dipakai bila PAKAI_SQLITE = true). */
     public static final String FILE_SQLITE = "database/db_akademik_smp.db";
     /** true bila memakai MySQL. */

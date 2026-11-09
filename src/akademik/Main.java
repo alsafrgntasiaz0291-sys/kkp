@@ -8,12 +8,13 @@ import javax.swing.SwingUtilities;
  * Sistem Informasi Akademik Berbasis Desktop - SMP Dharma Pertiwi.
  * Kelas utama (main class) aplikasi. Program selalu dimulai dari halaman Login.
  *
- * DATABASE: MySQL XAMPP dengan nama database "db_akademik_smp".
- * Cara membuat database: buka phpMyAdmin > Import > pilih file database/db_akademik_smp.sql > Go.
+ * DATABASE: file SQLite database/db_akademik_smp.db, jadi tidak perlu XAMPP.
+ * Untuk memakai MySQL: ubah PAKAI_SQLITE = false di config/Koneksi.java, lalu
+ * import database/db_akademik_smp.sql lewat phpMyAdmin.
  */
 public class Main {
 
-    // ================= PENGATURAN KONEKSI DATABASE MYSQL (XAMPP) =================
+    // ======== PENGATURAN MYSQL (hanya dipakai bila PAKAI_SQLITE = false) =========
     /** Nama database di MySQL (sama dengan nama file database/db_akademik_smp.sql). */
     public static final String DB_NAME = "db_akademik_smp";
     /** Alamat server MySQL. */

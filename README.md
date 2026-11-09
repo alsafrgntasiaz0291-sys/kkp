@@ -26,11 +26,11 @@ Untuk memahami isi program, baca [PANDUAN.md](PANDUAN.md).
 | Aktor admin, guru, siswa | Pilihan "Masuk sebagai" di login |
 | Login dan dashboard | `FormLogin`, `PanelDashboard` |
 | Absensi guru dan siswa | `FormAbsensiGuru`, `FormAbsensiSiswa` |
-| Minimal 7 form | 19 form |
+| Minimal 7 form | 20 form |
 | 1 transaksi | Pembayaran SPP |
 | 4 report | Data Siswa, Absensi Siswa, Absensi Guru, Pembayaran SPP |
 | SPP belum lunas | Kartu ujian tidak bisa dicetak dan nilai ujian dikunci |
-| Akses siswa | Bayar SPP, Absensi, Nilai Ujian, Raport, Jadwal & Kartu Ujian |
+| Akses siswa | Bayar SPP, Absensi, Nilai Ujian, Raport, Jadwal & Kartu Ujian (ditambah Ganti Password akun sendiri) |
 
 ## Catatan data
 

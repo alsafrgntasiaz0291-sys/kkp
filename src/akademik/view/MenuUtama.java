@@ -113,6 +113,7 @@ public class MenuUtama extends javax.swing.JFrame {
             item("Jadwal & Kartu Ujian", FormJadwalSiswa::new);
         }
         section("AKUN");
+        item("Ganti Password", FormGantiPassword::new);
         SideButton out = new SideButton("Logout");
         out.addActionListener(e -> logout());
         pnlMenu.add(out);

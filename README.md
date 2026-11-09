@@ -14,7 +14,9 @@ Untuk memahami isi program, baca [PANDUAN.md](PANDUAN.md).
 | Aktor | Username | Password |
 |---|---|---|
 | Admin | `admin` | `admin123` |
-| Guru & staf | `G001` s/d `G042` | `guru123` |
+| Kepala Sekolah (pilih aktor Guru) | `kepsek` | `guru123` |
+| Wakil Kepala Sekolah (pilih aktor Guru) | `wakasek` | `guru123` |
+| Guru & staf | `G003` s/d `G042` | `guru123` |
 | Siswa | NIS, contoh `2026001` | `siswa123` |
 
 ## Pemenuhan ketentuan

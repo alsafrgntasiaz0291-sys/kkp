@@ -63,7 +63,8 @@ public class MenuUtama extends javax.swing.JFrame {
         lblPeriode.setText(Session.periode() + "   |   " + UI.hariTgl(LocalDate.now()));
         avatar.setInitial(Session.nama);
         lblPengguna.setText("<html><b>" + Session.nama + "</b><br><font color='#C7CCF7'>"
-                + Session.roleLabel() + (Session.refId != null ? " - " + Session.refId : "") + "</font></html>");
+                + Session.roleLabel() + (Session.refId != null && !Session.isPimpinan() ? " - " + Session.refId : "") + "</font></html>");
+        lblPengguna.setPreferredSize(new Dimension(156, 70)); // cukup untuk nama panjang + peran
         scrollMenu.getViewport().setOpaque(false);
         scrollMenu.getVerticalScrollBar().setUnitIncrement(16);
         UI.darkScrollBar(scrollMenu.getVerticalScrollBar());
@@ -93,9 +94,13 @@ public class MenuUtama extends javax.swing.JFrame {
             section("UTAMA");
             item("Dashboard", PanelDashboard::new);
             section("AKADEMIK");
-            item("Jadwal Mengajar", FormJadwalKbm::new);
+            if (!Session.isKepsek()) { // kepala sekolah tidak punya jam mengajar
+                item("Jadwal Mengajar", FormJadwalKbm::new);
+            }
             item("Absensi Guru", FormAbsensiGuru::new);
-            item("Input Nilai", FormInputNilai::new);
+            if (!Session.isPimpinan()) {
+                item("Input Nilai", FormInputNilai::new);
+            }
             item("Jadwal Ujian", () -> new FormJadwalUjian(false));
         } else {
             section("UTAMA");

@@ -847,8 +847,8 @@ INSERT INTO siswa (nis, id_kelas, no_absen, nama, tanggal_lahir, jenis_kelamin, 
 
 -- users
 INSERT INTO users (id_user, username, password, nama, role, ref_id) VALUES (1, 'admin', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'Hj. Herawati', 'admin', NULL);
-INSERT INTO users (id_user, username, password, nama, role, ref_id) VALUES (2, 'G001', 'ae81343369944399b70de862dbe75536faa8e44c50ad0a312e380303173f4756', 'Andiyes Rigayo Amin, S.Pd', 'guru', 'G001');
-INSERT INTO users (id_user, username, password, nama, role, ref_id) VALUES (3, 'G002', 'ae81343369944399b70de862dbe75536faa8e44c50ad0a312e380303173f4756', 'Teguh Reza Syaefazri, M.Pd', 'guru', 'G002');
+INSERT INTO users (id_user, username, password, nama, role, ref_id) VALUES (2, 'kepsek', 'ae81343369944399b70de862dbe75536faa8e44c50ad0a312e380303173f4756', 'Andiyes Rigayo Amin, S.Pd', 'guru', 'G001');
+INSERT INTO users (id_user, username, password, nama, role, ref_id) VALUES (3, 'wakasek', 'ae81343369944399b70de862dbe75536faa8e44c50ad0a312e380303173f4756', 'Teguh Reza Syaefazri, M.Pd', 'guru', 'G002');
 INSERT INTO users (id_user, username, password, nama, role, ref_id) VALUES (4, 'G003', 'ae81343369944399b70de862dbe75536faa8e44c50ad0a312e380303173f4756', 'Pingke Purnamasari, S.Pd', 'guru', 'G003');
 INSERT INTO users (id_user, username, password, nama, role, ref_id) VALUES (5, 'G004', 'ae81343369944399b70de862dbe75536faa8e44c50ad0a312e380303173f4756', 'Dewi Purnamasari, S.Pd', 'guru', 'G004');
 INSERT INTO users (id_user, username, password, nama, role, ref_id) VALUES (6, 'G005', 'ae81343369944399b70de862dbe75536faa8e44c50ad0a312e380303173f4756', 'Niki Lauda, S.Pd', 'guru', 'G005');

@@ -59,9 +59,30 @@ public final class Session {
         return "siswa".equals(role);
     }
 
+    /** Kepala sekolah memakai aktor guru dengan username khusus. */
+    public static boolean isKepsek() {
+        return isGuru() && "kepsek".equals(username);
+    }
+
+    /** Wakil kepala sekolah memakai aktor guru dengan username khusus. */
+    public static boolean isWakasek() {
+        return isGuru() && "wakasek".equals(username);
+    }
+
+    /** Kepala sekolah dan wakilnya memakai menu yang sama (tanpa menu mengajar). */
+    public static boolean isPimpinan() {
+        return isKepsek() || isWakasek();
+    }
+
     public static String roleLabel() {
         if (isAdmin()) {
             return "Administrator";
+        }
+        if (isKepsek()) {
+            return "Kepala Sekolah";
+        }
+        if (isWakasek()) {
+            return "Wakil Kepala Sekolah";
         }
         return isGuru() ? "Guru" : "Siswa";
     }

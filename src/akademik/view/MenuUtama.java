@@ -8,6 +8,7 @@ import akademik.util.UI.SideButton;
 import akademik.view.akademik.FormAbsensiGuru;
 import akademik.view.akademik.FormAbsensiSiswa;
 import akademik.view.akademik.FormInputNilai;
+import akademik.view.akademik.FormJadwalKbm;
 import akademik.view.akademik.FormJadwalUjian;
 import akademik.view.keuangan.FormBayarSpp;
 import akademik.view.keuangan.FormTransaksiSpp;
@@ -80,6 +81,7 @@ public class MenuUtama extends javax.swing.JFrame {
             item("Data Kelas", FormKelas::new);
             item("Data Mata Pelajaran", FormMapel::new);
             section("AKADEMIK");
+            item("Jadwal KBM", FormJadwalKbm::new);
             item("Jadwal Ujian", () -> new FormJadwalUjian(true));
             section("KEUANGAN");
             item("Transaksi SPP", FormTransaksiSpp::new);
@@ -91,6 +93,7 @@ public class MenuUtama extends javax.swing.JFrame {
             section("UTAMA");
             item("Dashboard", PanelDashboard::new);
             section("AKADEMIK");
+            item("Jadwal Mengajar", FormJadwalKbm::new);
             item("Absensi Guru", FormAbsensiGuru::new);
             item("Input Nilai", FormInputNilai::new);
             item("Jadwal Ujian", () -> new FormJadwalUjian(false));

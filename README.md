@@ -14,7 +14,7 @@ Untuk memahami isi program, baca [PANDUAN.md](PANDUAN.md).
 | Aktor | Username | Password |
 |---|---|---|
 | Admin | `admin` | `admin123` |
-| Guru & staf | `G001` s/d `G033` | `guru123` |
+| Guru & staf | `G001` s/d `G042` | `guru123` |
 | Siswa | NIS, contoh `2026001` | `siswa123` |
 
 ## Pemenuhan ketentuan
@@ -24,7 +24,7 @@ Untuk memahami isi program, baca [PANDUAN.md](PANDUAN.md).
 | Aktor admin, guru, siswa | Pilihan "Masuk sebagai" di login |
 | Login dan dashboard | `FormLogin`, `PanelDashboard` |
 | Absensi guru dan siswa | `FormAbsensiGuru`, `FormAbsensiSiswa` |
-| Minimal 7 form | 18 form |
+| Minimal 7 form | 19 form |
 | 1 transaksi | Pembayaran SPP |
 | 4 report | Data Siswa, Absensi Siswa, Absensi Guru, Pembayaran SPP |
 | SPP belum lunas | Kartu ujian tidak bisa dicetak dan nilai ujian dikunci |
@@ -33,9 +33,10 @@ Untuk memahami isi program, baca [PANDUAN.md](PANDUAN.md).
 ## Catatan data
 
 - 603 siswa berasal dari file Excel sekolah. NIS dibuat sementara karena tidak ada di Excel.
-- 33 guru dan staf beserta jabatannya berasal dari file `STRUKTURAL 2627`. ID login (`G001` dst.) dibuat sementara.
-  NIP, jenis kelamin, mata pelajaran, dan wali kelas belum ada datanya; isi lewat menu **Data Guru & Staf** dan **Data Kelas**.
-- Nilai, absensi siswa, jadwal, dan pembayaran SPP adalah data contoh.
+- 42 guru dan staf: 33 dari file `STRUKTURAL 2627` dan 9 guru tambahan dari PDF jadwal. ID login (`G001` dst.) dibuat sementara.
+  NIP, jenis kelamin, dan wali kelas belum ada datanya; isi lewat menu **Data Guru & Staf** dan **Data Kelas**.
+- Jadwal KBM berasal dari PDF `Jadwal KBM Guru DP_Semua Tingkat_2627` (tabel `pengajar`, `jadwal_kbm`, `kegiatan_sekolah`).
+- Nilai, absensi siswa, jadwal ujian, dan pembayaran SPP adalah data contoh.
 - Alamat dan rekening sekolah adalah data contoh. Ubah lewat menu **Pengaturan Sekolah**.
 - Database berisi data pribadi siswa, jadi jangan unggah ke repository **Public**.
 - Script `database/db_akademik_smp.sql` bisa dipakai untuk membuat ulang file database lewat DB Browser for SQLite.

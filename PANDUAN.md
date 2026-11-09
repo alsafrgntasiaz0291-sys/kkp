@@ -60,4 +60,4 @@ File berikut hanya pendukung tampilan dan teknis:
 
 ## Tabel database
 
-`users` (akun), `siswa`, `guru`, `kelas`, `mapel`, `jadwal_ujian`, `nilai`, `absensi_siswa`, `absensi_guru`, `pembayaran_spp`, `detail_pembayaran_spp`, `pengaturan`.
+`users` (akun), `siswa`, `guru`, `kelas`, `mapel`, `jadwal_ujian`, `nilai`, `absensi_siswa`, `absensi_guru`, `pembayaran_spp`, `detail_pembayaran_spp`, `pengaturan`, `pengajar` (kode guru dan mapel di jadwal), `jadwal_kbm`, `kegiatan_sekolah` (upacara, istirahat, dan sejenisnya).

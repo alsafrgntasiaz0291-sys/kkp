@@ -139,8 +139,6 @@ public final class UI {
     }
 
     // ------------------------------------------------------------------ dukungan GUI Builder
-    /** Dipakai alat pembuat file .form: bila true, setup() form tidak dijalankan. */
-    public static boolean CAPTURE = false;
 
     /** Menjalankan aksi; IllegalArgumentException tampil sebagai peringatan, lainnya sebagai error. */
     public static void run(Component parent, Runnable r) {

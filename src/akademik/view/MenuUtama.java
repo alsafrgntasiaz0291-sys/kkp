@@ -9,8 +9,6 @@ import akademik.view.akademik.FormAbsensiGuru;
 import akademik.view.akademik.FormAbsensiSiswa;
 import akademik.view.akademik.FormInputNilai;
 import akademik.view.akademik.FormJadwalUjian;
-import akademik.view.akademik.FormMonitorAbsensiGuru;
-import akademik.view.akademik.FormMonitorAbsensiSiswa;
 import akademik.view.keuangan.FormBayarSpp;
 import akademik.view.keuangan.FormTransaksiSpp;
 import akademik.view.laporan.FormLaporan;
@@ -83,8 +81,6 @@ public class MenuUtama extends javax.swing.JFrame {
             item("Data Mata Pelajaran", FormMapel::new);
             section("AKADEMIK");
             item("Jadwal Ujian", () -> new FormJadwalUjian(true));
-            item("Absensi Guru", FormMonitorAbsensiGuru::new);
-            item("Absensi Siswa", FormMonitorAbsensiSiswa::new);
             section("KEUANGAN");
             item("Transaksi SPP", FormTransaksiSpp::new);
             section("LAPORAN");
@@ -95,12 +91,9 @@ public class MenuUtama extends javax.swing.JFrame {
             section("UTAMA");
             item("Dashboard", PanelDashboard::new);
             section("AKADEMIK");
-            item("Absensi Guru (Saya)", FormAbsensiGuru::new);
-            item("Absensi Siswa", FormMonitorAbsensiSiswa::new);
+            item("Absensi Guru", FormAbsensiGuru::new);
             item("Input Nilai", FormInputNilai::new);
             item("Jadwal Ujian", () -> new FormJadwalUjian(false));
-            section("LAPORAN");
-            item("Laporan", FormLaporan::new);
         } else {
             section("UTAMA");
             item("Dashboard", PanelDashboard::new);
@@ -112,9 +105,6 @@ public class MenuUtama extends javax.swing.JFrame {
             item("Jadwal & Kartu Ujian", FormJadwalSiswa::new);
         }
         section("AKUN");
-        SideButton pass = new SideButton("Ganti Password");
-        pass.addActionListener(e -> new DialogGantiPassword(this).setVisible(true));
-        pnlMenu.add(pass);
         SideButton out = new SideButton("Logout");
         out.addActionListener(e -> logout());
         pnlMenu.add(out);

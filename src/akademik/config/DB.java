@@ -27,27 +27,6 @@ public final class DB {
     private DB() {
     }
 
-    // ------------------------------------------------------------------ beda sintaks MySQL / SQLite
-
-    /** GROUP_CONCAT dengan pemisah, sesuai jenis database. */
-    public static String groupConcat(String expr, String sep) {
-        return Koneksi.MYSQL ? "GROUP_CONCAT(" + expr + " SEPARATOR '" + sep + "')" : "GROUP_CONCAT(" + expr + ", '" + sep + "')";
-    }
-
-    /**
-     * Akhiran INSERT untuk "insert atau update bila sudah ada" (upsert).
-     * @param keys kolom unik, contoh "nis, tanggal"
-     * @param cols kolom yang diperbarui
-     */
-    public static String upsert(String keys, String... cols) {
-        StringBuilder sb = new StringBuilder(Koneksi.MYSQL ? " ON DUPLICATE KEY UPDATE " : " ON CONFLICT(" + keys + ") DO UPDATE SET ");
-        for (int i = 0; i < cols.length; i++) {
-            sb.append(i > 0 ? ", " : "").append(cols[i]).append(" = ")
-                    .append(Koneksi.MYSQL ? "VALUES(" + cols[i] + ")" : "excluded." + cols[i]);
-        }
-        return sb.toString();
-    }
-
     /** Menjalankan SELECT dan mengembalikan seluruh baris. */
     public static List<Object[]> rows(String sql, Object... params) {
         try (PreparedStatement ps = prepare(sql, params); ResultSet rs = ps.executeQuery()) {
